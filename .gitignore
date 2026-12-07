@@ -1,0 +1,30 @@
+# Secrets & local user overrides
+.env
+.env.*
+
+# Logs, caches, and runtime state
+*.log
+*.log.*
+*.db
+*.sqlite*
+*.pyc
+*.pyo
+*.tmp
+__pycache__/
+.pytest_cache/
+worlds/
+map_cache/
+supervisor_status.json
+
+# Compiled binaries, archives, and copyrighted Bethesda assets
+*.esm
+*.bsa
+*.exe
+*.dll
+*.obj
+*.lib
+*.zip
+*.7z
+*.rar
+build/
+build-release/

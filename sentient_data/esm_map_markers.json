@@ -1,0 +1,4253 @@
+{
+  "count": 531,
+  "locations": [
+    {
+      "form_id": "00003A34",
+      "editor_id": "MegatonWaterProcessingPlant",
+      "name": "Water Processing Plant",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F34",
+      "editor_id": "Tenpenny01",
+      "name": "Tenpenny Tower Lobby",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00039210",
+      "editor_id": "FFRadioCache08",
+      "name": "Drainage Chamber",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F3E",
+      "editor_id": "RedRacer03",
+      "name": "CEO Offices",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00023226",
+      "editor_id": "MetroCenter07",
+      "name": "Museum Station",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F48",
+      "editor_id": "AnchorageWMMid",
+      "name": "Anchorage Memorial Facility Bay",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001A270",
+      "editor_id": "MamaDolces01",
+      "name": "Mama Dolce's Processed Foods",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0009DF08",
+      "editor_id": "zSpringvaleBanditHouse",
+      "name": "Small Ranch",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F52",
+      "editor_id": "DunwichBuilding01",
+      "name": "Dunwich Building",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001852E",
+      "editor_id": "Vault101Demo",
+      "name": "Vault 101",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0004363E",
+      "editor_id": "FortBannister01",
+      "name": "Commanding Officer's Quarters",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00099E9E",
+      "editor_id": "Vault101aMS16",
+      "name": "Vault 101 Entrance",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000178B8",
+      "editor_id": "Tenpenny03",
+      "name": "Penthouse Suites",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018538",
+      "editor_id": "Vault92c",
+      "name": "Sound Testing",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001A284",
+      "editor_id": "MetroCenter04",
+      "name": "Foggy Bottom Station",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F66",
+      "editor_id": "CorvegaFactory02",
+      "name": "Corvega Factory",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000244AA",
+      "editor_id": "TLRockwellHouse",
+      "name": "Rockwell Residence",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002A58A",
+      "editor_id": "OasisCave03",
+      "name": "Oasis Caverns",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002B0DE",
+      "editor_id": "RepDaveMuseum",
+      "name": "Museum of Dave",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002D0E6",
+      "editor_id": "FortC02",
+      "name": "CO Quarters",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0007684A",
+      "editor_id": "SatComArray02Interior",
+      "name": "Satellite Facility",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002263C",
+      "editor_id": "Tenpenny01Attack",
+      "name": "Tenpenny Tower Lobby",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0003C83E",
+      "editor_id": "WarehouseTraps",
+      "name": "One-Stop Shopping for Devices",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000035D4",
+      "editor_id": "zcArlingtonToWasteland",
+      "name": "Arlington/Wasteland Metro",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001B56C",
+      "editor_id": "TaftTunnel01",
+      "name": "Taft Tunnel",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00064C6C",
+      "editor_id": "IsolatedCamp04Interior",
+      "name": "Abandoned Tent",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00003A2A",
+      "editor_id": "MegatonCratersideSupply",
+      "name": "Craterside Supply",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001D6AA",
+      "editor_id": "RCHangarDeckMid",
+      "name": "Midship Deck",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000298CE",
+      "editor_id": "TLRockwellBasement",
+      "name": "Rockwell Residence Basement",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00003A35",
+      "editor_id": "MegatonMoriartysSaloon",
+      "name": "Moriarty's Saloon",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000151E5",
+      "editor_id": "MegatonAbandonedHouseDummyCell",
+      "name": "Abandoned House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00016DA1",
+      "editor_id": "WarringtonStation02",
+      "name": "Warrington Station",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00024D75",
+      "editor_id": "PFallsClinic",
+      "name": "Cutter's Clinic",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00039211",
+      "editor_id": "FFRadioCache06",
+      "name": "Drainage Chamber",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00041FDD",
+      "editor_id": "YaoGuaiDen02",
+      "name": "Yao Guai Den",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001BC93",
+      "editor_id": "NtlGuardDepot01",
+      "name": "National Guard Depot",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0004DD5B",
+      "editor_id": "zMq11skybridgeAccess",
+      "name": "Access Hall",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F49",
+      "editor_id": "AnchorageWM01",
+      "name": "Memorial Facility Offices",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001845D",
+      "editor_id": "YaoGuaiDen01",
+      "name": "Yao Guai Tunnels",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018525",
+      "editor_id": "WashingtonMonument01",
+      "name": "The Washington Monument",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001A271",
+      "editor_id": "HazmatDisposal01",
+      "name": "Hazmat Disposal Site L5",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001E0F1",
+      "editor_id": "RavenRock04",
+      "name": "Raven Rock - Control Room",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0003E7B1",
+      "editor_id": "FFRadioCache09",
+      "name": "Drainage Chamber",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00093649",
+      "editor_id": "FFRadioCache02",
+      "name": "Drainage Chamber",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F53",
+      "editor_id": "ChryslusBuilding03",
+      "name": "Chryslus Building Basement",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F5D",
+      "editor_id": "zGenericSewer",
+      "name": "Sewer",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018539",
+      "editor_id": "RavenRock03",
+      "name": "Raven Rock - Level 3",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001A285",
+      "editor_id": "MetroCenter03",
+      "name": "Freedom Street Station",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000600E1",
+      "editor_id": "ArefuAbandonedShack",
+      "name": "Abandoned Residence",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F67",
+      "editor_id": "CorvegaFactory01",
+      "name": "Corvega Factory - Entrance",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000244AB",
+      "editor_id": "TLNeusbaumHouse",
+      "name": "Neusbaum Residence",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002B0DF",
+      "editor_id": "RepDaveWomens",
+      "name": "Republic of Dave Women's Quarters",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0005A7DB",
+      "editor_id": "zLenfantCapitolPost",
+      "name": "Office",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002263D",
+      "editor_id": "Tenpenny02Attack",
+      "name": "Tenpenny Suites",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00045219",
+      "editor_id": "zDCWorld03",
+      "name": "Collapsed Car Tunnel",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00059BC9",
+      "editor_id": "LincolnTent03",
+      "name": "Refugee Tent",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031043",
+      "editor_id": "MarigoldStation02",
+      "name": "Queen Ant's Hatchery",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000A3977",
+      "editor_id": "Vault92aOverseer",
+      "name": "Vault 92 Overseer's Office",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000C2F6B",
+      "editor_id": "ShacktownInterior07",
+      "name": "Abandoned Shack",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000035D5",
+      "editor_id": "zcGeorgetownToMall",
+      "name": "Georgetown/The Mall Metro",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018CCD",
+      "editor_id": "MirelurkHole",
+      "name": "Mirelurk Nesting Hole",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000235F1",
+      "editor_id": "zBethSewer",
+      "name": "Bethesda Underworks",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00051E79",
+      "editor_id": "SatComArray03Interior01Top",
+      "name": "SatCom Array NN-03d-A",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00003A2B",
+      "editor_id": "MegatonTheArmory",
+      "name": "The Armory",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001D6AB",
+      "editor_id": "RCHangarDeckAft",
+      "name": "Science Lab",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00024D6B",
+      "editor_id": "UnderworldConcourse",
+      "name": "Underworld Concourse",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000615C7",
+      "editor_id": "RockopolisCave",
+      "name": "Rockopolis",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000C80BF",
+      "editor_id": "zDupontBoutique",
+      "name": "Lady Frumperton's Fashions",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00016DA2",
+      "editor_id": "WarringtonStation01",
+      "name": "Warrington Tunnels",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000314AE",
+      "editor_id": "zDCint12RangerCompound",
+      "name": "Reilly's Rangers Compound",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000173EC",
+      "editor_id": "NorthwestSenecaMetro01",
+      "name": "Northwest Seneca Station",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017E14",
+      "editor_id": "IrradiatedSewer01",
+      "name": "Irradiated Metro",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F40",
+      "editor_id": "RedRacer01",
+      "name": "Factory Floor",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00039154",
+      "editor_id": "WarehouseRobots",
+      "name": "Drag'n'Drop Robots",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00039E38",
+      "editor_id": "zDCint12c",
+      "name": "Office Building",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F4A",
+      "editor_id": "GermPoliceHQ03",
+      "name": "Police HQ - Top Floor",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001845E",
+      "editor_id": "HamiltonsHideaway01",
+      "name": "Hamilton's Hideaway",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018526",
+      "editor_id": "LincolnMemorial01",
+      "name": "Lincoln Memorial",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001A272",
+      "editor_id": "FortBannister03",
+      "name": "Fort Bannister Main",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002A186",
+      "editor_id": "Vault101Reactor",
+      "name": "Vault 101 Reactor Sub-Level",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00033B6E",
+      "editor_id": "zTenpennyGas",
+      "name": "Willy's Grocer",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0003D0A6",
+      "editor_id": "zCarDealership",
+      "name": "Car Dealership",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F54",
+      "editor_id": "ChryslusBuilding02",
+      "name": "Chryslus Building Lower Offices",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018530",
+      "editor_id": "Vault108b",
+      "name": "Vault 108 - Living Quarters",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0003ABF8",
+      "editor_id": "Vault92d",
+      "name": "Reactor Room",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0003C944",
+      "editor_id": "zFairfaxMaintenance",
+      "name": "Utility Tunnels",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00063AA8",
+      "editor_id": "BigTownGraveyard",
+      "name": "Big Town, Clinic Basement",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F5E",
+      "editor_id": "AlexandriaArms01",
+      "name": "Alexandria Arms",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001853A",
+      "editor_id": "RavenRock02",
+      "name": "Raven Rock - Level 2",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001A286",
+      "editor_id": "TakomaStation",
+      "name": "Vernon East/Takoma Park",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001DEAE",
+      "editor_id": "PPurity05",
+      "name": "Pump Control",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0004BA52",
+      "editor_id": "Minefield",
+      "name": "Minefield Dummy Cell",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0006FE66",
+      "editor_id": "WarehouseRuins",
+      "name": "Ruins",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00095B7A",
+      "editor_id": "CapitolBuilding01b",
+      "name": "Capitol Building East Entrance",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00020F8C",
+      "editor_id": "LLOfficeBuilding",
+      "name": "Little Lamplight Office Building",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000244AC",
+      "editor_id": "TLHendersonHouse",
+      "name": "Henderson Residence",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00028138",
+      "editor_id": "Vault101d",
+      "name": "Vault 101",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002B0E0",
+      "editor_id": "RepDaveMens",
+      "name": "Republic of Dave Men's Quarters",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00054DA0",
+      "editor_id": "zBoatsAndBait",
+      "name": "Boats And Bait",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000C99FC",
+      "editor_id": "zToxicDump01",
+      "name": "Office",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002263E",
+      "editor_id": "Tenpenny03Attack",
+      "name": "Penthouse Suites",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002A33E",
+      "editor_id": "FFRadioCache05",
+      "name": "Drainage Chamber",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00040206",
+      "editor_id": "zPS01Interior",
+      "name": "Power Substation",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00059BCA",
+      "editor_id": "LincolnTent02",
+      "name": "Simone's Tent",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000AFE4E",
+      "editor_id": "RockCreekCaverns",
+      "name": "Rock Creek Caverns",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000190AC",
+      "editor_id": "zGasStation02",
+      "name": "Jocko's Pop Stop",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000C2F6C",
+      "editor_id": "ShacktownInterior06",
+      "name": "Abandoned Shack",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000035D6",
+      "editor_id": "zcPennAveToGeorgetown",
+      "name": "Penn. Ave/Georgetown Metro",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000252DA",
+      "editor_id": "zBethOffice02",
+      "name": "Bethesda Offices East",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000269E6",
+      "editor_id": "zDCWorld06Sewer",
+      "name": "Sewer Entrance",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00051E7A",
+      "editor_id": "SatComArray03Interior02Top",
+      "name": "SatCom Array NN-03d-B",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000695DE",
+      "editor_id": "PFallsRestrooms",
+      "name": "Toilets",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00003A2C",
+      "editor_id": "MegatonJerichosHouse",
+      "name": "Jericho's House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00024D6C",
+      "editor_id": "UnderworldChopShop",
+      "name": "The Chop Shop",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F37",
+      "editor_id": "SuperDuperMart",
+      "name": "Super-Duper Mart",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000043A1",
+      "editor_id": "MerestiMetro02",
+      "name": "Meresti Metro Station",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001851D",
+      "editor_id": "MuseumAmerican03",
+      "name": "Museum of History Offices",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000236D9",
+      "editor_id": "CapitolBuilding04",
+      "name": "Conference Hall",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F4B",
+      "editor_id": "GermPoliceHQ02",
+      "name": "Police HQ - Basement",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001845F",
+      "editor_id": "ShalebridgeCavern01",
+      "name": "Shalebridge Tunnels",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001A273",
+      "editor_id": "FranklinMetro02",
+      "name": "Falls Church/Mason Dst Metro",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002E0CF",
+      "editor_id": "EvergreenMillsSouthSideBossHouse",
+      "name": "Southern Shack",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002E5E3",
+      "editor_id": "EvergreenMillsNorthSideBossHouse",
+      "name": "Northern Shack",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002F263",
+      "editor_id": "PFallsLockAndLoad",
+      "name": "Lock And Load",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00033B0B",
+      "editor_id": "FriendshipMetroUtility",
+      "name": "Farragut West Station",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00057B37",
+      "editor_id": "GrayditchDoctorLeskosLab",
+      "name": "Recently Built Shack",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F55",
+      "editor_id": "ChryslusBuilding01",
+      "name": "Chryslus Building Reception Area",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001EC51",
+      "editor_id": "VendorChestsCell",
+      "name": "Buried Vendor Chests",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000459CD",
+      "editor_id": "zDCint12b",
+      "name": "Sewer",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0004F4E1",
+      "editor_id": "OldOlney01",
+      "name": "Olney Sewers",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F5F",
+      "editor_id": "Forge03",
+      "name": "Mechanist's Forge",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001853B",
+      "editor_id": "RavenRock01",
+      "name": "Raven Rock - Level 1",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001A287",
+      "editor_id": "MetroCenter02",
+      "name": "Dupont Circle Station",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0006F183",
+      "editor_id": "zRegulatorHQInterior",
+      "name": "Regulator Headquarters",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00020F8D",
+      "editor_id": "LLArmory",
+      "name": "Little Lamplight Armory",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00024511",
+      "editor_id": "Vault101b",
+      "name": "Vault 101 Atrium",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002B0E1",
+      "editor_id": "RepDaveCapitol",
+      "name": "Republic of Dave Capitol Building",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00095991",
+      "editor_id": "zDCWorld06",
+      "name": "Sewer",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00059BCB",
+      "editor_id": "LincolnTent01",
+      "name": "Caleb's Tent",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0003BC89",
+      "editor_id": "RooseveltHS04",
+      "name": "Roosevelt Library",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0003ED5D",
+      "editor_id": "zToxicDumpShackInterior",
+      "name": "Makeshift Shack",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000C2F6D",
+      "editor_id": "ShacktownInterior05",
+      "name": "Abandoned Shack",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001516F",
+      "editor_id": "LOBEnterprises04",
+      "name": "L.O.B. Enterprises Archives",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001D6A3",
+      "editor_id": "RCTower",
+      "name": "Bridge Tower",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002DEB3",
+      "editor_id": "GirderShadeRonaldHouse",
+      "name": "Ronald Laren's Home",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0004AEC3",
+      "editor_id": "MuseumTech01NEW",
+      "name": "Museum of Technology Atrium",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00051E7B",
+      "editor_id": "SatComArray03Interior03Top",
+      "name": "SatCom Array NN-03d-C",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00003A2D",
+      "editor_id": "MegatonChildrenofAtom",
+      "name": "Children of Atom",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0004AE05",
+      "editor_id": "RedRacer03COPY0000",
+      "name": "Red Racer Tricycle Factory 03",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00061F8D",
+      "editor_id": "zGeorgetownRadiationKing",
+      "name": "Radiation King",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0006C019",
+      "editor_id": "LincolnMuseum",
+      "name": "Memorial Maintenance Room",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00024D78",
+      "editor_id": "BigTownRedClinic",
+      "name": "Big Town, Red's Clinic",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0007523C",
+      "editor_id": "zFriendshipSewer",
+      "name": "Sewer Waystation",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000236DA",
+      "editor_id": "CapitolBuilding02",
+      "name": "Hall of Columns",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002ABA6",
+      "editor_id": "BigTownCommonHouse2",
+      "name": "Big Town, Common House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002B952",
+      "editor_id": "OurLadyHope02",
+      "name": "Our Lady of Hope Hospital 2nd Lvl",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00042F26",
+      "editor_id": "zPS03Interior",
+      "name": "Power Substation",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F4C",
+      "editor_id": "GermPoliceHQ01",
+      "name": "Police HQ - Ground Floor",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018460",
+      "editor_id": "zWaterfrontSewage01",
+      "name": "Waterfront Sewage",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018528",
+      "editor_id": "Vault106a",
+      "name": "Vault 106 Entrance",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001A274",
+      "editor_id": "MamaDolces02",
+      "name": "Mama Dolce's Food Distribution",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002E0D0",
+      "editor_id": "EvergreenMillsSlaveGuardHouse",
+      "name": "Guard House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002F264",
+      "editor_id": "PFallsSlaveHouse",
+      "name": "Slave House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000B5F08",
+      "editor_id": "MinefieldInterior01",
+      "name": "Gibson House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000C90E4",
+      "editor_id": "zFFRaiderCamp19House",
+      "name": "The Raid Shack",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018532",
+      "editor_id": "Vault92b",
+      "name": "Living Quarters",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001A288",
+      "editor_id": "FriendshipMetro02",
+      "name": "Tenleytown/Friendship Station",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001DEB0",
+      "editor_id": "PPurity03",
+      "name": "Memorial Sub-Basement",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00020F8E",
+      "editor_id": "LLSpelunkerRestaurant",
+      "name": "Spelunkers Restaurant",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00024512",
+      "editor_id": "Vault101a",
+      "name": "Vault 101 Entrance",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002F8C2",
+      "editor_id": "ShalebridgeCavern02",
+      "name": "Shalebridge Hill",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000406AE",
+      "editor_id": "LairAntAgonizer02",
+      "name": "Canterbury Tunnels",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0005B530",
+      "editor_id": "zWolfDen",
+      "name": "Warren",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0007C168",
+      "editor_id": "RandomEncounters",
+      "name": "Enable Mrkrs -Rndm Enctrs",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00035506",
+      "editor_id": "WarehouseBathrooms",
+      "name": "Bathrooms",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00050ED2",
+      "editor_id": "RadioTowerComplexInterior",
+      "name": "Radio Tower Complex",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002DEB4",
+      "editor_id": "GirderShadeSierraHouse",
+      "name": "Sierra Petrovita's Home",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00003A2E",
+      "editor_id": "MegatonClinic",
+      "name": "Megaton Clinic",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00024D6E",
+      "editor_id": "testTenPennyDashwoodSuite",
+      "name": "The Dashwood Suite",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002D6EE",
+      "editor_id": "EvergreenMillsFoundry",
+      "name": "Evergreen Mills Foundry",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002DC02",
+      "editor_id": "AndaleTheWilsonsShed",
+      "name": "Garden Shed",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00033E0E",
+      "editor_id": "zDCint11b",
+      "name": "La Maison Beauregard Lobby",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F39",
+      "editor_id": "SpringvaleSchool02",
+      "name": "Springvale School Lower Level",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001BC8D",
+      "editor_id": "FriendshipMetro01",
+      "name": "County Sewer Mainline",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001D5F1",
+      "editor_id": "ArefuSchenzyResidence",
+      "name": "Schenzy Residence",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00024D79",
+      "editor_id": "BigTownTownHall",
+      "name": "Big Town, Town Hall",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017E17",
+      "editor_id": "FloodedSewer01",
+      "name": "Flooded Metro",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F43",
+      "editor_id": "OurLadyHope01",
+      "name": "Our Lady of Hope Hospital",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001851F",
+      "editor_id": "MuseumAmerican01",
+      "name": "Museum of History Lower Halls",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000236DB",
+      "editor_id": "CapitolBuilding01",
+      "name": "Capitol Building West Entrance",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002ABA7",
+      "editor_id": "BigTownCommonHouse1",
+      "name": "Big Town, Clubhouse",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00044953",
+      "editor_id": "CliffsideCavern02",
+      "name": "Yao Guai Cave",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F4D",
+      "editor_id": "StatesmanHotel03",
+      "name": "Statesman Hotel Restaurant",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018461",
+      "editor_id": "MerestiMetro01",
+      "name": "Meresti Service Tunnel",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018529",
+      "editor_id": "Vault106b",
+      "name": "Vault 106 Living Quarters",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000207A1",
+      "editor_id": "CitadelBRing",
+      "name": "Citadel - B Ring",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F57",
+      "editor_id": "NtlGuardDepot04",
+      "name": "Depot Training Wing",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018533",
+      "editor_id": "Vault108c",
+      "name": "Vault 108 - Cloning Lab",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00034A53",
+      "editor_id": "Vault106bDorms",
+      "name": "Vault 106 Living Quarters",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00052A67",
+      "editor_id": "zPowerStationInterior02",
+      "name": "Power Substation",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0006EC67",
+      "editor_id": "PFallsSlaveHouseChild",
+      "name": "Child Slave House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F61",
+      "editor_id": "Forge01",
+      "name": "Robot Repair Center",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001DEB1",
+      "editor_id": "PPurity06",
+      "name": "Sift Pump",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00084305",
+      "editor_id": "SatComArray03Interior01",
+      "name": "SatCom Array NN-03d-A",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000CA995",
+      "editor_id": "zAntDen01",
+      "name": "Musty Cavern",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001BA03",
+      "editor_id": "LOBEnterprises01",
+      "name": "L.O.B. Enterprises",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00020F8F",
+      "editor_id": "LLMensRestroom",
+      "name": "Lamplight Restrooms",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00024513",
+      "editor_id": "zBethOffice01",
+      "name": "Bethesda Offices West",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002B52F",
+      "editor_id": "TLAbandonedHouse",
+      "name": "Abandoned House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000406AF",
+      "editor_id": "LairAntAgonizer03",
+      "name": "AntAgonizer's Lair",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0006F6A3",
+      "editor_id": "FFRadioCache01",
+      "name": "Sealed Cistern",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000CAFDF",
+      "editor_id": "zJuryStreetGrocer",
+      "name": "Gold Ribbon Grocers",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0006F199",
+      "editor_id": "zScrapyardShackInterior",
+      "name": "Scrapyard Office",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001D6A5",
+      "editor_id": "RCLowerDeck",
+      "name": "The Muddy Rudder Bar",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002DEB5",
+      "editor_id": "AgathasHouseInterior",
+      "name": "Agatha's House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00003A2F",
+      "editor_id": "MegatonTheBrassLantern",
+      "name": "The Brass Lantern",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F2F",
+      "editor_id": "VaultTecHQ03",
+      "name": "Vault-Tec Administration",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002107F",
+      "editor_id": "RCHangar",
+      "name": "Rivet City Market",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00024D6F",
+      "editor_id": "testTenPennyWellnessCenter",
+      "name": "Tenpenny WellnessCenter",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002DC03",
+      "editor_id": "AndaleTheSmithsBasement",
+      "name": "The Smith's House Basement",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F3A",
+      "editor_id": "SpringvaleSchool01",
+      "name": "Springvale Elementary School",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001D5F2",
+      "editor_id": "ArefuWestResidence",
+      "name": "West Residence",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00024D7A",
+      "editor_id": "AndaleTheWilsonsHouse",
+      "name": "The Wilson's House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002EE06",
+      "editor_id": "TUHannibalHouse",
+      "name": "Hannibal's Home",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002F69E",
+      "editor_id": "HubrisComics03",
+      "name": "Hubris Comics Utility Tunnels",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00056EA6",
+      "editor_id": "zNorthwestSenecaGrocer",
+      "name": "Grocer",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017E18",
+      "editor_id": "OasisCave01",
+      "name": "Sunken Chambers",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F44",
+      "editor_id": "NukaColaPlant03",
+      "name": "Offices",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018520",
+      "editor_id": "PPurity01",
+      "name": "Jefferson Memorial Rotunda",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F4E",
+      "editor_id": "StatesmanHotel02",
+      "name": "Statesman Hotel Mid Level",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001852A",
+      "editor_id": "Vault87b",
+      "name": "Living Quarters",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001A276",
+      "editor_id": "HubrisComics01",
+      "name": "Hubris Comics Publishing",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000207A2",
+      "editor_id": "CitadelARing",
+      "name": "Citadel - A Ring",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00099E9A",
+      "editor_id": "Vault101ReactorMS16",
+      "name": "Vault 101 Sub-Level",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018534",
+      "editor_id": "Vault112Garage",
+      "name": "Smith Casey's Garage",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001A280",
+      "editor_id": "FranklinMetro01",
+      "name": "Franklin Metro Utility",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001B478",
+      "editor_id": "zcPennAveToMall",
+      "name": "Penn. Ave/The Mall Metro",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00034A54",
+      "editor_id": "Vault106bHall",
+      "name": "Vault 106 Living Quarters",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002D0E2",
+      "editor_id": "FortC01",
+      "name": "Personnel Offices",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00020F90",
+      "editor_id": "LLMurderPass",
+      "name": "Murder Pass",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000617FC",
+      "editor_id": "WarringtonStation03",
+      "name": "Metro Access & Generator",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00064BF0",
+      "editor_id": "SatcomArray01a",
+      "name": "Satellite Facility",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0006E768",
+      "editor_id": "MS14ArmorVoice",
+      "name": "MS14 Armor Voice Cell",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000AB546",
+      "editor_id": "CanterburyGarage",
+      "name": "Dominic and Machete's House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000BC4C2",
+      "editor_id": "zcArlingtonToFalls",
+      "name": "Arlington/Falls Church Metro",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000C25A2",
+      "editor_id": "ShacktownInterior04",
+      "name": "Abandoned Shack",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002DEB6",
+      "editor_id": "GrayditchBrandiceHome",
+      "name": "Brandice's House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00003A30",
+      "editor_id": "MegatonMisterBurkesHouse",
+      "name": "Mister Burke's House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F30",
+      "editor_id": "VaultTecHQ02",
+      "name": "Vault-Tec Corporate Offices",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002DC04",
+      "editor_id": "AndaleOldManHarrisHouse",
+      "name": "Old Man Harris' House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00016DA7",
+      "editor_id": "JuryStStation02",
+      "name": "Jury St. Tunnels",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F3B",
+      "editor_id": "RooseveltHS03",
+      "name": "Roosevelt Arts and Athletics Hall",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001BC8F",
+      "editor_id": "MetroCenter05",
+      "name": "DCTA Tunnel 014-B Potomac",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001D5F3",
+      "editor_id": "ArefuKingResidence",
+      "name": "Evan King's House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00024D7B",
+      "editor_id": "AndaleTheSmithsHouse",
+      "name": "The Smith's House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002EE07",
+      "editor_id": "TUCalebHouse",
+      "name": "Caleb's Home",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002F69F",
+      "editor_id": "HubrisComics02",
+      "name": "Hubris Comics Printing",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000526C7",
+      "editor_id": "zWastelandSewer01",
+      "name": "Sewer",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000548C3",
+      "editor_id": "zLenfantMadameJealles",
+      "name": "Shop",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0007C25B",
+      "editor_id": "ZTakomaNiftyThrifty",
+      "name": "NiftyThrifty",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017E19",
+      "editor_id": "OasisCave02",
+      "name": "Damp Cave",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F45",
+      "editor_id": "NukaColaPlant02",
+      "name": "Storage And Mixing Vats",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018521",
+      "editor_id": "PPurity02",
+      "name": "Jefferson Museum and Gift Shop",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001BC99",
+      "editor_id": "DukovsPlace01",
+      "name": "Dukov's Place",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00022AC1",
+      "editor_id": "zDCint17a",
+      "name": "Office Building",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F4F",
+      "editor_id": "StatesmanHotel01",
+      "name": "The Statesman Hotel",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018463",
+      "editor_id": "DclawSanc01",
+      "name": "Deathclaw Sanctuary",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001852B",
+      "editor_id": "Vault92a",
+      "name": "Vault 92",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00019FBB",
+      "editor_id": "RCUpperDeckMid",
+      "name": "Upper Deck",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0004363B",
+      "editor_id": "FortBannister02",
+      "name": "Fort Bannister Bunker",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00099E9B",
+      "editor_id": "Vault101dMS16",
+      "name": "Vault 101 Lower Level",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00003B85",
+      "editor_id": "NtnlArchives03",
+      "name": "Archival Secure Wing East",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F59",
+      "editor_id": "ArlingtonLibrary03",
+      "name": "Arlington Library Media Archive",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001A281",
+      "editor_id": "MetroCenter06",
+      "name": "Arlington Utility",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000705CD",
+      "editor_id": "zGrandmaSparkle",
+      "name": "Grandma Sparkles' Shack",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000170EF",
+      "editor_id": "TenpennyGuardHouse",
+      "name": "Tenpenny Guard House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F63",
+      "editor_id": "RobcoFactory02",
+      "name": "Offices and Cafeteria",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002AFAF",
+      "editor_id": "Underworld9thCircle",
+      "name": "The Ninth Circle",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0003D443",
+      "editor_id": "zFairfaxMetro",
+      "name": "Fairfax Metro Station",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001FEC5",
+      "editor_id": "zLuckyGrocery",
+      "name": "Lucky's",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00020F91",
+      "editor_id": "LL",
+      "name": "Lamplight Caverns",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00048A55",
+      "editor_id": "TestQANavMesh",
+      "name": "QA Testing Cell",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00051245",
+      "editor_id": "RCStairwell",
+      "name": "Stairwell",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00082DF9",
+      "editor_id": "SatcomArray01bb",
+      "name": "Satellite Facility",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000534AF",
+      "editor_id": "zWheatonArmory",
+      "name": "Wheaton Armory",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000BC4C3",
+      "editor_id": "zcPennAveToSeward",
+      "name": "Penn. Ave/Seward Sq. Metro",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000C25A3",
+      "editor_id": "ShacktownInterior03",
+      "name": "Abandoned Shack",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000BB019",
+      "editor_id": "zDCint08a",
+      "name": "Hotel",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00003A27",
+      "editor_id": "MegatonMensRestroom",
+      "name": "Men's Restroom",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000228AF",
+      "editor_id": "NtlGuardDepot06",
+      "name": "National Guard Armory",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002DEB7",
+      "editor_id": "GrayditchWilksHome",
+      "name": "Wilks' House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000401BB",
+      "editor_id": "zDCint17to21",
+      "name": "Potomac Steamworks",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000C568B",
+      "editor_id": "SatComArray03Interior03",
+      "name": "SatCom Array NN-03d-C",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000CC067",
+      "editor_id": "zArlingtonHouse",
+      "name": "Arlington House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00003A31",
+      "editor_id": "MegatonLucyWestsHouse",
+      "name": "Lucy West's House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F31",
+      "editor_id": "VaultTecHQ01",
+      "name": "Vault-Tec Guest Relations",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00023601",
+      "editor_id": "FFRadioCache04",
+      "name": "Sealed Cistern",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00024D71",
+      "editor_id": "PFallsEulogysPad",
+      "name": "Eulogy's Pad",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000C83E5",
+      "editor_id": "zPlungerSewer",
+      "name": "Shelter",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00016DA8",
+      "editor_id": "JuryStStation01",
+      "name": "Jury St. Station",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F3C",
+      "editor_id": "RooseveltHS02",
+      "name": "Maintenence and Evacuation Tunnel",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001D5F4",
+      "editor_id": "ArefuEwersResidence",
+      "name": "Ewer Residence",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001EEF4",
+      "editor_id": "Tenpenny",
+      "name": "Tenpenny Dummy Cell",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002EE08",
+      "editor_id": "TUStoreRoom",
+      "name": "Storeroom",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0006F9F8",
+      "editor_id": "NtlGuardDepot05",
+      "name": "Depot Offices",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00003B72",
+      "editor_id": "NtnlArchives04",
+      "name": "Archival Strongroom",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F46",
+      "editor_id": "NukaColaPlant01",
+      "name": "Factory Floor",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018522",
+      "editor_id": "NtnlArchives02",
+      "name": "Archives Sub-Basement",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001BC9A",
+      "editor_id": "TepidSewer01",
+      "name": "Tepid Sewer",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000B78CA",
+      "editor_id": "MinefieldInterior04",
+      "name": "Zane House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F50",
+      "editor_id": "DunwichBuilding03",
+      "name": "Virulent Underchambers",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018464",
+      "editor_id": "CliffsideCavern01",
+      "name": "Raider Outpost",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001852C",
+      "editor_id": "Vault112a",
+      "name": "Vault 112",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001A278",
+      "editor_id": "LOBEnterprises03",
+      "name": "L.O.B. Enterprises East Wing",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0004363C",
+      "editor_id": "zAnnandaleTalonHQ",
+      "name": "Talon Company Camp",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F5A",
+      "editor_id": "ArlingtonLibrary02",
+      "name": "Arlington Library Children's Wing",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018536",
+      "editor_id": "Vault106c",
+      "name": "Vault 106 Science Labs",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00022D92",
+      "editor_id": "zDCint17b",
+      "name": "Office Building",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0005AA8A",
+      "editor_id": "GrayditchAbandoned02",
+      "name": "Abandoned Home",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00098736",
+      "editor_id": "FFRaiderCamp03Silo",
+      "name": "Grain Silo",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000B9BA2",
+      "editor_id": "MinefieldInterior03",
+      "name": "Benson House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F64",
+      "editor_id": "RobcoFactory01",
+      "name": "RobCo Factory Floor",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001A28C",
+      "editor_id": "MetroCenter01",
+      "name": "Metro Central",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000244A8",
+      "editor_id": "TLSimpsonHouse",
+      "name": "Simpson Residence",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002AFB0",
+      "editor_id": "UnderworldCarolsPlace",
+      "name": "Carol's Place",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002D0E4",
+      "editor_id": "FortC03",
+      "name": "Launch Control Bunker",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0003D444",
+      "editor_id": "FortIndependence02",
+      "name": "Fort Independence Lower Level",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00067488",
+      "editor_id": "RCLowerDeckFore",
+      "name": "Broken Bow",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00020F92",
+      "editor_id": "LLSouvenirShop",
+      "name": "Souvenir Shop",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0004DD8A",
+      "editor_id": "zDCint05b",
+      "name": "Auto Shop",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000508E6",
+      "editor_id": "AnchorageWM02",
+      "name": "Anchorage Memorial Facility",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0005D5FA",
+      "editor_id": "FFEVendorChests",
+      "name": "FFE vendor chests",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002DCB0",
+      "editor_id": "FFRadioCache07",
+      "name": "Drainage Chamber",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000C25A4",
+      "editor_id": "ShackTownInterior02",
+      "name": "Abandoned Shack",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00033372",
+      "editor_id": "zDCint11a",
+      "name": "Townhome",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0006530E",
+      "editor_id": "zGeorgetownGrocer",
+      "name": "Grocer",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00003A28",
+      "editor_id": "MegatonWomensRestroom",
+      "name": "Women's Restroom",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001BA88",
+      "editor_id": "ShacktownInterior08",
+      "name": "Abandoned Shack",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001FC8C",
+      "editor_id": "FFRadioCache03",
+      "name": "Drainage Chamber",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00029034",
+      "editor_id": "EverGreenMillsBazaar",
+      "name": "Evergreen Mills Bazaar",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000C568C",
+      "editor_id": "SatComArray03Interior02",
+      "name": "SatCom Array NN-03d-B",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00003A32",
+      "editor_id": "MegatonNathanandManyasHouse",
+      "name": "Nathan and Manya's House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00024D72",
+      "editor_id": "PFallsBarracks",
+      "name": "Slaver Barracks",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0005559E",
+      "editor_id": "zPowerStationInterior01",
+      "name": "Derelict Power Plant",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00074EB2",
+      "editor_id": "MuseumAmericanEntrance",
+      "name": "Museum of History Entrance",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F3D",
+      "editor_id": "RooseveltHS01",
+      "name": "Roosevelt Academy",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002EE09",
+      "editor_id": "TUSimoneHouse",
+      "name": "Simone's Home",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0004E1A5",
+      "editor_id": "FFRaiderCamp05Int",
+      "name": "Power Substation",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0007CEDD",
+      "editor_id": "MuseumTech02NEW",
+      "name": "Museum of Technology West Wing",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F47",
+      "editor_id": "AnchorageWM03",
+      "name": "Memorial Service Entrance",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018523",
+      "editor_id": "NtnlArchives01",
+      "name": "The National Archives",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001A26F",
+      "editor_id": "GNR01",
+      "name": "Galaxy News Radio",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00036F5F",
+      "editor_id": "CanterburyUncleRoesHouse",
+      "name": "Ernest \"Uncle\" Roe's House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0004550F",
+      "editor_id": "LLGrandChamber",
+      "name": "The Great Chamber",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00076DA3",
+      "editor_id": "zDCint08b",
+      "name": "Utility",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F51",
+      "editor_id": "DunwichBuilding02",
+      "name": "Forsaken Dunwich Ruins",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001852D",
+      "editor_id": "Vault108a",
+      "name": "Vault 108 - Entrance",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001A279",
+      "editor_id": "GNR02",
+      "name": "GNR Studios",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0004363D",
+      "editor_id": "zPS08Interior",
+      "name": "Power Station",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00099E9D",
+      "editor_id": "Vault101bMS16",
+      "name": "Vault 101 Atrium/Upper Level",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00004357",
+      "editor_id": "MegatonCommonHouse",
+      "name": "Common House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000170E7",
+      "editor_id": "Tenpenny03Player",
+      "name": "Tenpenny Tower - Empty Suite",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F5B",
+      "editor_id": "ArlingtonLibrary01",
+      "name": "Arlington Public Library Lobby",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00018537",
+      "editor_id": "Vault87c",
+      "name": "Reactor Chamber",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001A283",
+      "editor_id": "MetroCenter08",
+      "name": "Anacostia Crossing Station",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0003CADB",
+      "editor_id": "zFFWastelandEncounter08",
+      "name": "Outpost",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0005AA8B",
+      "editor_id": "GrayditchAbandoned01",
+      "name": "Abandoned Home",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0001A28D",
+      "editor_id": "OurLadyHope04",
+      "name": "Dry Sewer",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000244A9",
+      "editor_id": "TLDithersHouse",
+      "name": "Dithers Residence",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002D0E5",
+      "editor_id": "FortC04",
+      "name": "Bomb Storage",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0003D445",
+      "editor_id": "FortIndependence01",
+      "name": "Fort Independence",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00015157",
+      "editor_id": "CitadelLab",
+      "name": "Citadel - Laboratory",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00020F93",
+      "editor_id": "LLWomensRestroom",
+      "name": "Womens Restroom",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0004DD8B",
+      "editor_id": "zDCint05a",
+      "name": "Factory",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000C25A5",
+      "editor_id": "ShackTownInterior01",
+      "name": "Abandoned Shack",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000035D3",
+      "editor_id": "zcChevyToVernon",
+      "name": "Metro Junction",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002D743",
+      "editor_id": "zPS04Interior",
+      "name": "Power Substation",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000572D7",
+      "editor_id": "zToxicDump02",
+      "name": "Office",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0006A8FF",
+      "editor_id": "TaftTunnel02",
+      "name": "Taft Tunnels",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00003A29",
+      "editor_id": "MegatonLucasSimmsHouse",
+      "name": "Lucas Simms' House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002798D",
+      "editor_id": "zDCint09a",
+      "name": "Bunker",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000B8AA5",
+      "editor_id": "MinefieldInterior02",
+      "name": "Gillian House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00003A33",
+      "editor_id": "MegatonBillyCreelsHouse",
+      "name": "Billy Creel's House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000151E3",
+      "editor_id": "MegatonPlayerHouse",
+      "name": "Empty House",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00016D9F",
+      "editor_id": "MarigoldStation01",
+      "name": "Marigold Station",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00017F33",
+      "editor_id": "Tenpenny02",
+      "name": "Tenpenny Suites",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0006FD0F",
+      "editor_id": "zDCWorld03B",
+      "name": "Sunken Sewer",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "01002738",
+      "editor_id": "DLC02zcBaileysToWasteland",
+      "name": "Bailey's Crossroads Metro",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Anchorage.esm"
+    },
+    {
+      "form_id": "010015F5",
+      "editor_id": "TestPhil",
+      "name": "Command Tent",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Anchorage.esm"
+    },
+    {
+      "form_id": "010058D6",
+      "editor_id": "DLC02TEMPArtilleryBase",
+      "name": "Chinese Artillery Outpost",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Anchorage.esm"
+    },
+    {
+      "form_id": "010012B8",
+      "editor_id": "DLC02VSS01",
+      "name": "Outcast Outpost",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Anchorage.esm"
+    },
+    {
+      "form_id": "0100C0F1",
+      "editor_id": "DLC02testText",
+      "name": "Joel's Test Text Cell",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Anchorage.esm"
+    },
+    {
+      "form_id": "0100B4EA",
+      "editor_id": "DLC02zCliffs02",
+      "name": "Field Storage",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Anchorage.esm"
+    },
+    {
+      "form_id": "010026BB",
+      "editor_id": "DLCAnchJChaTestCell",
+      "name": "JCha Test Cell",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Anchorage.esm"
+    },
+    {
+      "form_id": "0100B4EB",
+      "editor_id": "DLC02zCliffs01",
+      "name": "Field Storage",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Anchorage.esm"
+    },
+    {
+      "form_id": "01000E29",
+      "editor_id": "DLC02ArtilleryBase",
+      "name": "Chinese Artillery Outpost",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Anchorage.esm"
+    },
+    {
+      "form_id": "010019F5",
+      "editor_id": "DLC02ChimeraDepot",
+      "name": "Chimera Depot",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Anchorage.esm"
+    },
+    {
+      "form_id": "0100B94C",
+      "editor_id": "DLC02zEndGlacierCave",
+      "name": "Cave Passage",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Anchorage.esm"
+    },
+    {
+      "form_id": "010019F6",
+      "editor_id": "DLC02CommCenter",
+      "name": "Listening Post",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Anchorage.esm"
+    },
+    {
+      "form_id": "0100C89C",
+      "editor_id": "DLC02TestDaryl",
+      "name": "Command Tent",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Anchorage.esm"
+    },
+    {
+      "form_id": "01007CF2",
+      "editor_id": "DLC02CorpseDump",
+      "name": "Command Tent",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Anchorage.esm"
+    },
+    {
+      "form_id": "01001411",
+      "editor_id": "DLC02CommandTent",
+      "name": "Command Tent",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Anchorage.esm"
+    },
+    {
+      "form_id": "010047DD",
+      "editor_id": "DLC02GlacierCave",
+      "name": "Cave Outpost",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Anchorage.esm"
+    },
+    {
+      "form_id": "02000F3C",
+      "editor_id": "DLC01MideaHut",
+      "name": "Midea's Quarters",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "ThePitt.esm"
+    },
+    {
+      "form_id": "02001338",
+      "editor_id": "DLC01SteelMill04",
+      "name": "The Hole",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "ThePitt.esm"
+    },
+    {
+      "form_id": "0200602C",
+      "editor_id": "DLC01zUptownApt",
+      "name": "Abandoned Apartments",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "ThePitt.esm"
+    },
+    {
+      "form_id": "02001339",
+      "editor_id": "DLC01DONOTUSESteelMill03",
+      "name": "Arena Waiting Room",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "ThePitt.esm"
+    },
+    {
+      "form_id": "02004CD7",
+      "editor_id": "DLC01TrainTunnel",
+      "name": "Pitt Tunnel",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "ThePitt.esm"
+    },
+    {
+      "form_id": "02000F3E",
+      "editor_id": "DLC01WernherHideout",
+      "name": "Wernher's Hideout",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "ThePitt.esm"
+    },
+    {
+      "form_id": "02009F44",
+      "editor_id": "DLC01TestJeffQuest",
+      "name": "Abandoned Area",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "ThePitt.esm"
+    },
+    {
+      "form_id": "020010E3",
+      "editor_id": "DLCPittTestPurkey",
+      "name": "Mango power!",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "ThePitt.esm"
+    },
+    {
+      "form_id": "020011AB",
+      "editor_id": "DLC01SteelMill02",
+      "name": "Abandoned Area",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "ThePitt.esm"
+    },
+    {
+      "form_id": "020011AC",
+      "editor_id": "DLC01SteelMill01",
+      "name": "The Mill",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "ThePitt.esm"
+    },
+    {
+      "form_id": "020011AD",
+      "editor_id": "DLC01AshurPalace",
+      "name": "Haven",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "ThePitt.esm"
+    },
+    {
+      "form_id": "02007D87",
+      "editor_id": "DLC01TowerEntrance",
+      "name": "Haven Entrance",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "ThePitt.esm"
+    },
+    {
+      "form_id": "020080AA",
+      "editor_id": "DLC01SupplyPlant",
+      "name": "Supply Plant",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "ThePitt.esm"
+    },
+    {
+      "form_id": "02006355",
+      "editor_id": "DLC01PowerPlant",
+      "name": "Pitt Underground",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "ThePitt.esm"
+    },
+    {
+      "form_id": "0300731E",
+      "editor_id": "DLC03RaiderSilo",
+      "name": "Silo",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "030013C5",
+      "editor_id": "TESTPPurity01COPY",
+      "name": "Jefferson Memorial Rotunda",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03003A21",
+      "editor_id": "DLC03EternalGlowBasement",
+      "name": "Eternal Light Monastery",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03005709",
+      "editor_id": "DLC03Vertibird03",
+      "name": "Vertibird Interior",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03004418",
+      "editor_id": "DLC03AirControlStairs01",
+      "name": "Air Control Tower",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "030045B2",
+      "editor_id": "DLC03PPurity01",
+      "name": "Jefferson Memorial Rotunda",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03000804",
+      "editor_id": "DLC03Vertibird01",
+      "name": "Vertibird Interior",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03000913",
+      "editor_id": "DLC03RelayStation01",
+      "name": "Satellite Facility",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "0300A107",
+      "editor_id": "DLC03Powerworks02",
+      "name": "Old Olney Underground",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03008A0F",
+      "editor_id": "DLC03zAFB01",
+      "name": "Factory",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03000805",
+      "editor_id": "DLC03EnclaveTower",
+      "name": "Satellite Control Tower",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03000806",
+      "editor_id": "DLC03EnclaveBase01",
+      "name": "Mobile Base Crawler",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03001490",
+      "editor_id": "zDLC03CarTunnel",
+      "name": "Rockland Car Tunnel",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "0300739A",
+      "editor_id": "DLC03Powerworks03",
+      "name": "Old Olney S. Wilson Building",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03003D63",
+      "editor_id": "DLC03PPurity03",
+      "name": "Memorial Sub-Basement",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "0300674D",
+      "editor_id": "DLC03JuryStRaiders",
+      "name": "Hank's Electrical Supply",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03000807",
+      "editor_id": "DLC03PresMetro02",
+      "name": "Presidential Metro",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03002D2D",
+      "editor_id": "DLC03WarehouseTraps",
+      "name": "Traps Warehouse",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "0300452A",
+      "editor_id": "DLC03PresMetro03",
+      "name": "Adams AFB Metro Exit",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03003D64",
+      "editor_id": "DLC03PPurity02",
+      "name": "Jefferson Museum and Gift Shop",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03000808",
+      "editor_id": "DLC03PresMetro01",
+      "name": "Presidential Sub Level",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "030011C3",
+      "editor_id": "DLC03EnclaveBase02",
+      "name": "Launch Platform Base",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03000809",
+      "editor_id": "DLC03RelayStation02",
+      "name": "Relay Station",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "030035A1",
+      "editor_id": "DLC03Powerworks01",
+      "name": "Olney Powerworks",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "030095C3",
+      "editor_id": "DLC03zCitadelPit",
+      "name": "Citadel Armory",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03005559",
+      "editor_id": "DLC03Vertibird02",
+      "name": "Vertibird Interior",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03004C7B",
+      "editor_id": "DLC03GhoulHideout",
+      "name": "Museum Authority",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "0400AFDC",
+      "editor_id": "DLC04MedicalTent01",
+      "name": "Marcella's Tent",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04002EFE",
+      "editor_id": "DLC04zTestJoel",
+      "name": "Joel's Test Cell",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400F05A",
+      "editor_id": "DLC04Lighthouse",
+      "name": "Lighthouse",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400C828",
+      "editor_id": "DLC04Bank",
+      "name": "People's Bank of Point Lookout",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400E27C",
+      "editor_id": "DLC04Barge",
+      "name": "Belowdecks",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04010AB8",
+      "editor_id": "DLC04zzCave01",
+      "name": "Cave",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04008125",
+      "editor_id": "DLC04surveyHole03",
+      "name": "Excavated Muck Hole",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400731F",
+      "editor_id": "DLC04SpyTunnel",
+      "name": "Runoff Pipe",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04010AB9",
+      "editor_id": "DLC04zzBasement",
+      "name": "Basement",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "040072DA",
+      "editor_id": "DLC04zTestDuchessGambitCabin",
+      "name": "Duchess Gambit Cabin",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400BF1A",
+      "editor_id": "DLC04CampShackTorture",
+      "name": "Interrogation Room A",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400C6FE",
+      "editor_id": "DLC04MedicalTent04",
+      "name": "Administration Tent",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04008126",
+      "editor_id": "DLC04surveyHole02",
+      "name": "Excavated Muck Hole",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04010ABA",
+      "editor_id": "DLC04zzCellar",
+      "name": "Cellar",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04004E2D",
+      "editor_id": "DLC04BlackhallManor01",
+      "name": "Blackhall Manor",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400DF23",
+      "editor_id": "DLC04CampPipe01",
+      "name": "Septic Tunnel Access",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400C6FF",
+      "editor_id": "DLC04MedicalTent03",
+      "name": "Medical Tent",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400811D",
+      "editor_id": "DLC04ShackGrower",
+      "name": "Run-down Shack",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400977F",
+      "editor_id": "DLC04Lab01",
+      "name": "Underground Lab",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400E793",
+      "editor_id": "DLC04CampShackBunkhouse02",
+      "name": "Bunkhouse B",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04010ABB",
+      "editor_id": "DLC04zzShack02",
+      "name": "Shack",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "040049CD",
+      "editor_id": "DLC04zTestSeaCave02",
+      "name": "Sea Cave Test 2",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400C2B4",
+      "editor_id": "DLC04Submarine",
+      "name": "SSN-37-1A",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400C700",
+      "editor_id": "DLC04MedicalTent02",
+      "name": "Medical Tent",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400811E",
+      "editor_id": "DLC04ShackHardwareStore",
+      "name": "Haley's Hardware",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400FCF2",
+      "editor_id": "DLC04zTestMarkiepoo",
+      "name": "Poo's Test Cell",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400B58A",
+      "editor_id": "DLC04ShackTrapperBasement",
+      "name": "Cellar",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400E794",
+      "editor_id": "DLC04CampShackBunkhouse01",
+      "name": "Bunkhouse A",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04010ABC",
+      "editor_id": "DLC04zzShop02",
+      "name": "Vacant Shop",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400B85A",
+      "editor_id": "DLC04SteamboatInt01",
+      "name": "Engine Room",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400928B",
+      "editor_id": "DLC04SeaCave",
+      "name": "Sea Cave",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400B045",
+      "editor_id": "DLC04RitualSiteBasement",
+      "name": "Burned-Out Basement",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400BF1D",
+      "editor_id": "DLC04CampShackTorture02",
+      "name": "Interrogation Room B",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400811F",
+      "editor_id": "DLC04ShackTrapper",
+      "name": "Trapper's Shack",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400D971",
+      "editor_id": "DLC04Recruiter",
+      "name": "Recruitment Station",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04007323",
+      "editor_id": "DLC04SpyBunker",
+      "name": "Chinese Intelligence Bunker",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400E795",
+      "editor_id": "DLC04MotelOffice",
+      "name": "Homestead Motel Office",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04010ABD",
+      "editor_id": "DLC04zzCafe01",
+      "name": "Cafe",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400F28F",
+      "editor_id": "DLC04CoastalGrotto01",
+      "name": "Coastal Grotto",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "040040AC",
+      "editor_id": "DLC04Cathedral01",
+      "name": "Ark & Dove Cathedral",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04008120",
+      "editor_id": "DLC04ShackMoonshiner",
+      "name": "Moonshiner Shack",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400E796",
+      "editor_id": "DLC04MotelRoom1G",
+      "name": "Room 1G",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04010ABE",
+      "editor_id": "DLC04zzShack01",
+      "name": "Shack",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04009B39",
+      "editor_id": "DLC04CoastalGrotto02",
+      "name": "Plik's Safari",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04008121",
+      "editor_id": "DLC04MotelRoom1D",
+      "name": "Room 1D",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400494F",
+      "editor_id": "DLC04zTestSeaCave",
+      "name": "Sea Cave",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400E91D",
+      "editor_id": "DLC04BogEntrance",
+      "name": "Bog Entrance",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400E797",
+      "editor_id": "DLC04MotelRoom1K",
+      "name": "Room 1K",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04010ABF",
+      "editor_id": "DLC04zzShop01",
+      "name": "Abandoned Shop",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04008122",
+      "editor_id": "DLC04Mine02",
+      "name": "Miner's Rest",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04010EEE",
+      "editor_id": "DLC04VendorChestsCell",
+      "name": "Buried Vendor Chests",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04010AB6",
+      "editor_id": "DLC04zzCave02",
+      "name": "Cave",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400E798",
+      "editor_id": "DLC04CampOffices",
+      "name": "Administration",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04008123",
+      "editor_id": "DLC04Mine01",
+      "name": "Herzog Mine",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400D6AF",
+      "editor_id": "DLC04CampMorgue",
+      "name": "Morgue",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400F8AB",
+      "editor_id": "DLC04BlackhallManor02",
+      "name": "Basement",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04012C3B",
+      "editor_id": "DLC04zTestDar",
+      "name": "Duchess Gambit Cabin",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04002881",
+      "editor_id": "DLC04Mansion01",
+      "name": "Calvert Mansion",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04010AC1",
+      "editor_id": "DLC04PanicRoom",
+      "name": "Panic Room",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04002EDF",
+      "editor_id": "DLC04surveyHole01",
+      "name": "Excavated Muck Hole",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04008853",
+      "editor_id": "DLC04Mine03",
+      "name": "Blackdamp Shaft",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "05000F96",
+      "editor_id": "DLC05RobotAssembly",
+      "name": "Robot Assembly",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "05002FD1",
+      "editor_id": "DLC05SpaceBridge02",
+      "name": "Space Walk",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "05008EC7",
+      "editor_id": "DLC05ResearchLab",
+      "name": "Research Lab",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "05007397",
+      "editor_id": "DLC05sewer01",
+      "name": "Maintenance Level",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "05000EF8",
+      "editor_id": "DLC05LivingQuarters",
+      "name": "Living Quarters",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "05002FD2",
+      "editor_id": "DLC05EngineCore",
+      "name": "Engineering Core",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "05004A12",
+      "editor_id": "DLC05ExLab03",
+      "name": "Experimentation Lab",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "05003721",
+      "editor_id": "DLC05CryoLab02",
+      "name": "Cryo Storage",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "050034DD",
+      "editor_id": "DLC05EngineRoom",
+      "name": "Engine Room",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "0500098B",
+      "editor_id": "DLC05CargoHold",
+      "name": "Cargo Hold",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "05002FD3",
+      "editor_id": "DLC05Steamworks",
+      "name": "Steamworks",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "0500481F",
+      "editor_id": "DLC05DeathRayHub02",
+      "name": "Death Ray Control",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "05004A13",
+      "editor_id": "DLC05ExLab04",
+      "name": "Biological Research",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "0500098C",
+      "editor_id": "DLC05TestRepairBay",
+      "name": "Repair Bay",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "05001616",
+      "editor_id": "DLC05CryoLab01",
+      "name": "Cryo Lab",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "05004820",
+      "editor_id": "DLC05DeathRayHub01",
+      "name": "Death Ray Hub",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "05004A14",
+      "editor_id": "DLC05ExLab02",
+      "name": "Weapons Lab",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "0500096F",
+      "editor_id": "DLC05HoldingCells",
+      "name": "Holding Cells",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "050047BD",
+      "editor_id": "DLC05sewer02",
+      "name": "Waste Disposal",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "0500B531",
+      "editor_id": "DLC05testCoreOverhaul",
+      "name": "Engineering Core",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "05002FCE",
+      "editor_id": "DLC05Bridge",
+      "name": "The Bridge",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "0500428E",
+      "editor_id": "DLC05SpaceBridge01",
+      "name": "Decompression Chamber",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "05009C70",
+      "editor_id": "DLC05TestJeffB02",
+      "name": "Cargo Hold",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "05000F94",
+      "editor_id": "DLC05testJesse",
+      "name": "Hangar",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "05002FCF",
+      "editor_id": "DLC05ExLab01",
+      "name": "Observation Deck",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    },
+    {
+      "form_id": "05000F95",
+      "editor_id": "DLC05Hangar",
+      "name": "Hangar",
+      "interior": true,
+      "worldspace": "",
+      "plugin": "Zeta.esm"
+    }
+  ]
+}

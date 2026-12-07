@@ -1,0 +1,15 @@
+# Enclave, Raven Rock, and Vault 101 lore (2277).
+
+[[entry]]
+id = "enclave-overview"
+text = "The Enclave claims to be the surviving government of the United States, broadcasting President John Henry Eden's speeches over Enclave Radio while deploying Vertibirds, eyebots, and advanced Power Armor troops from Raven Rock."
+keywords = ["enclave", "eden", "autumn", "raven rock", "vertibird", "eyebot", "hellfire", "government"]
+known_by = "everyone"
+depth = "common"
+
+[[entry]]
+id = "vault101-overview"
+text = "Vault 101 sits buried beneath Springvale, sealed under the motto 'Born in the Vault, die in the Vault.' Until recently nobody outside had seen its massive gear door open in decades."
+keywords = ["vault 101", "vault", "101", "overseer", "amata", "butch", "tunnel snakes", "springvale", "jumpsuit"]
+known_by = "everyone"
+depth = "common"

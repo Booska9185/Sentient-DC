@@ -1,0 +1,90 @@
+{
+  "world_id": "fixture_world_mwse",
+  "active_cell": "Seyda Neen",
+  "player": {
+    "name": "Test Wanderer",
+    "race": "dark elf",
+    "gender": "Male",
+    "class": "Adventurer",
+    "level": 1,
+    "health": { "current": 45, "base": 45 },
+    "magicka": { "current": 100, "base": 100 },
+    "fatigue": { "current": 170, "base": 170 },
+    "attributes": {
+      "Willpower": 30,
+      "Luck": 40,
+      "Agility": 50,
+      "Speed": 50,
+      "Endurance": 40,
+      "Strength": 50,
+      "Intelligence": 40,
+      "Personality": 30
+    },
+    "skills": {
+      "Block": 35,
+      "Light Armor": 10,
+      "Short Blade": 15,
+      "Long Blade": 25,
+      "Athletics": 25,
+      "Hand-to-Hand": 5,
+      "Speechcraft": 5
+    },
+    "bounty": 0,
+    "reputation": 0,
+    "factions": ["Mages Guild (Apprentice)"],
+    "equipped_gear": [
+      { "name": "Common Shoes", "id": "common_shoes_01" },
+      { "name": "Common Shirt", "id": "common_shirt_01" }
+    ],
+    "inventory": [
+      { "name": "Flin", "count": 1, "id": "potion_cyro_whiskey_01" },
+      { "name": "Gold", "count": 108, "id": "gold_001" }
+    ]
+  },
+  "nearby_entities": [
+    {
+      "id": "fargoth",
+      "name": "Fargoth",
+      "type": "NPC",
+      "x": -10120,
+      "y": -71366,
+      "z": 153,
+      "distance": 1088
+    },
+    {
+      "id": "mudcrab",
+      "name": "Mudcrab",
+      "type": "Creature",
+      "x": -15239,
+      "y": -67874,
+      "z": 175,
+      "distance": 5073
+    },
+    {
+      "id": "ex_nord_door_01",
+      "name": "ex_nord_door_01",
+      "type": "Door",
+      "x": -11655,
+      "y": -70979,
+      "z": 345,
+      "distance": 595,
+      "proximity": "vicinity"
+    }
+  ],
+  "target": {
+    "id": "fargoth",
+    "name": "Fargoth",
+    "type": "NPC",
+    "race": "wood elf",
+    "gender": "Male",
+    "class": "Commoner",
+    "faction": "Thieves Guild (Associate)",
+    "level": 1,
+    "attributes": { "Agility": 50 },
+    "skills": { "Sneak": 35 },
+    "inventory": [
+      { "name": "Gold", "count": 1, "id": "gold_001" }
+    ]
+  },
+  "custom_mod_info": "fixture only"
+}

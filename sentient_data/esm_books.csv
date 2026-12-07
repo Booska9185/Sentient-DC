@@ -1,0 +1,22 @@
+source_esm,book_id,title,weight,value,is_scroll,skill_id,script_id,text_length
+Fallout3.esm,MS03SurvivalGuideBookItem,Wasteland Survival Guide,,,0,,,317
+Fallout3.esm,FFUndeworldParadiseLostBook,Paradise Lost,,,0,,,284
+Fallout3.esm,BabyBookStatic,You're SPECIAL!,,,0,,,206
+Fallout3.esm,BookSkillExplosives,Duck and Cover!,,,0,,,296
+Fallout3.esm,BookSkillBigGuns,U.S. Army: 30 Handy Flamethrower Recipes,,,0,,,342
+Fallout3.esm,BookSkillLockpicking,Tumblers Today,,,0,,,290
+Fallout3.esm,BookSkillSneak,Chinese Army: Spec. Ops. Training Manual,,,0,,,342
+Fallout3.esm,BookSkillSpeech,"Lying, Congressional Style",,,0,,,304
+Fallout3.esm,BookSkillMedicine,D.C. Journal of Internal Medicine,,,0,,,325
+Fallout3.esm,BookSkillBarter,Tales of a Junktown Jerky Vendor,,,0,,,320
+Fallout3.esm,BookSkillEnergyWeapons,Nikola Tesla and You,,,0,,,298
+Fallout3.esm,BookSkillMelee,Grognak the Barbarian,,,0,,,293
+Fallout3.esm,BookSkillUnarmed,Pugilism Illustrated,,,0,,,299
+Fallout3.esm,BookSkillSmallGuns,Guns and Bullets,,,0,,,293
+Fallout3.esm,BookSkillRepair,Dean's Electronics,,,0,,,300
+Fallout3.esm,BookSkillScience,Big Book of Science,,,0,,,295
+Fallout3.esm,MS03GuideManuscript,Survival Guide Manuscript,,,0,,,142
+Fallout3.esm,MS03ScienceBook,Big Book of Science,,,0,,,290
+Fallout3.esm,MS03MotivationalBook,Motivational Secrets of the Stars,,,0,,,239
+PointLookout.esm,DLC04GhoulEcologyBook,10 Indisputable Rules On Ghouls,,,0,,,170
+PointLookout.esm,DLC04MirelurkEcologyBook,Marsh Hunting Tips Vol IV: Mirelurks,,,0,,,178

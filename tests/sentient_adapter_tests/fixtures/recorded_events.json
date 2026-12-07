@@ -1,0 +1,42 @@
+{
+  "mwse_dialogue": {
+    "command": "record_dialogue",
+    "world_id": "fixture_world_mwse",
+    "npc": "Fargoth",
+    "npc_id": "fargoth",
+    "prompt": "Greeting",
+    "reply": "Welcome, outlander.",
+    "request_id": "dlg_fixture_001"
+  },
+  "openmw_journal": {
+    "command": "record_event",
+    "event": "Quest Journal Updated: The package was delivered.",
+    "world_id": "fixture_world_openmw",
+    "player_data": {
+      "name": "Test Wanderer",
+      "cell": "Seyda Neen",
+      "known_spells": [],
+      "inventory": []
+    },
+    "nearby_entities": [
+      {
+        "id": "fargoth",
+        "name": "Fargoth",
+        "type": "NPC",
+        "distance": 100
+      }
+    ],
+    "request_id": "evt_fixture_001"
+  },
+  "mwse_environmental": {
+    "command": "record_event",
+    "event": "Mudcrab died from environmental damage in Seyda Neen.",
+    "world_id": "fixture_world_mwse",
+    "event_id": "evt_fixture_002",
+    "line_of_sight": { "has_line_of_sight": false, "target_id": "mudcrab" },
+    "detection": { "detected": true, "detector_id": "imperial_guard" },
+    "environmental_events": [
+      { "type": "death", "cause": "environmental_damage", "entity_id": "mudcrab" }
+    ]
+  }
+}

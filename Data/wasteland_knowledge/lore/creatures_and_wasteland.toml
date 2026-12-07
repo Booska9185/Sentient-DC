@@ -1,0 +1,22 @@
+# Wasteland creatures, mutants, ghouls, and robots (2277).
+
+[[entry]]
+id = "creatures-super-mutants"
+text = "Capital Wasteland Super Mutants are hulking, yellow-skinned FEV mutants emerging from Vault 87. Almost all are hostile raiders dragging captives to Vault 87 for 'green stuff,' though rare peaceful exceptions like Fawkes and Uncle Leo exist."
+keywords = ["super mutant", "mutie", "vault 87", "behemoth", "centaur", "fawkes", "uncle leo", "fev"]
+known_by = "everyone"
+depth = "common"
+
+[[entry]]
+id = "creatures-ghouls"
+text = "Ghouls are radiation-scarred survivors who can live for centuries. Sane ghouls keep their minds and gather in places like Underworld, while Feral Ghouls have lost all reason to brain rot and attack anything living."
+keywords = ["ghoul", "feral", "smoothskin", "glowing one", "reaver", "radiation", "rads"]
+known_by = "everyone"
+depth = "common"
+
+[[entry]]
+id = "creatures-robots-and-beasts"
+text = "Pre-war RobCo and General Atomics robots — Protectrons, Mister Handys, Mister Gutsys, Robobrains, and Sentry Bots — still patrol ruins on decades-old orders. Out in the scrub, Deathclaws, Yao Guai, Mirelurks, Radscorpions, and Mole Rats hunt unwary travelers."
+keywords = ["robot", "protectron", "handy", "gutsy", "robobrain", "sentry", "deathclaw", "mirelurk", "yao guai", "radscorpion", "brahmin"]
+known_by = "everyone"
+depth = "common"

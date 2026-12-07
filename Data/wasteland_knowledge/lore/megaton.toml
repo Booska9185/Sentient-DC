@@ -1,0 +1,29 @@
+# Megaton lore (Capital Wasteland, 2277).
+
+[[entry]]
+id = "megaton-overview"
+text = "Megaton is a walled scrap-metal town built inside a bomb crater just south of Springvale and Vault 101. At the bottom of the crater sits an undetonated pre-war atomic bomb surrounded by radioactive puddle water."
+keywords = ["megaton", "crater", "bomb", "atomic", "scrap", "springvale", "town", "here"]
+known_by = "everyone"
+depth = "common"
+
+[[entry]]
+id = "megaton-moriarty-craterside"
+text = "Moriarty's Saloon overlooks the crater where Colin Moriarty sells whiskey and information while Gob tends bar; across the walkway Moira Brown runs Craterside Supply and works on her Wasteland Survival Guide."
+keywords = ["moriarty", "saloon", "gob", "moira", "craterside", "supply", "bar", "shop", "trade", "repair"]
+known_by = "locals:Megaton"
+depth = "common"
+
+[[entry]]
+id = "megaton-church-and-water"
+text = "Confessor Cromwell preaches to the Children of Atom around the live bomb in the crater floor, while Walter tends Megaton's leaky water pipes and Doc Church patches up the wounded in the clinic."
+keywords = ["cromwell", "atom", "children", "church", "walter", "pipes", "water", "doc church", "clinic", "heal", "doctor"]
+known_by = "locals:Megaton"
+depth = "common"
+
+[[entry]]
+id = "megaton-law-and-burke"
+text = "Sheriff Lucas Simms keeps order in Megaton and lives near the gate with his son Harden; a shady newcomer in a dark suit named Mister Burke has been lurking in Moriarty's Saloon asking about the bomb."
+keywords = ["simms", "sheriff", "burke", "guard", "stockholm", "gate", "steel", "jericho", "nova"]
+known_by = "locals:Megaton"
+depth = "common"

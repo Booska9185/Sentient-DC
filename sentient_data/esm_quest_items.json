@@ -1,0 +1,9878 @@
+[
+ {
+  "edid": "MQ02ThreeDogsHeadwrap",
+  "formid": "00073FEC",
+  "name": "Three Dog's Head Wrap",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS10LindensOutcastPowerArmor",
+  "formid": "00070877",
+  "name": "Linden's Outcast Power Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS04AmorousAttire",
+  "formid": "000C8E07",
+  "name": "Naughty Nightwear",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS04LeskosLabCoat",
+  "formid": "000C24F9",
+  "name": "Lesko's Lab Coat",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS03EnvironmentSuit",
+  "formid": "000C09D4",
+  "name": "Environment Suit",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS09VancesOutfit",
+  "formid": "00083C5C",
+  "name": "Vance's Longcoat Outfit",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS10RewardOasisVillagerHood",
+  "formid": "0005A6CB",
+  "name": "Poplar's Hood",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS10RewardOutfitOasisDruid",
+  "formid": "0005A6CA",
+  "name": "Maple's Garb",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS03SurgicalMask",
+  "formid": "0003E591",
+  "name": "Surgical Mask",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MQ04PlayerOutfit",
+  "formid": "000ABBE2",
+  "name": "Pre-War Outfit and Watch",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS18RangerBattlearmor",
+  "formid": "00023030",
+  "name": "Ranger Battle Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS15ButtonsWig",
+  "formid": "0008A6DD",
+  "name": "Button's Wig",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS03StealthHat",
+  "formid": "0007C17D",
+  "name": "Shady Hat",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS16VaultSuit101Utility",
+  "formid": "0007C17C",
+  "name": "Modified Utility Jumpsuit",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS14PowerArmorMorphine",
+  "formid": "0007836E",
+  "name": "Prototype Medic Power Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS06LincolnsHat",
+  "formid": "0004445B",
+  "name": "Lincoln's Hat",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS13Collar",
+  "formid": "0003D1FE",
+  "name": "Slave Collar",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS03VaultSuit101Armored",
+  "formid": "00034121",
+  "name": "Armored Vault 101 Jumpsuit",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS02SuitHelmetMechanist",
+  "formid": "00034120",
+  "name": "The Mechanist's Helmet",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS02SuitHelmetAntagonizer",
+  "formid": "0003411F",
+  "name": "The AntAgonizer's Helmet",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS02SuitMechanist",
+  "formid": "0003411E",
+  "name": "The Mechanist's Costume",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS02SuitAntagonizer",
+  "formid": "0003411D",
+  "name": "The AntAgonizer's Costume",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS18RangerHelmet",
+  "formid": "00034105",
+  "name": "Ranger Battle Helmet",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MQ04SlasherMask",
+  "formid": "000340FC",
+  "name": "Pint-Sized Slasher Mask",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS01OutfitRedHat",
+  "formid": "000340EB",
+  "name": "Red's Bandana",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS01OutfitRed",
+  "formid": "000340EA",
+  "name": "Red's Jumpsuit",
+  "type": "ARMO"
+ },
+ {
+  "edid": "PipBoyGlove",
+  "formid": "00025B83",
+  "name": "Pip-Boy Glove",
+  "type": "ARMO"
+ },
+ {
+  "edid": "PipBoyNPC",
+  "formid": "000236D8",
+  "name": "Pip-Boy 3000",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS12GhoulMask",
+  "formid": "0001DC1C",
+  "name": "Ghoul Mask",
+  "type": "ARMO"
+ },
+ {
+  "edid": "PipBoy",
+  "formid": "00015038",
+  "name": "Pip-Boy 3000",
+  "type": "ARMO"
+ },
+ {
+  "edid": "MS03SurvivalGuideBookItem",
+  "formid": "000C5634",
+  "name": "Wasteland Survival Guide",
+  "type": "BOOK"
+ },
+ {
+  "edid": "MS03GuideManuscript",
+  "formid": "0002D3B2",
+  "name": "Survival Guide Manuscript",
+  "type": "BOOK"
+ },
+ {
+  "edid": "MS03ScienceBook",
+  "formid": "0002D3A4",
+  "name": "Big Book of Science",
+  "type": "BOOK"
+ },
+ {
+  "edid": "MS03MotivationalBook",
+  "formid": "0002D3A3",
+  "name": "Motivational Secrets of the Stars",
+  "type": "BOOK"
+ },
+ {
+  "edid": "MS18DonovansWrench",
+  "formid": "00070CD4",
+  "name": "Donovan's Wrench",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS17FinSheetMusicBook",
+  "formid": "0006835F",
+  "name": "Sheet Music Book",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS05NukaColaDisk",
+  "formid": "000CADE6",
+  "name": "Nuka-Cola Clear Formula",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS08AndroidComponent",
+  "formid": "000C8503",
+  "name": "Android Component",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS15PrizeVoucher",
+  "formid": "000BF20F",
+  "name": "Archives Prize Voucher",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS10RewardBearCharm",
+  "formid": "0005A6CE",
+  "name": "Yew's Bear Charm",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS10TestTubeFull",
+  "formid": "000504DA",
+  "name": "Birch's Sap",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS10TestTubeEmpty",
+  "formid": "000504D7",
+  "name": "Empty Sap Container",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS10Liniment",
+  "formid": "0003E56A",
+  "name": "Laurel's Liniment",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS17SoilStrad",
+  "formid": "000033FF",
+  "name": "Soil Stradivarius",
+  "type": "MISC"
+ },
+ {
+  "edid": "SchematicsShishkebabItem",
+  "formid": "000BB000",
+  "name": "Schematics - Shishkebab",
+  "type": "MISC"
+ },
+ {
+  "edid": "SchematicsRockItLauncherItem",
+  "formid": "000BAFFF",
+  "name": "Schematics - Rock-It Launcher",
+  "type": "MISC"
+ },
+ {
+  "edid": "SchematicsRailwayRifleItem",
+  "formid": "000BAFFE",
+  "name": "Schematics - Railway Rifle",
+  "type": "MISC"
+ },
+ {
+  "edid": "SchematicsNukaCocktailItem",
+  "formid": "000BAFFD",
+  "name": "Schematics - Nuka-Grenade",
+  "type": "MISC"
+ },
+ {
+  "edid": "SchematicsDeathclawGauntletItem",
+  "formid": "000BAFFC",
+  "name": "Schematics - Deathclaw Gauntlet",
+  "type": "MISC"
+ },
+ {
+  "edid": "SchematicsBottlecapMineItem",
+  "formid": "000BAFFB",
+  "name": "Schematics - Bottlecap Mine",
+  "type": "MISC"
+ },
+ {
+  "edid": "SchematicsDartGunItem",
+  "formid": "000BAFFA",
+  "name": "Schematics - Dart Gun",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS15SecurityModule",
+  "formid": "0005B5A9",
+  "name": "Computer Password Module",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS03LibraryArchivesHolotape",
+  "formid": "0006CA30",
+  "name": "Media Archives Holotape",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS03LibraryCatalogueHolotape",
+  "formid": "0006CA2F",
+  "name": "Card Catalog Holotape",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS15DeclarationRolledForged",
+  "formid": "0006B192",
+  "name": "Forged Declaration",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS02AntResin",
+  "formid": "0006AA59",
+  "name": "Ant Resin",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS08Note",
+  "formid": "0005FAE6",
+  "name": "Holotape",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS06DraftPoster",
+  "formid": "0004525A",
+  "name": "Civil War Draft Poster",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS06ActionAbe",
+  "formid": "00045258",
+  "name": "Action Abe Action Figure",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS06AssassinationPoster",
+  "formid": "00045256",
+  "name": "John Wilkes Booth Wanted Poster",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS06LincolnDiary",
+  "formid": "00045254",
+  "name": "Lincoln's Diary",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS06Pennies",
+  "formid": "00045252",
+  "name": "Antique Lincoln Coin Collection",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS18FinGeomapper",
+  "formid": "00040D4D",
+  "name": "Geomapper Module",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadUARM",
+  "formid": "00038958",
+  "name": "Bobblehead - Unarmed",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadSPCH",
+  "formid": "00038956",
+  "name": "Bobblehead - Speech",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadSNEK",
+  "formid": "00038955",
+  "name": "Bobblehead - Sneak",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadSGUN",
+  "formid": "00038954",
+  "name": "Bobblehead - Small Guns",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadSCNC",
+  "formid": "00038953",
+  "name": "Bobblehead - Science",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadREPR",
+  "formid": "00038952",
+  "name": "Bobblehead - Repair",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadMELE",
+  "formid": "00038951",
+  "name": "Bobblehead - Melee Weapons",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadMEDI",
+  "formid": "00038950",
+  "name": "Bobblehead - Medicine",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadLOCK",
+  "formid": "00038931",
+  "name": "Bobblehead - Lockpick",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadEXPL",
+  "formid": "00038930",
+  "name": "Bobblehead - Explosives",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadERGW",
+  "formid": "0003892F",
+  "name": "Bobblehead - Energy Weapons",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadBGUN",
+  "formid": "00038906",
+  "name": "Bobblehead - Big Guns",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadBART",
+  "formid": "000388F3",
+  "name": "Bobblehead - Barter",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadLUK",
+  "formid": "000388E6",
+  "name": "Bobblehead - Luck",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadAGL",
+  "formid": "000388E5",
+  "name": "Bobblehead - Agility",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadINT",
+  "formid": "0003885C",
+  "name": "Bobblehead - Intelligence",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadCHA",
+  "formid": "00038850",
+  "name": "Bobblehead - Charisma",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadEND",
+  "formid": "00038834",
+  "name": "Bobblehead - Endurance",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadPER",
+  "formid": "00038833",
+  "name": "Bobblehead - Perception",
+  "type": "MISC"
+ },
+ {
+  "edid": "BobbleheadSTR",
+  "formid": "00038832",
+  "name": "Bobblehead - Strength",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS13CollarMiscObj",
+  "formid": "00022FF0",
+  "name": "Slave Collar",
+  "type": "MISC"
+ },
+ {
+  "edid": "MQ08GECK",
+  "formid": "0003D34D",
+  "name": "G.E.C.K.",
+  "type": "MISC"
+ },
+ {
+  "edid": "MQ09FEVVial",
+  "formid": "0003BD33",
+  "name": "Modified FEV Virus",
+  "type": "MISC"
+ },
+ {
+  "edid": "FissionBattery",
+  "formid": "00033BC6",
+  "name": "Fission Battery",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS03Observer",
+  "formid": "00030663",
+  "name": "Observer",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS01Lucky8ball",
+  "formid": "0002EDFB",
+  "name": "Lucky 8 Ball",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS03TelemetryUnit",
+  "formid": "0002D3B4",
+  "name": "RobCo Processor Widget",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS03HistoryHolotape",
+  "formid": "0002D3B3",
+  "name": "Rivet City Historical Record",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS03Sanitizer",
+  "formid": "0002D3A5",
+  "name": "Food Sanitizer",
+  "type": "MISC"
+ },
+ {
+  "edid": "MQ04Brochure",
+  "formid": "000296C0",
+  "name": "Military School Brochure",
+  "type": "MISC"
+ },
+ {
+  "edid": "MQ04Chandelier",
+  "formid": "000291D7",
+  "name": "Chandelier",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS06Poster",
+  "formid": "00028EE9",
+  "name": "Lincoln Memorial Poster",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS06Recording",
+  "formid": "00028EE6",
+  "name": "Lincoln's Voice",
+  "type": "MISC"
+ },
+ {
+  "edid": "MQ04RollerSkate",
+  "formid": "000285F8",
+  "name": "Rollerskate",
+  "type": "MISC"
+ },
+ {
+  "edid": "MQ04Undies",
+  "formid": "000270F0",
+  "name": "Lacy Underwear",
+  "type": "MISC"
+ },
+ {
+  "edid": "MQ02VirgoIIDish",
+  "formid": "0002393C",
+  "name": "Virgo II Dish",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS15MuseumToken",
+  "formid": "00022419",
+  "name": "Museum Token",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS15Ink",
+  "formid": "00003AA2",
+  "name": "Ink Container",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS15BillofRightsRolled",
+  "formid": "00003A82",
+  "name": "Bill of Rights",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS15MagnaCartaRolled",
+  "formid": "00003A80",
+  "name": "Magna Carta",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS15DeclarationRolled",
+  "formid": "00003A7F",
+  "name": "Declaration of Independence",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS09VancesProposal",
+  "formid": "0001CFAF",
+  "name": "Vance's Proposal",
+  "type": "MISC"
+ },
+ {
+  "edid": "MQ05Fuse",
+  "formid": "0001A168",
+  "name": "Fuse",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS09SealedEnvelope",
+  "formid": "0001890A",
+  "name": "Lucy's Sealed Envelope",
+  "type": "MISC"
+ },
+ {
+  "edid": "MS04FireAntGuardFlame2HL",
+  "formid": "000C58EE",
+  "name": "Flamer",
+  "type": "WEAP"
+ },
+ {
+  "edid": "RobobrainMesmetron",
+  "formid": "000BF5A4",
+  "name": "Mesmetron",
+  "type": "WEAP"
+ },
+ {
+  "edid": "MS04QueenAnt2HL",
+  "formid": "000B8793",
+  "name": "Acid Spit",
+  "type": "WEAP"
+ },
+ {
+  "edid": "MQ11AutumnLaserPistol",
+  "formid": "000ABBE4",
+  "name": "Col. Autumn's Laser Pistol",
+  "type": "WEAP"
+ },
+ {
+  "edid": "MS04FireAntSoldierFlame2HL",
+  "formid": "0009E8DF",
+  "name": "Flamer",
+  "type": "WEAP"
+ },
+ {
+  "edid": "MS04FireAntWorkerFlame2HL",
+  "formid": "00078C60",
+  "name": "Flamer",
+  "type": "WEAP"
+ },
+ {
+  "edid": "WeapUniqueWazerWifle",
+  "formid": "00061793",
+  "name": "Wazer Wifle",
+  "type": "WEAP"
+ },
+ {
+  "edid": "LibertyPrimeWeapBomb",
+  "formid": "0005932F",
+  "name": "LibertyPrimeWeapBomb",
+  "type": "WEAP"
+ },
+ {
+  "edid": "LibertyPrimeLaser",
+  "formid": "00033FE2",
+  "name": "Liberty Laser",
+  "type": "WEAP"
+ },
+ {
+  "edid": "MS06LincolnsRifle",
+  "formid": "0003C07A",
+  "name": "Lincoln's Repeater",
+  "type": "WEAP"
+ },
+ {
+  "edid": "MS03BaitGrenade",
+  "formid": "00030664",
+  "name": "Mirelurk Bait Grenade",
+  "type": "WEAP"
+ },
+ {
+  "edid": "MS03Repellent",
+  "formid": "0002D3B7",
+  "name": "Repellent Stick",
+  "type": "WEAP"
+ },
+ {
+  "edid": "MQ04Mine",
+  "formid": "00028172",
+  "name": "Frag Mine",
+  "type": "WEAP"
+ },
+ {
+  "edid": "MQ04RollingPin",
+  "formid": "00029769",
+  "name": "Rolling Pin",
+  "type": "WEAP"
+ },
+ {
+  "edid": "MQ04SlasherKnife",
+  "formid": "0002869C",
+  "name": "Slasher Knife",
+  "type": "WEAP"
+ },
+ {
+  "edid": "TenpennyResidentKey",
+  "formid": "0007CF72",
+  "name": "Tenpenny Resident's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "VeraWeatherlyRoomKey",
+  "formid": "0007CF64",
+  "name": "Vera Weatherly's Room Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DoctorPrestonRoomKey",
+  "formid": "0007CF5E",
+  "name": "Dr. Preston's Room Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "FlakShrapnelRoomKey",
+  "formid": "0007CF5D",
+  "name": "Flak and Shrapnel's Room Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "BannonRoomKey",
+  "formid": "0007CF5C",
+  "name": "Bannon's Room Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "StaleyRoomKey",
+  "formid": "0007CF3C",
+  "name": "Staley's Room Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "CantelliRoomKey",
+  "formid": "0007CF0A",
+  "name": "Cantelli's Room Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "SeagraveHolmesRoomKey",
+  "formid": "0007CE57",
+  "name": "Seagrave Holme's Room Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "AllistairTenpennySuiteKey",
+  "formid": "000747D4",
+  "name": "Allistair Tenpenny's Suite Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MQ02LootStashKey",
+  "formid": "00071F01",
+  "name": "Weapons Cache Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MS09VanceSwordCabinetKey",
+  "formid": "0007087B",
+  "name": "Vance's Sword Cabinet Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "WilliamBrandiceKey",
+  "formid": "0007086F",
+  "name": "William Brandice's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "FFEU16Key",
+  "formid": "00060C6D",
+  "name": "John's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "GrandmaSparkleVendorKey",
+  "formid": "0005729F",
+  "name": "Key to Grandma Sparkle's Fridge",
+  "type": "KEYM"
+ },
+ {
+  "edid": "CG04StanleyKey",
+  "formid": "0005688C",
+  "name": "Vault 101 Utility Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MichaelMastersVendorKey",
+  "formid": "00052BA6",
+  "name": "Michael Masters's Inventory Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "BessieLynnVendorKey",
+  "formid": "00052BA5",
+  "name": "Bessie Lynn's Inventory Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "FFWasteCaptainsKey",
+  "formid": "00051DB6",
+  "name": "Captain's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "ScavengerBarnKey",
+  "formid": "0004589B",
+  "name": "Scavenger's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "FFWaste04DriverKey",
+  "formid": "0001DD0F",
+  "name": "Driver's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MS18MasterMedsKey",
+  "formid": "000CB596",
+  "name": "OLH Master Meds Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MS18StatesmanSafeKey",
+  "formid": "000CB58F",
+  "name": "Key to Statesman Safe",
+  "type": "KEYM"
+ },
+ {
+  "edid": "BethRuinsSafeKey",
+  "formid": "000CB55D",
+  "name": "Safe Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "ChiefGustavoVendorKey",
+  "formid": "000CAE02",
+  "name": "Tenpenny Armament Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MS05ResearchSafeKey",
+  "formid": "000CADD9",
+  "name": "Research Dept. Safe Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MS09MurphysLockerKey",
+  "formid": "000C9CF7",
+  "name": "Murphy's Footlocker Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DukovHouseKey",
+  "formid": "000C9520",
+  "name": "Dukov's House Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MS04GradysSafeKey",
+  "formid": "000C8E0B",
+  "name": "Grady's Safe Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MQ02GunKey",
+  "formid": "000C8592",
+  "name": "Gun Locker Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RedRacerSurgeonsKey",
+  "formid": "000C71E2",
+  "name": "The Surgeon's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "LeoStahlDrugsVendorKey",
+  "formid": "000BE3DB",
+  "name": "Leo's Stash Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DashwoodSafeKey",
+  "formid": "000BD6B0",
+  "name": "Dashwood's Safe Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "AntAgonizerLairKey",
+  "formid": "000A35DB",
+  "name": "AntAgonizer Lair Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "EclairVendorKey",
+  "formid": "0008933D",
+  "name": "Eclair's Cooler Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "Vault106MasterKey",
+  "formid": "00074D55",
+  "name": "Vault 106 Master Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "GibsonHouseKey",
+  "formid": "0006EBE4",
+  "name": "Gibson's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MS10OasisMasterKey",
+  "formid": "0005C6CF",
+  "name": "Key to Oasis",
+  "type": "KEYM"
+ },
+ {
+  "edid": "FriendshipFFGateKey",
+  "formid": "00054E9E",
+  "name": "Metro Utility Gate Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "PharmacyKey",
+  "formid": "0004BDAC",
+  "name": "Super-Duper Pharmacy Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RadioCache06KeyCard",
+  "formid": "00039265",
+  "name": "Encryption Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "CutterVendorKey",
+  "formid": "0001C2A1",
+  "name": "Cutter's Medical Supply Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "ProntoVendorKey",
+  "formid": "0001C29A",
+  "name": "Lock and Load Supply Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "EvergreenMillsSlaveKey",
+  "formid": "0001B1BE",
+  "name": "Evergreen Mills Slave Pen Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "AndaleWilsonShedKey",
+  "formid": "0001A335",
+  "name": "Andale Shed Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "PS05key",
+  "formid": "0001867F",
+  "name": "MDPL-05 Power Station Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DeathclawCageKey",
+  "formid": "000BCC4C",
+  "name": "Deathclaw Cage Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "KnickKnackVendorKey",
+  "formid": "000B9DA3",
+  "name": "Knick Knack Supply Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "JoePorterVendorKey",
+  "formid": "000B9DA2",
+  "name": "Joe Poter's Storage Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "StahlVendorKey",
+  "formid": "000B9DA1",
+  "name": "Brass Lantern Supply Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "KnightSergeantDurgaVendorKey",
+  "formid": "000B9D9D",
+  "name": "Durga's Supply Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "TheFamilyKarlVendorKey",
+  "formid": "000B9D9B",
+  "name": "Karl's Supply Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "tepidRockSaltsKey",
+  "formid": "000B5C6B",
+  "name": "Rocksalt's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "SydneyVendorKey",
+  "formid": "000B422E",
+  "name": "Sydney's Ammo Case Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DoctorBarrowsVendorKey",
+  "formid": "000B4226",
+  "name": "Doctor Barrows' Medical Supplies Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "ShakesVendorKey",
+  "formid": "000B4222",
+  "name": "Shake's Liquor Cabinet Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MargaretPrimroseVendorKey",
+  "formid": "000B421E",
+  "name": "Margaret Primrose's Freezer Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DoctorBanfieldVendorKey",
+  "formid": "000B421C",
+  "name": "Doctor Banfield Medical Supplies Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "AnthonyLingVendorKey",
+  "formid": "000B4217",
+  "name": "Anthony Ling Inventory Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "SeedspreaderVendorKey",
+  "formid": "000B4209",
+  "name": "Seedspreader Seeds Storage Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "SmilingJackVendorKey",
+  "formid": "000B4204",
+  "name": "Smiling Jack Vendor Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RedVendorKey",
+  "formid": "000B4200",
+  "name": "Key to Red's Medical Supplies",
+  "type": "KEYM"
+ },
+ {
+  "edid": "FortIndpendenceWeaponsKey",
+  "formid": "000B2C44",
+  "name": "Fort Ind. Storage Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DomHouseKey",
+  "formid": "000B2947",
+  "name": "Dominic's House Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "fortBanJabscoKey",
+  "formid": "000B25B4",
+  "name": "Jabsco's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "EMillsBazBrothelKey",
+  "formid": "000AD826",
+  "name": "Madame's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "AWMStashKey",
+  "formid": "000AC37A",
+  "name": "Anchorage Stash key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RCHangarKey",
+  "formid": "000ABEBA",
+  "name": "Hangar Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "LDJuryBossKey",
+  "formid": "000ABD06",
+  "name": "Ryan Brigg's Safe Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "evergreenLootClosetKey",
+  "formid": "000AAFA0",
+  "name": "Storage Room Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RCAbrahamWashingtonKey",
+  "formid": "000AA54A",
+  "name": "Abraham Washington's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "Forge01KeyCard",
+  "formid": "000A53E7",
+  "name": "Sector A Encryption Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "Forge01FranksKey",
+  "formid": "000A4627",
+  "name": "Frank's Box Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RCTedStrayerKey",
+  "formid": "000A2831",
+  "name": "Ted Strayer's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RCMisterLopezKey",
+  "formid": "000A2830",
+  "name": "Mister Lopez's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RCHargraveKey",
+  "formid": "000A282D",
+  "name": "Hargrave's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RCMeiWongKey",
+  "formid": "000A282C",
+  "name": "Mei Wong's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RCFatherCliffordKey",
+  "formid": "000A2829",
+  "name": "Father Clifford's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RCDiegoKey",
+  "formid": "000A2828",
+  "name": "Diego's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RCSaintMonicaKey",
+  "formid": "000A2826",
+  "name": "Saint Monica's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RCBrockKey",
+  "formid": "000A2824",
+  "name": "Brock's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RCTrinnieKey",
+  "formid": "000A2823",
+  "name": "Trinnie's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RCMuddyRudderKey",
+  "formid": "000A2822",
+  "name": "Muddy Rudder Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "VeraWeatherlyVendorKey",
+  "formid": "000A1BEF",
+  "name": "Vera Weatherly's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RCDanversKey",
+  "formid": "000A1BEE",
+  "name": "Danvers' Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DoctorPrestonVendorKey",
+  "formid": "000A1BED",
+  "name": "Dr. Preston's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RCHarknessKey",
+  "formid": "000A1BEC",
+  "name": "Harkness' Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "SeagraveHolmesVendorKey",
+  "formid": "000A1BEB",
+  "name": "Seagrave Holme's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "StaleyVendorKey",
+  "formid": "000A1BEA",
+  "name": "Staley's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "CantelliVendorKey",
+  "formid": "000A1BE9",
+  "name": "Cantelli's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RCYoungKey",
+  "formid": "000A1BE8",
+  "name": "Young's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RCZimmerKey",
+  "formid": "000A1BE7",
+  "name": "Zimmer's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "FlakShrapnelVendorKey",
+  "formid": "000A1BE6",
+  "name": "Flak and Shrapnel's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RCSisterKey",
+  "formid": "000A1BE5",
+  "name": "Sister's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "BannonVendorKey",
+  "formid": "000A1BE4",
+  "name": "Bannon's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RCDoctorLiKey",
+  "formid": "000A1BE3",
+  "name": "Doctor Li's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "chryslusMasterKey",
+  "formid": "0009CFE8",
+  "name": "Chryslus Building Master Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MuseumTechCustodianKey01",
+  "formid": "00062072",
+  "name": "Key - Custodian Key for Tech Museum",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MamaDolceKeyCard",
+  "formid": "0005AD67",
+  "name": "Mama Dolce's Encryption Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MS01JailorsKey",
+  "formid": "00044533",
+  "name": "Germantown Jailors Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "LydiaMontenegroVendorKey",
+  "formid": "00098CE6",
+  "name": "Key to Boutique Le Chic Inventory",
+  "type": "KEYM"
+ },
+ {
+  "edid": "vault92bDataStorageKey",
+  "formid": "00093746",
+  "name": "Key Code To Data Storage",
+  "type": "KEYM"
+ },
+ {
+  "edid": "SpringElemMinibossKey",
+  "formid": "00088328",
+  "name": "Springvale Library Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "SpringElemBossKey",
+  "formid": "00088326",
+  "name": "Springvale Basement Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MegatonMoriartyOfficeKey",
+  "formid": "00087D86",
+  "name": "Moriarty's Office Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "BelleBonnyVendorKey",
+  "formid": "00083516",
+  "name": "Belle Bonny's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MuddyRudderKey",
+  "formid": "00083514",
+  "name": "Muddy Rudder Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RCArmoryKey",
+  "formid": "00080C26",
+  "name": "Armory Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "OutcastBaseKey",
+  "formid": "00072C2A",
+  "name": "Fort Independence Access",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RidgefieldGateKey",
+  "formid": "0006B5B3",
+  "name": "Ridgefield Gate Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "CaravanDocHoffKey",
+  "formid": "00068E8D",
+  "name": "Doc Hoff's Supply Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "caravanHarithKey",
+  "formid": "00068E8C",
+  "name": "Lucky Harith's Supply Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "CaravanWolfgangKey",
+  "formid": "00068E8B",
+  "name": "Crazy Wolfgang's Supply Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "CaravanCrowKey",
+  "formid": "00068E8A",
+  "name": "Crow's Supply Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "JoePorterLarderKey",
+  "formid": "00068E89",
+  "name": "Porter's Larder Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "UncleRoeVendorKey",
+  "formid": "00068E88",
+  "name": "Roe's Storage Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "GalloStorageKey",
+  "formid": "00065435",
+  "name": "Gallo's Storage Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MS04CaHDumpsterKey",
+  "formid": "00060931",
+  "name": "Grayditch Dumpster Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MS04ShackKey",
+  "formid": "0005F6EF",
+  "name": "Shack Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MS17AmmoBoxKey",
+  "formid": "0004F7C6",
+  "name": "Agatha's Ammo Box Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "LDFortCWarheadStorageKEY",
+  "formid": "0004CFDA",
+  "name": "Warhead Storage Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MegatonClinicKey",
+  "formid": "000430D3",
+  "name": "Key - Megaton Clinic",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MegatonBillyCreelHouseKey",
+  "formid": "000430D2",
+  "name": "Housekey - Billy Creel",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MegatonBrassLanternKey",
+  "formid": "000430D1",
+  "name": "Key - Brass Lantern Door",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MegatonNathanMaynaHouseKey",
+  "formid": "000430D0",
+  "name": "Housekey - Nathan and Manya",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MegatonMoriartysKey",
+  "formid": "000430CF",
+  "name": "Housekey - Moriarty's",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MegatonMisterBurkeHouseKey",
+  "formid": "000430CE",
+  "name": "Housekey - Mister Burke",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MegatonLucyWestHouseKey",
+  "formid": "000430CD",
+  "name": "Housekey - Lucy West",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MegatonLucasSimmsHouseKey",
+  "formid": "000430CC",
+  "name": "Housekey - Lucas Simms",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MegatonJerichoHouseKey",
+  "formid": "000430CB",
+  "name": "Housekey - Jericho",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MegatonChurchKey",
+  "formid": "000430CA",
+  "name": "Key - Church of Atom",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MegatonCratersideSupplyKey",
+  "formid": "000430C9",
+  "name": "Key - Craterside Supply",
+  "type": "KEYM"
+ },
+ {
+  "edid": "ForgeLobbyDoorKey",
+  "formid": "0003D798",
+  "name": "Forge Lobby Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "ParadiseFallsClinicMerchantContainerKEY",
+  "formid": "000394CE",
+  "name": "Paradise Falls Clinic Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MS02AntAgonizerKey",
+  "formid": "00036F7E",
+  "name": "Key to AntAgonizer Lair",
+  "type": "KEYM"
+ },
+ {
+  "edid": "TempleUnionStoreroomKey",
+  "formid": "00035E06",
+  "name": "Storeroom Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "TempleUnionKey",
+  "formid": "00035E05",
+  "name": "Temple of the Union Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MS10CavesKey",
+  "formid": "00031EFF",
+  "name": "Key to Oasis Caves",
+  "type": "KEYM"
+ },
+ {
+  "edid": "GretaVendorKey",
+  "formid": "00031947",
+  "name": "Carol's Place Supply Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "AhzrukhalVendorKey",
+  "formid": "00031946",
+  "name": "Ninth Circle Supply Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "TulipVendorKey",
+  "formid": "00031945",
+  "name": "Underworld Outfitters Supply Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RDGateKey",
+  "formid": "0003178E",
+  "name": "Front Gate Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "PFallsSlavePenKey",
+  "formid": "00031748",
+  "name": "Paradise Falls Box Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RHSHallKey",
+  "formid": "000309C6",
+  "name": "Main Hall Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "RHSLibraryKey",
+  "formid": "00030097",
+  "name": "Roosevelt Library Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "AndaleSmithBasementKey",
+  "formid": "0002E375",
+  "name": "Andale Basement Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "Vault101OverseersKey",
+  "formid": "0002E0B4",
+  "name": "Overseer's Office Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MS14DavesKey",
+  "formid": "0002BF5A",
+  "name": "Dave's Special Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MS14DukovsKey",
+  "formid": "0002B8DB",
+  "name": "Dukov's Special Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MS14TedsKey",
+  "formid": "0002B8DA",
+  "name": "Ted Strayer's Special Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MS09ArefuMasterKey",
+  "formid": "000158E9",
+  "name": "Arefu Master Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MS12Key",
+  "formid": "00022643",
+  "name": "Key to Tenpenny Generator Room",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MegatonColinsKey",
+  "formid": "00020751",
+  "name": "Colin Moriarty's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "GobVendorKey",
+  "formid": "00020479",
+  "name": "Moriarty's Saloon Supply Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MegatonLeoDrugsMerchantContainerKEY",
+  "formid": "0002010E",
+  "name": "Leo Stahl's Supply Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MegatonNoodleStandMerchantContainerKEY",
+  "formid": "00020107",
+  "name": "Noodle Stand Supply Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DocChurchVendorKey",
+  "formid": "0001FF14",
+  "name": "Megaton Clinic Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MoiraBrownVendorKEY",
+  "formid": "0001FF13",
+  "name": "Craterside Supply Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "LOBEnterpriseCEOKey",
+  "formid": "0001FC8A",
+  "name": "LOB Enterprises CEO Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "TenpennySuiteKey",
+  "formid": "0001522E",
+  "name": "My Tenpenny Tower Suite Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MegatonHouseKey",
+  "formid": "000151E4",
+  "name": "My Megaton House Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "MS09Ultrajet",
+  "formid": "000C9CF4",
+  "name": "Ultrajet",
+  "type": "ALCH"
+ },
+ {
+  "edid": "MS15Mentat03",
+  "formid": "000BF7C7",
+  "name": "Orange Mentats",
+  "type": "ALCH"
+ },
+ {
+  "edid": "MS15Mentat02",
+  "formid": "000BF7C6",
+  "name": "Berry Mentats",
+  "type": "ALCH"
+ },
+ {
+  "edid": "MS15Mentat01",
+  "formid": "000BF7C5",
+  "name": "Grape Mentats",
+  "type": "ALCH"
+ },
+ {
+  "edid": "MS05NukalurkMeat",
+  "formid": "00095F48",
+  "name": "NukaLurk Meat",
+  "type": "ALCH"
+ },
+ {
+  "edid": "MS04FireAntNectar",
+  "formid": "00085ABB",
+  "name": "Fire Ant Nectar",
+  "type": "ALCH"
+ },
+ {
+  "edid": "MS05FinNukaPie",
+  "formid": "00049076",
+  "name": "Miss. Quantum Pie",
+  "type": "ALCH"
+ },
+ {
+  "edid": "MS05IceNukaCola",
+  "formid": "00040DCB",
+  "name": "Ice Cold Nuka-Cola",
+  "type": "ALCH"
+ },
+ {
+  "edid": "MS05NukaColaQtm",
+  "formid": "000284F9",
+  "name": "Nuka-Cola Quantum",
+  "type": "ALCH"
+ },
+ {
+  "edid": "CapitalPostTerminalNote3b",
+  "formid": "0007E3BF",
+  "name": "CapitalPostTerminalNote3b",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFParadiseFallsProntoNote",
+  "formid": "00072521",
+  "name": "Note From Pronto",
+  "type": "NOTE"
+ },
+ {
+  "edid": "HitSquadNoteGoodGuys",
+  "formid": "000673D5",
+  "name": "Bounty Notice: &PCName;",
+  "type": "NOTE"
+ },
+ {
+  "edid": "HitSquadNoteBadGuys",
+  "formid": "00067344",
+  "name": "Private Contract: Kill &PCName;!",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SuitHolo",
+  "formid": "00052394",
+  "name": "Burn this Goddamn Jumpsuit",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18NursesStationNote03",
+  "formid": "000CB593",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18NursesStationNote02",
+  "formid": "000CB592",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18NursesStationNote01",
+  "formid": "000CB591",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18ComplaintNote0004",
+  "formid": "000CB58D",
+  "name": "Complaint 0001",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18ComplaintNote0003",
+  "formid": "000CB58C",
+  "name": "Complaint 0001",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18ComplaintNote0002",
+  "formid": "000CB58B",
+  "name": "Complaint 0001",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18ComplaintNote0001",
+  "formid": "000CB58A",
+  "name": "Complaint 0001",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelWeaponsTerminal4",
+  "formid": "000CB541",
+  "name": "AER9 Laser Rifle",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelWeaponsTerminal3",
+  "formid": "000CB540",
+  "name": "AEP7 Laser Pistol",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelWeaponsTerminal2",
+  "formid": "000CB53F",
+  "name": "Assault Rifle",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelWeaponsTerminal1",
+  "formid": "000CB53E",
+  "name": "10mm Pistol",
+  "type": "NOTE"
+ },
+ {
+  "edid": "HamHideNote06",
+  "formid": "000CB508",
+  "name": "HamHideNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "HamHideNote05",
+  "formid": "000CB507",
+  "name": "HamHideNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "HamHideNote04",
+  "formid": "000CB506",
+  "name": "HamHideNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "HamHideNote03",
+  "formid": "000CB505",
+  "name": "HamHideNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "HamHideNote02",
+  "formid": "000CB504",
+  "name": "HamHideNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "HamHideNote01",
+  "formid": "000CB503",
+  "name": "HamHideNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "NeighborlyLetter",
+  "formid": "000CB501",
+  "name": "Neighborly Letter",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault101RejectionLetter",
+  "formid": "000CB4FF",
+  "name": "Letter from Vault-Tec",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault101AcceptanceLetter",
+  "formid": "000CB4FC",
+  "name": "Letter from Vault-Tec",
+  "type": "NOTE"
+ },
+ {
+  "edid": "BountyJundersPlunkett",
+  "formid": "000CB4FA",
+  "name": "Bounty Notice: Junders Plunkett",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CommuneNote09",
+  "formid": "000CB4F8",
+  "name": "CommuneNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CommuneNote08",
+  "formid": "000CB4F7",
+  "name": "CommuneNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CommuneNote07",
+  "formid": "000CB4F6",
+  "name": "CommuneNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CommuneNote06",
+  "formid": "000CB4F5",
+  "name": "CommuneNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CommuneNote05",
+  "formid": "000CB4F4",
+  "name": "CommuneNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CommuneNote04",
+  "formid": "000CB4F3",
+  "name": "CommuneNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CommuneNote03",
+  "formid": "000CB4F2",
+  "name": "CommuneNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CommuneNote02",
+  "formid": "000CB4F1",
+  "name": "CommuneNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CommuneNote01",
+  "formid": "000CB4F0",
+  "name": "CommuneNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "WomensAuxStoryNote08",
+  "formid": "000CB4ED",
+  "name": "WomensAuxStoryNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "WomensAuxStoryNote07",
+  "formid": "000CB4EC",
+  "name": "WomensAuxStoryNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "WomensAuxStoryNote06",
+  "formid": "000CB4EB",
+  "name": "WomensAuxStoryNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "WomensAuxStoryNote05",
+  "formid": "000CB4EA",
+  "name": "WomensAuxStoryNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "WomensAuxStoryNote04",
+  "formid": "000CB4E9",
+  "name": "WomensAuxStoryNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "WomensAuxStoryNote03",
+  "formid": "000CB4E8",
+  "name": "WomensAuxStoryNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "WomensAuxStoryNote02",
+  "formid": "000CB4E7",
+  "name": "WomensAuxStoryNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "WomensAuxStoryNote01",
+  "formid": "000CB4E5",
+  "name": "WomensAuxStoryNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SatComActivationNote",
+  "formid": "000CB4D9",
+  "name": "SatComNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SatComData03",
+  "formid": "000CB4D5",
+  "name": "'Highwater Trousers' Activation Code",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SatComData02",
+  "formid": "000CB4D4",
+  "name": "Satcom Array NN-03d Coordinates",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SatComData01",
+  "formid": "000CB4D3",
+  "name": "Satcom Array NW-07c Coordinates",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SatComNote06",
+  "formid": "000CB4D2",
+  "name": "SatComNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SatComNote05",
+  "formid": "000CB4D1",
+  "name": "SatComNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SatComNote04",
+  "formid": "000CB4D0",
+  "name": "SatComNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SatComNote03",
+  "formid": "000CB4CF",
+  "name": "SatComNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SatComNote02",
+  "formid": "000CB4CE",
+  "name": "SatComNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SatComNote01",
+  "formid": "000CB4CD",
+  "name": "SatComNote01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RockNote1",
+  "formid": "000CAFC0",
+  "name": "As Requested",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS05RDTerminal04",
+  "formid": "000CADE7",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MSMiniWingerMercierNote",
+  "formid": "000CADCE",
+  "name": "Finding the Formula",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDIsabellaNote08",
+  "formid": "000CAAE3",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDIsabellaNote07",
+  "formid": "000CAAE2",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDIsabellaNote06",
+  "formid": "000CAAE1",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDIsabellaNote05",
+  "formid": "000CAAE0",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDIsabellaNote04",
+  "formid": "000CAADF",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDIsabellaNote03",
+  "formid": "000CAADE",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDIsabellaNote02",
+  "formid": "000CAADD",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDIsabellaNote01",
+  "formid": "000CAADC",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEnclaveResearchBrahmin",
+  "formid": "000CAA3B",
+  "name": "Field Entry: \"Two-Headed Brahmin\"",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEnclaveResearchMirelurk",
+  "formid": "000CAA3A",
+  "name": "Field Entry: \"Mirelurk\"",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEnclaveResearchGiantAnt",
+  "formid": "000CAA39",
+  "name": "Field Entry: \"Giant Ant\"",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEnclaveResearchRadroach",
+  "formid": "000CAA38",
+  "name": "Field Entry: \"Great American Cockroach\"",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEnclaveResearchBloatFly",
+  "formid": "000CAA37",
+  "name": "Field Entry: \"Bloatfly\"",
+  "type": "NOTE"
+ },
+ {
+  "edid": "redRacerSurgeonsDiaryChips",
+  "formid": "000CAA31",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "redRacerSurgeonsDiary03",
+  "formid": "000CAA30",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "redRacerSurgeonsDiary02",
+  "formid": "000CAA2F",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "redRacerSurgeonsDiary01",
+  "formid": "000CAA2E",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MSMiniMurphyNote",
+  "formid": "000C9D16",
+  "name": "Sugar Bombing Run",
+  "type": "NOTE"
+ },
+ {
+  "edid": "HubrisComicsPRnote",
+  "formid": "000C9A04",
+  "name": "Hubris Comics Press Release",
+  "type": "NOTE"
+ },
+ {
+  "edid": "OasisExileHolotape",
+  "formid": "000C942E",
+  "name": "Oasis Coordinates",
+  "type": "NOTE"
+ },
+ {
+  "edid": "InternmentOrders",
+  "formid": "000C9413",
+  "name": "Internment Orders",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS04LastLog",
+  "formid": "000C8E04",
+  "name": "Grady's Last Recording",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02ResearchTermNote05",
+  "formid": "000C8595",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02ResearchTermNote04",
+  "formid": "000C8594",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02SecurityBu03Note",
+  "formid": "000C858F",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02SecurityBu02Note",
+  "formid": "000C858E",
+  "name": "Museum Gun Locker",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02SecurityBu01Note",
+  "formid": "000C858D",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDSpringvaleBossNote03",
+  "formid": "000C7C3C",
+  "name": "Springvale Raider Mining Log",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDSpringvaleBossNote02",
+  "formid": "000C7C3B",
+  "name": "Springvale Raider Mining Log",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02HackInfoTermNote02",
+  "formid": "000C77E0",
+  "name": "Earned Your Share",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02HackInfoTermNote01",
+  "formid": "000C77DC",
+  "name": "Tech Museum Loot",
+  "type": "NOTE"
+ },
+ {
+  "edid": "TakomaParkArtilleryNote01",
+  "formid": "000C72D3",
+  "name": "Takoma Park Artillery Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDJuryBossNote01OlderB",
+  "formid": "000C6E58",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDJuryBossNote01c",
+  "formid": "000C6E57",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDJuryBossNote01b",
+  "formid": "000C6E55",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04BraunNote4",
+  "formid": "000C6DAB",
+  "name": "Vault 112 Resident Stress Level",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04BraunNote3",
+  "formid": "000C6DAA",
+  "name": "Vault 112 Resident Stress Level",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04BraunNote2",
+  "formid": "000C6DA9",
+  "name": "Vault 112 Resident Stress Level",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04BraunNote1",
+  "formid": "000C6DA8",
+  "name": "Vault 112 Resident Stress Level",
+  "type": "NOTE"
+ },
+ {
+  "edid": "ExtraCorpseNote10",
+  "formid": "000C49A4",
+  "name": "Marry Me!",
+  "type": "NOTE"
+ },
+ {
+  "edid": "ExtraCorpseNote09",
+  "formid": "000C49A3",
+  "name": "Dead End",
+  "type": "NOTE"
+ },
+ {
+  "edid": "ExtraCorpseNote08",
+  "formid": "000C49A2",
+  "name": "Dearest Grace...",
+  "type": "NOTE"
+ },
+ {
+  "edid": "ExtraCorpseNote06",
+  "formid": "000C49A1",
+  "name": "Fuck This",
+  "type": "NOTE"
+ },
+ {
+  "edid": "ExtraCorpseNote05",
+  "formid": "000C49A0",
+  "name": "Almost Home...",
+  "type": "NOTE"
+ },
+ {
+  "edid": "ExtraCorpseNote04",
+  "formid": "000C499F",
+  "name": "Loving Life!",
+  "type": "NOTE"
+ },
+ {
+  "edid": "ExtraCorpseNote03",
+  "formid": "000C499E",
+  "name": "Left Behind",
+  "type": "NOTE"
+ },
+ {
+  "edid": "ExtraCorpseNote02",
+  "formid": "000C499D",
+  "name": "Checking Out",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEU20Note",
+  "formid": "000C47C2",
+  "name": "Wasteland Merchant Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "HouseDeedTenpenny",
+  "formid": "000C402C",
+  "name": "Property Deed: Tenpenny Tower Suite",
+  "type": "NOTE"
+ },
+ {
+  "edid": "HouseDeedMegaton",
+  "formid": "000C402B",
+  "name": "Property Deed: Megaton House",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFSuperMutantCamp01Note04",
+  "formid": "000C3A1C",
+  "name": "Search Party Log #4",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFSuperMutantCamp01Note03",
+  "formid": "000C3A1B",
+  "name": "Search Party Log #3",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFSuperMutantCamp01Note02",
+  "formid": "000C3A1A",
+  "name": "Search Party Log #2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsRockitLauncherNote30",
+  "formid": "000C33BC",
+  "name": "Schematics - Rock-It Launcher v.4",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsShishkebabNote20",
+  "formid": "000C33BB",
+  "name": "Schematics - Shishkebab v.3",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsShishkebabNote10",
+  "formid": "000C33BA",
+  "name": "Schematics - Shishkebab v.2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsRockitLauncherNote20",
+  "formid": "000C33B9",
+  "name": "Schematics - Rock-It Launcher v.3",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsRockitLauncherNote10",
+  "formid": "000C33B8",
+  "name": "Schematics - Rock-It Launcher v.2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsRailwayRifleNote20",
+  "formid": "000C33B7",
+  "name": "Schematics - Railway Rifle v.3",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsRailwayRifleNote10",
+  "formid": "000C33B6",
+  "name": "Schematics - Railway Rifle v.2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsNukaCocktailNote20",
+  "formid": "000C33B5",
+  "name": "Schematics - Nuka Grenade v.3",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsNukaCocktailNote10",
+  "formid": "000C33B4",
+  "name": "Schematics - Nuka Grenade v.2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsDeathclawGauntletNote20",
+  "formid": "000C33B3",
+  "name": "Schematics - Deathclaw Gauntlet v.3",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsDeathclawGauntletNote10",
+  "formid": "000C33B2",
+  "name": "Schematics - Deathclaw Gauntlet v.2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsDartGunNote20",
+  "formid": "000C33B1",
+  "name": "Schematics - Dart Gun v.3",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsDartGunNote10",
+  "formid": "000C33B0",
+  "name": "Schematics - Dart Gun v.2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsBottlecapMineNote20",
+  "formid": "000C33AF",
+  "name": "Schematics - Bottlecap Mine v.3",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsBottlecapMineNote10",
+  "formid": "000C33AE",
+  "name": "Schematics - Bottlecap Mine v.2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04VersionControlCurrent",
+  "formid": "000C339E",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04VersionControlPrevious",
+  "formid": "000C339D",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04ChineseInvasionTerminalNotes",
+  "formid": "000C339C",
+  "name": "\"Chinese Invasion\" Program Documentation",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS04WBrandice10302276Note",
+  "formid": "000C336C",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS04WBrandice10022276Note",
+  "formid": "000C336B",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MomHolo01",
+  "formid": "000C2F28",
+  "name": "Better Days",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS16SecurityPasswordNOTE",
+  "formid": "000C2F1E",
+  "name": "Jail Cell Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS16SecurityTerminalRaidPlans",
+  "formid": "000C2F1C",
+  "name": "Raid Plans",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS16OverseersTerminalEnclave",
+  "formid": "000C2F1B",
+  "name": "Contact Report: \"Enclave\"",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS16OverseersTerminalAmata",
+  "formid": "000C2F1A",
+  "name": "Amata Dossier",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS16OverseersTerminalRebels",
+  "formid": "000C2F19",
+  "name": "Rebel Dossier",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FortIndDataNote02Audio",
+  "formid": "000C2593",
+  "name": "Fort Independence Field Report 2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FortIndDataNote01Audio",
+  "formid": "000C2592",
+  "name": "Fort Independence Field Report 1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEnclaveCamp08ReportHolo",
+  "formid": "000C1956",
+  "name": "Enclave Field Report",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEncCamp08NoteREPORTAudio",
+  "formid": "000C1954",
+  "name": "Enclave Field Report",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SewardSquareArtilleryNote",
+  "formid": "000C1633",
+  "name": "Seward Square Artillery",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MetroMapNote01",
+  "formid": "000C0C7E",
+  "name": "DCTA Metro Map",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15JeffersonPodNote01",
+  "formid": "000C0549",
+  "name": "Jefferson Unit Maintenance Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15PodJeffersonTerminal01",
+  "formid": "000C0537",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15PodWilsonTerminal01",
+  "formid": "000C0536",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15PodBackupTerminal01",
+  "formid": "000C0535",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15PodRutledgeTerminal01",
+  "formid": "000C0534",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15PodFranklinTerminal01",
+  "formid": "000C0533",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15PodAdamsTerminal01",
+  "formid": "000C0532",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15NoticeAdmin03",
+  "formid": "000C0525",
+  "name": "Admin Notice u89003",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15NoticeAdmin02",
+  "formid": "000C0524",
+  "name": "Admin Notice u89003",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15NoticeAdmin01",
+  "formid": "000C0523",
+  "name": "Admin Notice u89003",
+  "type": "NOTE"
+ },
+ {
+  "edid": "floodedSewerShockerNote",
+  "formid": "000BFF6D",
+  "name": "Shocker Glove",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS04LeskoPasswordUpperNote",
+  "formid": "000BFA02",
+  "name": "Doctor Lesko's Password Recording",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LamplightHolo05",
+  "formid": "000BF0C0",
+  "name": "January 26, 2077 -- Little Lamplight!",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LamplightHolo04",
+  "formid": "000BF0BF",
+  "name": "My Diary, by Jason Grant -- Entry 2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LamplightHolo03",
+  "formid": "000BF0BE",
+  "name": "My Diary, by Jason Grant -- Entry 1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LamplightHolo02",
+  "formid": "000BF0BD",
+  "name": "Journal of Carrie Delaney, Entry 2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LamplightHolo01",
+  "formid": "000BF0BC",
+  "name": "Journal of Carrie Delaney, Entry 1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LibertyPrimeTerminalNote1b",
+  "formid": "000BE2F6",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LibertyPrimeTerminalNote1a",
+  "formid": "000BE2F5",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LibertyPrimeTerminalNote3c",
+  "formid": "000BE2F4",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LibertyPrimeTerminalNote3b",
+  "formid": "000BE2F3",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LibertyPrimeTerminalNote3a",
+  "formid": "000BE2F2",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LibertyPrimeTerminalNote2b",
+  "formid": "000BE2F0",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LibertyPrimeTerminalNote2a",
+  "formid": "000BE2EF",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DashwoodTerminalPests5",
+  "formid": "000BD6AE",
+  "name": "DashwoodTerminalPests",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DashwoodTerminalPests4",
+  "formid": "000BD6AD",
+  "name": "DashwoodTerminalPests",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DashwoodTerminalPests3",
+  "formid": "000BD6AC",
+  "name": "DashwoodTerminalPests",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DashwoodTerminalPests2",
+  "formid": "000BD6AB",
+  "name": "DashwoodTerminalPests",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DashwoodTerminalPests1",
+  "formid": "000BD6AA",
+  "name": "DashwoodTerminalPests",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DashwoodTerminalPlaces5",
+  "formid": "000BD6A9",
+  "name": "DashwoodTerminalPlaces",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DashwoodTerminalPlaces4",
+  "formid": "000BD6A8",
+  "name": "DashwoodTerminalPlaces",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DashwoodTerminalPlaces3",
+  "formid": "000BD6A7",
+  "name": "DashwoodTerminalPlaces",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DashwoodTerminalPlaces2",
+  "formid": "000BD6A6",
+  "name": "DashwoodTerminalPlaces",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DashwoodTerminalPlaces1",
+  "formid": "000BD6A5",
+  "name": "DashwoodTerminalPlaces",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DashwoodTerminalPeople5",
+  "formid": "000BD6A4",
+  "name": "DashwoodTerminalPeople1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DashwoodTerminalPeople4",
+  "formid": "000BD6A3",
+  "name": "DashwoodTerminalPeople1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DashwoodTerminalPeople3",
+  "formid": "000BD6A2",
+  "name": "DashwoodTerminalPeople1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DashwoodTerminalPeople2",
+  "formid": "000BD6A1",
+  "name": "DashwoodTerminalPeople1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DashwoodTerminalPeople1",
+  "formid": "000BD6A0",
+  "name": "DashwoodTerminalPeople1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StressNoteDEAD",
+  "formid": "000BD699",
+  "name": "Vault 112 Resident Stress Level",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StatusNoteDEAD",
+  "formid": "000BD698",
+  "name": "Vault 112 Resident Status",
+  "type": "NOTE"
+ },
+ {
+  "edid": "PFallsEulogyPassword",
+  "formid": "000B175C",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "KellerJournal1",
+  "formid": "000B07A9",
+  "name": "Diary of Candace Keller",
+  "type": "NOTE"
+ },
+ {
+  "edid": "UnderworldAhzrukhalTerminal4",
+  "formid": "000AA0E0",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "UnderworldAhzrukhalTerminal3",
+  "formid": "000AA0D3",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "UnderworldAhzrukhalTerminal2",
+  "formid": "000AA0D2",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "UnderworldAhzrukhalTerminal1",
+  "formid": "000AA0CA",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "UnderworldWinthropTerminal2",
+  "formid": "000AA0A6",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "UnderworldWinthropTerminal1",
+  "formid": "000AA0A5",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "UnderworldBarrowsTerminal3",
+  "formid": "000AA06D",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "UnderworldBarrowsTerminal2",
+  "formid": "000AA051",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "UnderworldBarrowsTerminal1",
+  "formid": "000AA03D",
+  "name": "Autonomic Nervous System",
+  "type": "NOTE"
+ },
+ {
+  "edid": "UnderworldTulipTerminalPL4",
+  "formid": "000A9F79",
+  "name": "Book VIII",
+  "type": "NOTE"
+ },
+ {
+  "edid": "UnderworldTulipTerminalPL3",
+  "formid": "000A9F2A",
+  "name": "Book IV",
+  "type": "NOTE"
+ },
+ {
+  "edid": "UnderworldTulipTerminalPL2",
+  "formid": "000A9EC3",
+  "name": "Book II",
+  "type": "NOTE"
+ },
+ {
+  "edid": "UnderworldTulipTerminalPL1",
+  "formid": "000A9EA1",
+  "name": "UnderworldTulipTerminalPL1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS05NukaColaFactoryIDNote",
+  "formid": "000A8618",
+  "name": "Welcome to the Nuka-Cola Family!",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEnclaveEncampment12A",
+  "formid": "000A6123",
+  "name": "Camp Crater Orientation",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS09FamilyNotice02",
+  "formid": "0009A411",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS09FamilyNotice01",
+  "formid": "0009A410",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS09FamilyTownData",
+  "formid": "0009A40F",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS09FamilyLaw05Message",
+  "formid": "0009A40E",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS09FamilyLaw04Message",
+  "formid": "0009A40D",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS09FamilyLaw03Message",
+  "formid": "0009A40C",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS09FamilyLaw02Message",
+  "formid": "0009A40B",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS09FamilyLaw01Message",
+  "formid": "0009A40A",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS09FamilyPassword",
+  "formid": "0009A409",
+  "name": "The Family's Terminal Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StressNoteFosterW",
+  "formid": "00095B50",
+  "name": "Vault 112 Resident Stress Level",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StatusNoteFosterW",
+  "formid": "00095B4F",
+  "name": "Vault 112 Resident Status",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault106BOverlookRoom",
+  "formid": "0007DC64",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault106BSecurityRoomA",
+  "formid": "0007DC5F",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault106BLockedFamily",
+  "formid": "0007DC5D",
+  "name": "To Anyone Who Gets This",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault106BLivingQuartersHippyNote",
+  "formid": "0007DC19",
+  "name": "Feel The Love Man",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault106BRantingsNoteA",
+  "formid": "0007DC17",
+  "name": "Scribbles",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault106OverseersTerminalNoteA",
+  "formid": "0007DC14",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault106BHallucinationNoteA",
+  "formid": "0007DC0F",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault106BHallucinationNoteB",
+  "formid": "0007DC0E",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault106BHallucinationNoteC",
+  "formid": "0007DC0D",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault106BHallucinationNoteD",
+  "formid": "0007DBF1",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault106AScientistNote",
+  "formid": "0007DBEF",
+  "name": "Torn Out Journal Entry",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault106ASecurityRoomNote",
+  "formid": "0007DBEA",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault106AHallucinationNoteA",
+  "formid": "0007DBE7",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "HubrisComicsBetaNote",
+  "formid": "00076812",
+  "name": "Beta Testing Notice",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQDadWatersOfLife",
+  "formid": "00074164",
+  "name": "Revelation 21:6",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ06VTTerminalVault101ExperementNote",
+  "formid": "00073937",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ06VTTerminalVault108ExperementNote",
+  "formid": "00073928",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ06VTTerminalVault106ExperementNote",
+  "formid": "0007390D",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ06VTTerminalVault92PersonnelNote",
+  "formid": "0007390C",
+  "name": "MQ06VTTerminalVault87EquipNote",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ06VTTerminalVault76ExperementNote",
+  "formid": "000738FE",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ06VTTerminalVault112PersonnelNote",
+  "formid": "000738F6",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ06VTTerminalVault108PersonnelNote",
+  "formid": "000738DD",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ06VTTerminalVault106PersonnelNote",
+  "formid": "000738DC",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ06VTTerminalVault112EquipNote",
+  "formid": "000738B4",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ06VTTerminalVault108EquipNote",
+  "formid": "000738B3",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ06VTTerminalVault106EquipNote",
+  "formid": "000738B2",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ06VTTerminalVault92EquipNote",
+  "formid": "00073888",
+  "name": "MQ06VTTerminalVault87EquipNote",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ06VTTerminalVault76EquipNote",
+  "formid": "00073886",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GibsonsScrapofPaper",
+  "formid": "0006EBF7",
+  "name": "Gibson's Scrap of Paper",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03LibraryPassword",
+  "formid": "0006D91D",
+  "name": "Arlington Library Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RockopolisNote1",
+  "formid": "00064343",
+  "name": "Rollings -- We're Done",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FortIndResearchNote01d",
+  "formid": "0005BB95",
+  "name": "Research Note - Laser Rifle",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FortIndResearchNote01c",
+  "formid": "0005BB94",
+  "name": "Research Note - Laser Rifle",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FortIndResearchNote01b",
+  "formid": "0005BB93",
+  "name": "Research Note - Laser Rifle",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FortIndResearchNote01a",
+  "formid": "0005BB92",
+  "name": "Research Note - Laser Rifle",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FriendshipFFLaserRifleNote",
+  "formid": "00054EBE",
+  "name": "DCTA Laser Firearms Protocol",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FriendshipFFWarningNote",
+  "formid": "00054E95",
+  "name": "MDCTA System Warning",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MegatonCromwellBringingDivision",
+  "formid": "00054E7D",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MegatonCromwellTreatiseOnAtom",
+  "formid": "00054E7C",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MegatonCromwellServiceOfAtom",
+  "formid": "00054E79",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MegatonCromwellAtomsNucleus",
+  "formid": "00054E78",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MegatonGenericBrassLanternLeoNotesAFTER",
+  "formid": "00054E76",
+  "name": "Leo Notes",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MegatonGenericBrassLanternCashNotesAFTER",
+  "formid": "00054E74",
+  "name": "Leo Notes",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MegatonGenericBrassLanternCashNotesBEFORE",
+  "formid": "00054E73",
+  "name": "Leo Notes",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MoiraTerminalNote",
+  "formid": "0003E5CE",
+  "name": "Moira's Terminal Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "KellerHolotape5",
+  "formid": "0003D7FD",
+  "name": "Keller Family Transcript 5 of 5",
+  "type": "NOTE"
+ },
+ {
+  "edid": "KellerHolotape4",
+  "formid": "0003D7FC",
+  "name": "Keller Family Transcript 4 of 5",
+  "type": "NOTE"
+ },
+ {
+  "edid": "KellerHolotape3",
+  "formid": "0003D7FB",
+  "name": "Keller Family Transcript 3 of 5",
+  "type": "NOTE"
+ },
+ {
+  "edid": "KellerHolotape2",
+  "formid": "0003D7FA",
+  "name": "Keller Family Transcript 2 of 5",
+  "type": "NOTE"
+ },
+ {
+  "edid": "KellerHolotape1",
+  "formid": "0003D7F9",
+  "name": "Keller Family Transcript 1 of 5",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEnclaveEncampment10B",
+  "formid": "00031277",
+  "name": "Transient Census Data",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEnclaveEncampment10A",
+  "formid": "00031271",
+  "name": "Incoming Weapon Inventory",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StatusNoteDad",
+  "formid": "00031192",
+  "name": "Vault 112 Resident Status",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StressNoteDad",
+  "formid": "00031191",
+  "name": "Vault 112 Resident Stress Level",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEnclaveEncampment09A",
+  "formid": "0003118A",
+  "name": "Camp RHO Orientation",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS01JailCellPassword",
+  "formid": "00031187",
+  "name": "Password For Lockdown Computer",
+  "type": "NOTE"
+ },
+ {
+  "edid": "POISuicideNote",
+  "formid": "0002DC1E",
+  "name": "Patrick's Farewell",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCSecurityComputer02",
+  "formid": "0002A441",
+  "name": "Security Log",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCSecurityComputer01",
+  "formid": "0002A440",
+  "name": "Openings",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCSeagraveComputerNote03",
+  "formid": "0002A43F",
+  "name": "RE: Bannon",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCSeagraveComputerNote02",
+  "formid": "0002A43E",
+  "name": "Bannon",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCSeagraveComputerNote01",
+  "formid": "0002A43D",
+  "name": "Survival Weapon Idea",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFRaiderCamp07holoObject",
+  "formid": "00029FA7",
+  "name": "partial CB Radio backup",
+  "type": "NOTE"
+ },
+ {
+  "edid": "ExtraCorpseNote01",
+  "formid": "00024EA3",
+  "name": "Killing Time",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CapitalPostTerminalNote3a",
+  "formid": "00024EA2",
+  "name": "CapitalPostTerminalNote3a",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CapitalPostTerminalNote2b",
+  "formid": "00024EA1",
+  "name": "CapitalPostTerminalNote2b",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CapitalPostTerminalNote1b",
+  "formid": "00024EA0",
+  "name": "CapitalPostTerminalNote1b",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CapitalPostTerminalNote2a",
+  "formid": "00024E9F",
+  "name": "CapitalPostTerminalNote2a",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CapitalPostTerminalNote1a",
+  "formid": "00024E9E",
+  "name": "CapitalPostTerminalNote1a",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS05PackingTerminal02",
+  "formid": "0001B186",
+  "name": "Packing Line Notice",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS05PackingTerminal01",
+  "formid": "0001B185",
+  "name": "Packing Line Operations",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ09AutumnHolo01",
+  "formid": "0001AA15",
+  "name": "ZAX Destruct Sequence",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CGDadSafeNote",
+  "formid": "0001A7EA",
+  "name": "Home Sweet Home",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEncCamp08NoteREPORT",
+  "formid": "00018676",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEncCamp08NoteORDERS",
+  "formid": "00018670",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS05OldOlneyDriverNote",
+  "formid": "0000357A",
+  "name": "Nuka-Cola Accident Report",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelLyonsHolotape3",
+  "formid": "000BCDE1",
+  "name": "Elder Owyn Lyons -- Personal Log 3",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelLyonsHolotape2",
+  "formid": "000BCDE0",
+  "name": "Elder Owyn Lyons -- Personal Log 2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelLyonsHolotape1",
+  "formid": "000BCDDF",
+  "name": "Elder Owyn Lyons -- Personal Log 1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelTerminalSquire3",
+  "formid": "000BCC0F",
+  "name": "CitadelTerminalSquire3",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MaxsonDossier4",
+  "formid": "000BCC0D",
+  "name": "MaxsonDossier4",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02WeaponsCache",
+  "formid": "000BC721",
+  "name": "The Weapons Cache",
+  "type": "NOTE"
+ },
+ {
+  "edid": "PAAveMercenaryNote01",
+  "formid": "000BB1E1",
+  "name": "Pennsylvania Ave Explosives Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "TurretLogProjectPurity",
+  "formid": "000BADE5",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelTerminalMedical3",
+  "formid": "000B9B96",
+  "name": "CitadelTerminalMedical3",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelTerminalMedical2",
+  "formid": "000B99A8",
+  "name": "CitadelTerminalMedical2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelTerminalMedical1",
+  "formid": "000B99A7",
+  "name": "CitadelTerminalMedical1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelTerminalSquire1",
+  "formid": "000B99A6",
+  "name": "CitadelTerminalSquire1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelTerminalSquire2",
+  "formid": "000B99A5",
+  "name": "CitadelTerminalSquire2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelTerminalLyons2",
+  "formid": "000B99A4",
+  "name": "CitadelTerminalLyons2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelTerminalLyons1",
+  "formid": "000B99A3",
+  "name": "CitadelTerminalLyons1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelTerminal9",
+  "formid": "000B7F55",
+  "name": "CitadelTerminal9",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelTerminal8",
+  "formid": "000B7F51",
+  "name": "CitadelTerminal8",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelTerminal7",
+  "formid": "000B7F50",
+  "name": "CitadelTerminal7",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelTerminal6",
+  "formid": "000B7F4F",
+  "name": "CitadelTerminal6",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelTerminal5",
+  "formid": "000B7F4E",
+  "name": "CitadelTerminal5",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelTerminal4",
+  "formid": "000B7F4D",
+  "name": "CitadelTerminal4",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelTerminal3",
+  "formid": "000B7F4C",
+  "name": "CitadelTerminal3",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelTerminal2",
+  "formid": "000B7F4B",
+  "name": "CitadelTerminal2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelTerminal1",
+  "formid": "000B7F4A",
+  "name": "CitadelTerminal1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitPalandineNote",
+  "formid": "000B75F7",
+  "name": "CitPalandineNote",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MaxsonStateNote",
+  "formid": "000B75F5",
+  "name": "MaxsonStateNote",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MaxsonDossier3",
+  "formid": "000B75F3",
+  "name": "MaxsonDossier3",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MaxsonDossier2",
+  "formid": "000B75F2",
+  "name": "MaxsonDossier2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MaxsonDossier1",
+  "formid": "000B75F1",
+  "name": "MaxsonDossier1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MaxsonDiary11",
+  "formid": "000B75ED",
+  "name": "MaxsonDiary11",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MaxsonDiary10",
+  "formid": "000B75EC",
+  "name": "MaxsonDiary10",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MaxsonDiary9",
+  "formid": "000B75EB",
+  "name": "MaxsonDiary9",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MaxsonDiary8",
+  "formid": "000B75EA",
+  "name": "MaxsonDiary8",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MaxsonDiary7",
+  "formid": "000B75E9",
+  "name": "MaxsonDiary7",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MaxsonDiary6",
+  "formid": "000B75E8",
+  "name": "MaxsonDiary6",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MaxsonDiary5",
+  "formid": "000B75E7",
+  "name": "MaxsonDiary5",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MaxsonDiary4",
+  "formid": "000B75E6",
+  "name": "MaxsonDiary4",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MaxsonDiary3",
+  "formid": "000B75E5",
+  "name": "MaxsonDiary3",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MaxsonDiary2",
+  "formid": "000B75E4",
+  "name": "MaxsonDiary2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MaxsonDiary1",
+  "formid": "000B75E3",
+  "name": "MaxsonDiary1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS02HubrisComicsNOTE",
+  "formid": "000B60D4",
+  "name": "Letters to the Editor, Feb. 2077",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15FinSydneyDadAudioNote",
+  "formid": "000B3972",
+  "name": "A Note from Little Moonbeam's Father",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FortIndDataNote02",
+  "formid": "000B2E53",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FortIndDataNote01",
+  "formid": "000B2E52",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FortIndResearchNote06",
+  "formid": "000B2C25",
+  "name": "Research Note - Missile Launcher",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FortIndResearchNote05",
+  "formid": "000B2C24",
+  "name": "Research Note - Enclave Armor",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FortIndResearchNote04",
+  "formid": "000B2C23",
+  "name": "Research Note - Pulse Grenade",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FortIndResearchNote03",
+  "formid": "000B2C22",
+  "name": "Research Note - Minigun",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FortIndResearchNote02",
+  "formid": "000B2C21",
+  "name": "Research Note - Plasma Rifle",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FortIndResearchNote01",
+  "formid": "000B2646",
+  "name": "Research Note - Laser Rifle",
+  "type": "NOTE"
+ },
+ {
+  "edid": "TurretLogEnclave",
+  "formid": "000B25A9",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "TurretLogOutcast",
+  "formid": "000B25A8",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "TurretLogRobot",
+  "formid": "000B15F5",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "TurretLogMutant",
+  "formid": "000B15F4",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18ReillyPersonal04",
+  "formid": "000B1126",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18ReillyPersonal03",
+  "formid": "000B1125",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18ReillyPersonal02",
+  "formid": "000B1124",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18ReillyPersonal01",
+  "formid": "000B1123",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "TurretLogRaider",
+  "formid": "000AF8CE",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RavenRock01DeathclawNote01",
+  "formid": "000AF83A",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS06Map",
+  "formid": "000AE670",
+  "name": "Slave Map",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18RangerLocation",
+  "formid": "000ADEF0",
+  "name": "Reilly's Rangers Location",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18TheoLocation",
+  "formid": "000ADEEF",
+  "name": "Theo's Body Location",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDJuryBossNote02Corrupt",
+  "formid": "000ACD21",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDJuryBossNote01Oldera",
+  "formid": "000ACD20",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "AWMNoteMirelurkRecipe",
+  "formid": "000AC3BB",
+  "name": "Recipe - Mirelurk Cakes",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDJuryBossNote01a",
+  "formid": "000ABF5E",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "AWMNoteMercenary",
+  "formid": "000AA848",
+  "name": "Merc's Orders",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87OverseersTerminalDossier03",
+  "formid": "000AA6AB",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87OverseersTerminalDossier02",
+  "formid": "000AA6AA",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87OverseersTerminalDossier01",
+  "formid": "000AA6A9",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87OverseersTerminalScouting01",
+  "formid": "000AA6A8",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87OverseersTerminalBraunAttachmentA",
+  "formid": "000AA6A7",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87OverseersTerminalBraunLetter",
+  "formid": "000AA6A6",
+  "name": "CGOverseersTerminalBraunLetter",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87OverseersTerminalGECK",
+  "formid": "000AA6A5",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87CKidsLaughter03",
+  "formid": "000AA6A0",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87CKidsLaughter01",
+  "formid": "000AA69F",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87Engineering06",
+  "formid": "000AA69C",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87Engineering05",
+  "formid": "000AA69B",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87Engineering04",
+  "formid": "000AA69A",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87Engineering03",
+  "formid": "000AA699",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87Engineering02",
+  "formid": "000AA698",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87MedicalRecords03",
+  "formid": "000AA697",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87MedicalRecords02",
+  "formid": "000AA696",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87MedicalRecords01",
+  "formid": "000AA695",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87LabTech03",
+  "formid": "000A9270",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87LabTech02",
+  "formid": "000A926F",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87LabTech01",
+  "formid": "000A926E",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87Physician05",
+  "formid": "000A926D",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87Physician04",
+  "formid": "000A926C",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87Physician03",
+  "formid": "000A926B",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87Physician02",
+  "formid": "000A926A",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87Physician01",
+  "formid": "000A9269",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "AWMNoteTedFFTerm",
+  "formid": "000A8743",
+  "name": "Terminal Instructions",
+  "type": "NOTE"
+ },
+ {
+  "edid": "AWMNotePassword",
+  "formid": "000A8740",
+  "name": "Access Codes",
+  "type": "NOTE"
+ },
+ {
+  "edid": "AWMNoteTedFFStart",
+  "formid": "000A873F",
+  "name": "Note For Ted",
+  "type": "NOTE"
+ },
+ {
+  "edid": "AWMNoteFFStashLocation",
+  "formid": "000A8719",
+  "name": "Anchorage War Memorial Stash",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCMeiWongNote",
+  "formid": "000A84B7",
+  "name": "Mei Wong",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCSeagraveLetter",
+  "formid": "000A6F75",
+  "name": "Seagrave's Incriminating Letter",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCBannonRequest",
+  "formid": "000A6F74",
+  "name": "Bannon's Request",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CG04DadNote",
+  "formid": "000A6A47",
+  "name": "Note from Dad",
+  "type": "NOTE"
+ },
+ {
+  "edid": "ForgeNote01",
+  "formid": "000A4626",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "ForgeRepairSectorNote01",
+  "formid": "000A452A",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92ZoesNote04",
+  "formid": "000A1227",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92ZoesNote03",
+  "formid": "000A1226",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92ZoesNote02",
+  "formid": "000A1225",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92ZoesNote01",
+  "formid": "000A1224",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92cSoundProducerDiary03",
+  "formid": "000A1222",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92dEngineerLog05",
+  "formid": "000A1221",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92dEngineerLog04",
+  "formid": "000A1220",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92dEngineerLog03",
+  "formid": "000A121F",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92dEngineerLog02",
+  "formid": "000A121E",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92bOverseer04",
+  "formid": "000A121D",
+  "name": "Overseer Rubin Personal Entry 00897398",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92aLaboratory04",
+  "formid": "000A121C",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92aLaboratory03",
+  "formid": "000A121B",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92aLaboratory02",
+  "formid": "000A121A",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92aLaboratory01",
+  "formid": "000A1219",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92ScientistAudioNote06",
+  "formid": "000A1218",
+  "name": "Professor Malleus Audio Log V92-06",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92ScientistAudioNote05",
+  "formid": "000A1217",
+  "name": "Professor Malleus Audio Log V92-05",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92ScientistAudioNote04",
+  "formid": "000A1216",
+  "name": "Professor Malleus Audio Log V92-04",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92ScientistAudioNote03",
+  "formid": "000A1215",
+  "name": "Professor Malleus Audio Log V92-03",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92ScientistAudioNote02",
+  "formid": "000A1214",
+  "name": "Professor Malleus Audio Log V92-02",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92ScientistAudioNote01",
+  "formid": "000A1213",
+  "name": "Professor Malleus Audio Log V92-01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92aShopkeeper03",
+  "formid": "000A1210",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92aShopkeeper02",
+  "formid": "000A120F",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS14SuitManual",
+  "formid": "000A01EA",
+  "name": "Medic Power Armor Manual",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ06VTTerminalVault87EquipNote",
+  "formid": "0009FE67",
+  "name": "MQ06VTTerminalVault87EquipNote",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameDefeatGrelok",
+  "formid": "00095980",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameTalkWizard01d",
+  "formid": "0009597F",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameTalkWizard01c",
+  "formid": "0009597E",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameTalkWizard01b",
+  "formid": "0009597D",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameTalkWizard01a",
+  "formid": "0009597C",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameExamineChurch01a",
+  "formid": "0009597B",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameLookEast01c",
+  "formid": "0009597A",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameTalkPriest01c",
+  "formid": "00095979",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameTalkPriest01b",
+  "formid": "00095978",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameTalkSmithy01b",
+  "formid": "00095977",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameTalkSmithy01a",
+  "formid": "00095976",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameExamineGrave01b",
+  "formid": "00095975",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameExamineGrave01c",
+  "formid": "00095974",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameExamineGrave01a",
+  "formid": "00095973",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameTalkPriest01a",
+  "formid": "00095972",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameLookEast01b",
+  "formid": "00095971",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameLookWest",
+  "formid": "0009596F",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameLookEast01a",
+  "formid": "0009596D",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameLookSouth01a",
+  "formid": "0009596B",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameLookNorth01b",
+  "formid": "00095969",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameLookNorth01a",
+  "formid": "00095968",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LOBEnterpriseNote10",
+  "formid": "00095965",
+  "name": "Emergency Procedures",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LOBExecNote01",
+  "formid": "00095962",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02RocketInfoNote",
+  "formid": "0007D494",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02FarOutSpaceFact08",
+  "formid": "0007D48F",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02FarOutSpaceFact07",
+  "formid": "0007D48E",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02FarOutSpaceFact06",
+  "formid": "0007D48D",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02FarOutSpaceFact05",
+  "formid": "0007D48C",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02FarOutSpaceFact04",
+  "formid": "0007D48B",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02FarOutSpaceFact03",
+  "formid": "0007D48A",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02FarOutSpaceFact02",
+  "formid": "0007D489",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02FarOutSpaceFact01",
+  "formid": "0007D488",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02ResearchTermNote03",
+  "formid": "0007D486",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02ResearchTermNote02",
+  "formid": "0007D485",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02ResearchTermNote01",
+  "formid": "0007D484",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02MaintTermNote04",
+  "formid": "0007D482",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02MaintTermNote03",
+  "formid": "0007D481",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02MaintTermNote02",
+  "formid": "0007D480",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02MaintTermNote01",
+  "formid": "0007D479",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02MuseumInfoGigantoMax",
+  "formid": "00075930",
+  "name": "GigantoMax Theater",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02MuseumInfoSpecial02",
+  "formid": "0007592F",
+  "name": "West Tek Power Armor Demo",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02MuseumInfoSpecial03",
+  "formid": "000758A0",
+  "name": "Lecture Tickets",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02MuseumInfoPlanetarium",
+  "formid": "0007589F",
+  "name": "Planetarium Shows",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02MuseumInfoSpecial01",
+  "formid": "0007589E",
+  "name": "Vault-Tec's Vault Tour",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02MuseumInfoGallery04",
+  "formid": "0007589D",
+  "name": "Spaceflight Exhibits",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02MuseumInfoGallery03",
+  "formid": "00075899",
+  "name": "Flight Exhibits",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02MuseumInfoGallery02",
+  "formid": "00075898",
+  "name": "Robotics Exhibits",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02MuseumInfoGallery01",
+  "formid": "00075897",
+  "name": "Transportation Exhibits",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02LiPhotoNote",
+  "formid": "00062187",
+  "name": "Photo of Doctor Li",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02WashPassword",
+  "formid": "00062186",
+  "name": "Washington Monument Access",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LOBsecurityPhoto01",
+  "formid": "0005C6DE",
+  "name": "Terminal Entry",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LOBsecurityNote01",
+  "formid": "0005C6C8",
+  "name": "Terminal Entry",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15ComputerSafePassword",
+  "formid": "0005B5A7",
+  "name": "Archives Security Terminal",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LOBlabNote04",
+  "formid": "0005B33F",
+  "name": "Terminal Entry",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LOBlabNote03",
+  "formid": "0005B33E",
+  "name": "Terminal Entry",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LOBlabNote02",
+  "formid": "0005B33D",
+  "name": "Terminal Entry",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LOBlabNote01",
+  "formid": "0005B33C",
+  "name": "Terminal Entry",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MamaDolceNote05",
+  "formid": "0005AD70",
+  "name": "Secure Transmission",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MamaDolceNote04",
+  "formid": "0005AD6F",
+  "name": "Radiation Warning",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MamaDolceNote03",
+  "formid": "0005AD6E",
+  "name": "Human Resources",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MamaDolceNote01",
+  "formid": "0005AD6D",
+  "name": "Resource Levels",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MamaDolceNote02",
+  "formid": "0005AD6C",
+  "name": "Quarterly Analysis",
+  "type": "NOTE"
+ },
+ {
+  "edid": "germPoliceHQ01911C",
+  "formid": "00058C40",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "germPoliceHQ01911B",
+  "formid": "00058C3F",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "germPoliceHQ01911A",
+  "formid": "00058C3D",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CGOverseersTerminalBraunAttachmentA",
+  "formid": "00055749",
+  "name": "CGOverseersTerminalBraunAttachmentA",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CGOverseersTerminalGECK",
+  "formid": "00055744",
+  "name": "CGOverseersTerminalGECK",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CGOverseersTerminalBraunLetter",
+  "formid": "00055741",
+  "name": "CGOverseersTerminalBraunLetter",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GermPoliceHQ01Bananas",
+  "formid": "0004F568",
+  "name": "Flying Bananas Cant Talk",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LOBEnterpriseNote09",
+  "formid": "0004D84E",
+  "name": "Re: Weapon Practice",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CGOverseersTerminalJonas",
+  "formid": "0004D84C",
+  "name": "CGOverseersTerminalJonas",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CGOverseersTerminalBeatrice",
+  "formid": "0004D84B",
+  "name": "CGOverseersTerminalBeatrice",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CGOverseersTerminalTunnelSnakes",
+  "formid": "0004D84A",
+  "name": "CGOverseersTerminalTunnelSnakes",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CGOverseersTerminalAmata",
+  "formid": "0004D849",
+  "name": "CGOverseersTerminalAmata",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CGDadComputerExperimentPP216",
+  "formid": "0004D846",
+  "name": "CGDadComputerExperimentPP216",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CGDadComputerExperiment27CE",
+  "formid": "0004D845",
+  "name": "CGDadComputerExperiment27CE",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CGDadComputerAmata",
+  "formid": "0004D842",
+  "name": "CGDadComputerAmata",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CGDadComputerStanley",
+  "formid": "0004D841",
+  "name": "CGDadComputerStanley",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CGDadComputerFreddie",
+  "formid": "0004D840",
+  "name": "CGDadComputerFreddie",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DunwichBuildingNote10",
+  "formid": "00035C33",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DunwichBuildingNote09",
+  "formid": "000300C8",
+  "name": "Bloody Sketch found in Dunwich Building",
+  "type": "NOTE"
+ },
+ {
+  "edid": "JaimesHolo09",
+  "formid": "000300C6",
+  "name": "Jaime's Personal Journal: Entry 09",
+  "type": "NOTE"
+ },
+ {
+  "edid": "JaimesHolo08",
+  "formid": "000300C5",
+  "name": "Jaime's Personal Journal: Entry 08",
+  "type": "NOTE"
+ },
+ {
+  "edid": "JaimesHolo07",
+  "formid": "000300C4",
+  "name": "Jaime's Personal Journal: Entry 07",
+  "type": "NOTE"
+ },
+ {
+  "edid": "JaimesHolo06",
+  "formid": "000300C3",
+  "name": "Jaime's Personal Journal: Entry 06",
+  "type": "NOTE"
+ },
+ {
+  "edid": "JaimesHolo05",
+  "formid": "000300C2",
+  "name": "Jaime's Personal Journal: Entry 05",
+  "type": "NOTE"
+ },
+ {
+  "edid": "JaimesHolo04",
+  "formid": "000300C1",
+  "name": "Jaime's Personal Journal: Entry 04",
+  "type": "NOTE"
+ },
+ {
+  "edid": "JaimesHolo03",
+  "formid": "000300C0",
+  "name": "Jaime's Personal Journal: Entry 03",
+  "type": "NOTE"
+ },
+ {
+  "edid": "JaimesHolo02",
+  "formid": "000300BF",
+  "name": "Jaime's Personal Journal: Entry 02",
+  "type": "NOTE"
+ },
+ {
+  "edid": "JaimesHolo01",
+  "formid": "000300BE",
+  "name": "Jaime's Personal Journal: Entry 01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DunwichBuildingNote07",
+  "formid": "000300BC",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DunwichBuildingNote06",
+  "formid": "000300B8",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DunwichBuildingNote05",
+  "formid": "000300B7",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DunwichBuildingNote04",
+  "formid": "000300B6",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DunwichBuildingNote03",
+  "formid": "000300B4",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DunwichBuildingNote02",
+  "formid": "000300B3",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DunwichBuildingNote01",
+  "formid": "000300B2",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS05NukaColaClosetNote",
+  "formid": "00027F11",
+  "name": "Help Me",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87CKidsLaughter02",
+  "formid": "0009B90A",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08Vault87Engineering01",
+  "formid": "0009B906",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFSuperMutantCamp01Note01",
+  "formid": "00097F36",
+  "name": "Search Party Log #1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEnclaveResearchMolerat",
+  "formid": "00095D2F",
+  "name": "Field Entry: A003 \"Mole Rat\"",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEnclaveResearchScorpion",
+  "formid": "00095D2E",
+  "name": "Field Entry: A002 \"Large Scorpion\"",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEnclaveResearchDog",
+  "formid": "00095D2D",
+  "name": "Field Entry: A001 \"Wild Dog\"",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92aShopkeeper",
+  "formid": "00091956",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92cSoundProducerDiary01",
+  "formid": "00091953",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92cSoundProducerDiary02",
+  "formid": "00091952",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92dEngineerLog01",
+  "formid": "0009194F",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92bOverseer02",
+  "formid": "00091948",
+  "name": "Overseer Rubin Personal Entry 00897357",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92bOverseer01",
+  "formid": "00091947",
+  "name": "Overseer Rubin Personal Entry 00897332",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92bOverseer03",
+  "formid": "00091946",
+  "name": "Overseer Rubin Personal Entry 00897377",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92bFortifiedClosetCorpse",
+  "formid": "00091944",
+  "name": "Jon Adiglio's Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17Vault92aSpeakerFeedback",
+  "formid": "0009193E",
+  "name": "Feedback Loops",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEU16Note",
+  "formid": "000908F7",
+  "name": "Wastelander Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08NoteHarknessToZimmerText",
+  "formid": "0008F9B5",
+  "name": "Self determination is not a malfunction - Transcript",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note4text",
+  "formid": "0008F9B4",
+  "name": "A free man... a new man... - Transcript",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note2text",
+  "formid": "0008F9B3",
+  "name": "A request for help - Transcript",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note3TechnicalText",
+  "formid": "0008F9B1",
+  "name": "Oh man! A Circuit Neuralizer! -Transcript",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note3SympathizerText",
+  "formid": "0008F9B0",
+  "name": "Extreme measures - Transcript",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note3SlaverText",
+  "formid": "0008F9AF",
+  "name": "Get it done! - Transcript",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note3MedicalText",
+  "formid": "0008F9AE",
+  "name": "We got the tech, now we need the doc. - Transcript",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note1TechnicalText",
+  "formid": "0008F9AD",
+  "name": "Androids are real. No really! - Transcript",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note1SympathizerText",
+  "formid": "0008F9AC",
+  "name": "Rogue Android - Transcript",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note1SlaverText",
+  "formid": "0008F9AB",
+  "name": "Assignment from the Commonwealth - Transcript",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note1MedicalText",
+  "formid": "0008F9AA",
+  "name": "Wanted: Trustworthy Surgeon - Transcript",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFDCLibrarianNote",
+  "formid": "0008F7D2",
+  "name": "Dispatch to Scribe Yearling",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFMegatonChurchNote",
+  "formid": "0008F7D1",
+  "name": "Megaton Cult Pamphlet",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFRoDElectionNote",
+  "formid": "0008F7D0",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFUnderworldAhzrukhalNote",
+  "formid": "0008F7CF",
+  "name": "Contract With Ahzrukhal",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFUnderworldWinthropNote",
+  "formid": "0008F7CE",
+  "name": "Notice From Winthrop",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCCJMissingNote",
+  "formid": "0008F7A3",
+  "name": "C.J. Young is missing",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCMisterLopezNote",
+  "formid": "0008F7A2",
+  "name": "Mister Lopez",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCAngelaDiegoNote2",
+  "formid": "0008F7A1",
+  "name": "Angela and Diego",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCAngelaDiegoNote",
+  "formid": "0008F7A0",
+  "name": "Angela and Diego",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFBigtownBittercupNote",
+  "formid": "00086486",
+  "name": "Letter from Bittercup",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFMegatonLeoStahlNote",
+  "formid": "00086485",
+  "name": "Note From Leo Stahl",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFMegatonWalterNote",
+  "formid": "00086484",
+  "name": "Note From Walter",
+  "type": "NOTE"
+ },
+ {
+  "edid": "xOBSOLETExFFRadioSignal01Note",
+  "formid": "0007E5E0",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CCContractNote",
+  "formid": "0006A3D5",
+  "name": "Merchant Contract",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CCTraderNote",
+  "formid": "0006A3D4",
+  "name": "Caravan Merchants",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CCTradeRouteNote",
+  "formid": "0008D4E5",
+  "name": "Caravan Trade Route",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LLFungusDealNote1",
+  "formid": "0008C72E",
+  "name": "Lamplight Fungus Trade",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LLKidnapNote",
+  "formid": "0008C72D",
+  "name": "Kidnap Order",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LLTalesNote",
+  "formid": "0008C72C",
+  "name": "Tales of the Wastes",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LLNukaNote",
+  "formid": "0008C72A",
+  "name": "Nuka 4 Zip!",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDSpringvaleBossNote01",
+  "formid": "000892D8",
+  "name": "Springvale Raider Mining Log",
+  "type": "NOTE"
+ },
+ {
+  "edid": "IrvingChengNote01",
+  "formid": "000819E2",
+  "name": "Rebuilding Proposal",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCPrestonComputerNote02",
+  "formid": "000819E1",
+  "name": "Patient Files",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCPrestonComputerNote01",
+  "formid": "000819E0",
+  "name": "Regional Health Hazards",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCCouncilMinutes02",
+  "formid": "000819DF",
+  "name": "Council Minutes",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCCouncilMinutes01",
+  "formid": "000819DE",
+  "name": "Council Minutes",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCDrLiComputerEntry01",
+  "formid": "000819DD",
+  "name": "Hydroponics Notes",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15PodHancockTerminal01",
+  "formid": "000819BC",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15PodButtonTerminal01",
+  "formid": "000819BB",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15RobotTerminal03",
+  "formid": "000819B8",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15RobotTerminal02",
+  "formid": "000819B7",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15RobotTerminal01",
+  "formid": "000819B6",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15CPSWaronChina",
+  "formid": "00081177",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15CPSWaronGermany",
+  "formid": "00081176",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15CPSMonroe",
+  "formid": "00081175",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15CPSGettysburg",
+  "formid": "00081174",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15CPSEmancipation",
+  "formid": "00081173",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15CPSConstitution",
+  "formid": "00081172",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15AWashTerminal03",
+  "formid": "0008116F",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15AWashTerminal02",
+  "formid": "0008116E",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15AWashTerminal01",
+  "formid": "0008116D",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS09VanceTerminal03",
+  "formid": "00081167",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS09VanceTerminal02",
+  "formid": "00081166",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS09VanceTerminal01",
+  "formid": "00081165",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS05RDTerminal03",
+  "formid": "00081164",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS05RDTerminal02",
+  "formid": "00081163",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS05RDTerminal01",
+  "formid": "00081162",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS05MarketingTerminal03",
+  "formid": "0008115C",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS05MarketingTerminal02",
+  "formid": "0008115B",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS05MarketingTerminal01",
+  "formid": "0008115A",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS05ShippingTerminal02",
+  "formid": "00081159",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS05ShippingTerminal01",
+  "formid": "00081158",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS04WBrandice2242277Note",
+  "formid": "00081155",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS04WBrandice11152276Note",
+  "formid": "00081154",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS04WBrandice4022277Note",
+  "formid": "00081153",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS04WBrandice6172277Note",
+  "formid": "00081152",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "HubrisComicsScheduleNOTE",
+  "formid": "00080CBE",
+  "name": "Hubris Comics Publishing Schedule, Summer 2077",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GermPoliceHQImpoundInfo2",
+  "formid": "00080CBD",
+  "name": "Case 43027",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault101OvseerMessageMS16fin",
+  "formid": "00080CBC",
+  "name": "Overseer's Message",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault101OvseerMessageMS16",
+  "formid": "00080CBB",
+  "name": "Overseer's Message",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault101OvseerMessageCG04",
+  "formid": "00080CBA",
+  "name": "Overseer's Message",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault101OvseerMessageCG03",
+  "formid": "00080CB9",
+  "name": "Overseer's Message",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault101OvseerMessageCG02",
+  "formid": "00080CB8",
+  "name": "Overseer's Message",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelArchiveMissionNOTE",
+  "formid": "0007E17B",
+  "name": "Mission Cloacina Report",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CitadelArchiveBrainstormNOTE",
+  "formid": "0007E17A",
+  "name": "Project Brainstorm Report",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03RobCoOperationsTrainingNOTE",
+  "formid": "0007E179",
+  "name": "RobCo Comptroller Orientation",
+  "type": "NOTE"
+ },
+ {
+  "edid": "ArlingtonLibraryLiteracyNote",
+  "formid": "0007E178",
+  "name": "Arlington READS!",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17VaultTecTermNote05",
+  "formid": "000751D1",
+  "name": "Message 0114D Vault 77 Changes",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17VaultsNote",
+  "formid": "00074EF9",
+  "name": "Vault-Tec Vault Information",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17MainframePassword",
+  "formid": "00074725",
+  "name": "Mainframe Access Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17VaultTecTermNote04",
+  "formid": "00074715",
+  "name": "Message 0102A Vault 112 Done!",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17VaultTecTermNote03",
+  "formid": "00074714",
+  "name": "Message 0101C Bathroom Breaks",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17VaultTecTermNote02",
+  "formid": "00074713",
+  "name": "Message 0099D Vending Machines",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17VaultTecTermNote01",
+  "formid": "00074712",
+  "name": "Vault-Tec Security Procedures",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CG02Note",
+  "formid": "000744B7",
+  "name": "A Birthday Poem",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault112Holotape",
+  "formid": "00071042",
+  "name": "Overseer's Room Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFER17Note",
+  "formid": "0006F930",
+  "name": "Contract Killing",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEU14Note",
+  "formid": "0006F835",
+  "name": "Contract for Extermination",
+  "type": "NOTE"
+ },
+ {
+  "edid": "PerkLawbringerNOTE",
+  "formid": "0006F227",
+  "name": "The Regulators",
+  "type": "NOTE"
+ },
+ {
+  "edid": "PerkContractKillerNOTE",
+  "formid": "0006F226",
+  "name": "Littlehorn and Associates",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ01MoriartyTab",
+  "formid": "0006CB49",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ01MoriartyBurkeInfo",
+  "formid": "0006CB48",
+  "name": "Moriarty's Info on Dad",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ01MoriartyDocChurchInfo",
+  "formid": "0006CB47",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ01MoriartyBillyCreelInfo",
+  "formid": "0006CB46",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ01MoriartyAndyStahlInfo",
+  "formid": "0006CB45",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ01MoriartyLeoStahlInfo",
+  "formid": "0006CB44",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ01MoriartyJerichoInfo",
+  "formid": "0006CB43",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS12RandomQuestNoteA",
+  "formid": "0006BB3C",
+  "name": "Ghoul Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS12RandomQuestNoteB",
+  "formid": "0006BB3B",
+  "name": "Ghoul Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SanitizerNote",
+  "formid": "0006A792",
+  "name": "Sanitizer Instructions",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03LibraryNote",
+  "formid": "00069C4B",
+  "name": "Arlington Library Photo",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS04CaHNote",
+  "formid": "000668F2",
+  "name": "Bryan's Special Key",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDtxtzDCint12bNote01",
+  "formid": "00063A5B",
+  "name": "Hidden Stash Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS12BigotsNote",
+  "formid": "000629F5",
+  "name": "Tenpenny's request",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StressNoteDithersT",
+  "formid": "000626B4",
+  "name": "Vault 112 Resident Stress Level",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StressNoteRockwellJ",
+  "formid": "000626B3",
+  "name": "Vault 112 Resident Stress Level",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StressNoteRockwellR",
+  "formid": "000626B2",
+  "name": "Vault 112 Resident Stress Level",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StressNoteNeusbaumT",
+  "formid": "000626B1",
+  "name": "Vault 112 Resident Stress Level",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StressNoteNeusbaumP",
+  "formid": "000626B0",
+  "name": "Vault 112 Resident Stress Level",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StressNoteNeusbaumG",
+  "formid": "000626AF",
+  "name": "Vault 112 Resident Stress Level",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StressNoteHendersonM",
+  "formid": "000626AE",
+  "name": "Vault 112 Resident Stress Level",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StressNoteSimpsonM",
+  "formid": "000626AD",
+  "name": "Vault 112 Resident Stress Level",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StatusNoteDithersT",
+  "formid": "000626AC",
+  "name": "Vault 112 Resident Status",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StatusNoteHendersonM",
+  "formid": "000626AB",
+  "name": "Vault 112 Resident Status",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StatusNoteSimpsonM",
+  "formid": "000626AA",
+  "name": "Vault 112 Resident Status",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StatusNoteRockwellJ",
+  "formid": "000626A9",
+  "name": "Vault 112 Resident Status",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StatusNoteRockwellR",
+  "formid": "000626A8",
+  "name": "Vault 112 Resident Status",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StatusNoteNeusbaumT",
+  "formid": "000626A7",
+  "name": "Vault 112 Resident Status",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StatusNoteNeusbaumP",
+  "formid": "000626A6",
+  "name": "Vault 112 Resident Status",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ04StatusNoteNeusbaumG",
+  "formid": "000626A5",
+  "name": "Vault 112 Resident Status",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDtxtYaoGuaiDenNote01",
+  "formid": "000617E8",
+  "name": "Yao Guai Den Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GermPoliceHQImpoundInfo",
+  "formid": "0006031D",
+  "name": "Case 45602",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08NoteHarknessToZimmer",
+  "formid": "0005FB06",
+  "name": "Self determination is not a malfunction",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08ZimmerNote",
+  "formid": "0005FAF1",
+  "name": "Missing Android",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note3Technical",
+  "formid": "0005FAF0",
+  "name": "Oh man! A Circuit Neuralizer!",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note3Medical",
+  "formid": "0005FAEF",
+  "name": "We got the tech, now we need the doc.",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note3Slaver",
+  "formid": "0005FAEE",
+  "name": "Get it done!",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note1Technical",
+  "formid": "0005FAED",
+  "name": "Androids are real. No really!",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note1Medical",
+  "formid": "0005FAEC",
+  "name": "Wanted: Trustworthy Surgeon",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note1Slaver",
+  "formid": "0005FAEB",
+  "name": "Assignment from the Commonwealth",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note4",
+  "formid": "0005FAEA",
+  "name": "A free man... a new man...",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note3Sympathizer",
+  "formid": "0005FAE9",
+  "name": "Extreme measures",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note2",
+  "formid": "0005FAE8",
+  "name": "A request for help",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08Note1Sympathizer",
+  "formid": "0005FAE7",
+  "name": "Rogue Android",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS04LeskoComp03",
+  "formid": "0005F6EE",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS04LeskoComp02",
+  "formid": "0005F6ED",
+  "name": "Doctor Lesko's Notes",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS04LeskoComp01",
+  "formid": "0005F6EC",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS02AntAgonizerPassword",
+  "formid": "0005EA1C",
+  "name": "Password to AntAgonizer Lair",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LOBEnterpriseNote07",
+  "formid": "0005E63D",
+  "name": "Memo: How to Respond to Federal Raids",
+  "type": "NOTE"
+ },
+ {
+  "edid": "NoteText02",
+  "formid": "0005DB38",
+  "name": "Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "NoteText01",
+  "formid": "0005DB36",
+  "name": "Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ06TerminalErrorNote2",
+  "formid": "0005D58E",
+  "name": "MQ06TerminalErrorNote2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ06TerminalErrorNote1",
+  "formid": "0005D58D",
+  "name": "MQ06TerminalErrorNote1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LOBEnterpriseNote08",
+  "formid": "0005AD23",
+  "name": "Memo: Emergency Procedures",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LOBEnterpriseNote06",
+  "formid": "0005AD21",
+  "name": "Memo: Hostile Workplace",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LOBEnterpriseNote05",
+  "formid": "0005AD20",
+  "name": "Memo: Company Policy: Caps in Emails",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LOBEnterpriseNote04",
+  "formid": "0005AD1F",
+  "name": "Memo: Weapon Practice Tonight?",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LOBEnterpriseNote03",
+  "formid": "0005AD1E",
+  "name": "Man the Doors",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LOBEnterpriseNote02",
+  "formid": "0005AD1D",
+  "name": "Sexual Harassment Charge",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LOBEnterpriseNote01",
+  "formid": "0005AD1C",
+  "name": "Memo to All Personnel: Emergency Protocols",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFDCUrbanPlanningTerminal02Note01",
+  "formid": "000573A9",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFDCUrbanPlanningTerminal02Note05",
+  "formid": "000573A8",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFDCUrbanPlanningTerminal02Note04",
+  "formid": "000573A7",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFDCUrbanPlanningTerminal02Note03",
+  "formid": "000573A6",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFDCUrbanPlanningTerminal02Note02",
+  "formid": "000573A5",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCWeatherlyComputerEntry01",
+  "formid": "00053D00",
+  "name": "Hotel Registry",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCWeatherlyComputerEntry02",
+  "formid": "00053CFF",
+  "name": "Shopping List",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RCBannonComputerEntry01",
+  "formid": "00053CFE",
+  "name": "Council Agenda",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS14CrowleysNote03",
+  "formid": "0004E31E",
+  "name": "I'm leaving!",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS14CrowleysNote02",
+  "formid": "0004E31D",
+  "name": "Seven years and counting",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS14CrowleysNote01",
+  "formid": "0004E31C",
+  "name": "Trapped, trapped, trapped",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS14DavesNote",
+  "formid": "0004E31B",
+  "name": "Dave's Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS14TarasNote",
+  "formid": "0004E31A",
+  "name": "Tara's Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS14DukovsNote",
+  "formid": "0004E319",
+  "name": "Dukov's Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS14StrayersNote",
+  "formid": "0004E318",
+  "name": "Strayer's Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18TermContractSM",
+  "formid": "0004E15C",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18TermContractMap",
+  "formid": "0004E15B",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18TermTheo",
+  "formid": "0004E15A",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18TermDonovan",
+  "formid": "0004E159",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18TermButcher",
+  "formid": "0004E158",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18TermBrick",
+  "formid": "0004E157",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18DirectionsNote",
+  "formid": "0004E151",
+  "name": "Reilly's Directions to Statesman Hotel",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02VirgoNote",
+  "formid": "0003E5C4",
+  "name": "Virgo II Lunar Lander",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFDCScribeJamesonReport",
+  "formid": "0002E034",
+  "name": "Scribe Jameson's Report to Elder Lyons",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS14KillList",
+  "formid": "0002ABB0",
+  "name": "Mister Crowley's hit list",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault112GarageNote01",
+  "formid": "000536CB",
+  "name": "CPU Option 1HX-53BB",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS13CollarManual",
+  "formid": "0004F484",
+  "name": "Slave Collar Insructions",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS13MesmatronManual",
+  "formid": "0004F483",
+  "name": "Mesmetron Manual - Summary Page",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS05ShippingPassword",
+  "formid": "0004D5B8",
+  "name": "Shipping Computer Login Code",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FortCBunkerLaunchCodes",
+  "formid": "0004CC79",
+  "name": "Fort Constantine Launch Codes",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FortCCOHomeTerminalPassword01",
+  "formid": "0004CB1B",
+  "name": "Fort Constantine CO Keycard",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS05FinPieNote",
+  "formid": "00049074",
+  "name": "Mississippi Quantum Pie Recipe",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FFEU02Note",
+  "formid": "0003F74D",
+  "name": "Wastelander Map",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ03Holo19",
+  "formid": "00044CE9",
+  "name": "Project Purity Personal Journal: Entry 8",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ03Holo16",
+  "formid": "00044CE6",
+  "name": "Project Purity Personal Journal: Entry 5",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ03Holo14",
+  "formid": "00044CE4",
+  "name": "Project Purity Personal Journal: Entry 3",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ03Holo13",
+  "formid": "00044CE3",
+  "name": "Project Purity Personal Journal: Entry 2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ03Holo12",
+  "formid": "00044CE2",
+  "name": "Project Purity Personal Journal: Entry 1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ03Holo09",
+  "formid": "00044CDF",
+  "name": "Project Purity Personal Journal",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ03Holo08",
+  "formid": "00044CDE",
+  "name": "Project Purity Journal: Entry 8",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ03Holo07",
+  "formid": "00044CDD",
+  "name": "Project Purity Journal: Entry 7",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ03Holo05",
+  "formid": "00044CDB",
+  "name": "Project Purity Journal: Entry 5",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ03Holo03",
+  "formid": "00044CD9",
+  "name": "Project Purity Journal: Entry 3",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ03Holo01",
+  "formid": "00044CD5",
+  "name": "Project Purity Journal: Entry 1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ03Holo21",
+  "formid": "00044CB4",
+  "name": "Project Purity Personal Journal: Entry 10",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ03TestHolotape",
+  "formid": "00044933",
+  "name": "Test Holotape",
+  "type": "NOTE"
+ },
+ {
+  "edid": "ChildrensStory02",
+  "formid": "000443F1",
+  "name": "Song of the Lightman",
+  "type": "NOTE"
+ },
+ {
+  "edid": "ChildrensStory01",
+  "formid": "000443EF",
+  "name": "The Guardians of Gillyfrond",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17VaultLocations",
+  "formid": "00042897",
+  "name": "Vault Tec Vault Locations",
+  "type": "NOTE"
+ },
+ {
+  "edid": "LDVault108CloningLog",
+  "formid": "0004168B",
+  "name": "Cloning Log",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS11BurkeLoveLetter4",
+  "formid": "0003DA2F",
+  "name": "Love letter from Burke",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS11BurkeLoveLetter3",
+  "formid": "0003DA2E",
+  "name": "Love letter from Burke",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS11BurkeLoveLetter2",
+  "formid": "0003DA2D",
+  "name": "Love letter from Burke #2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS11BurkeLoveLetter1",
+  "formid": "0003DA2C",
+  "name": "Love letter from Burke",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ08CellPassword",
+  "formid": "00030AD1",
+  "name": "Vault 87 Maintenance Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS13SlaveList",
+  "formid": "0002D78A",
+  "name": "List of \"recruits\" for Paradise Falls",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS16Vault101DoorPassword",
+  "formid": "00024860",
+  "name": "Vault 101 Door Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03MinefieldNote",
+  "formid": "0002485F",
+  "name": "Minefield Playground",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS16Vault101MaintenancePassword",
+  "formid": "0002485E",
+  "name": "Vault 101 Maintenance Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SpawnBallNote",
+  "formid": "0002485D",
+  "name": "Mirelurk Spawning Pod",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS17ViolinCasePicture",
+  "formid": "0001E573",
+  "name": "Soil Stradivarius Case Image",
+  "type": "NOTE"
+ },
+ {
+  "edid": "FortIndependence02Terminal01Password",
+  "formid": "0003D6F7",
+  "name": "Fort Ind. Terminal Access Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ01MoriartyDadInfo",
+  "formid": "0003CA2B",
+  "name": "Moriarty's Info on Dad",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ01MoriartyTerminalPassword",
+  "formid": "0003CA29",
+  "name": "Moriarty's Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS05QuantumMapNote",
+  "formid": "0003C204",
+  "name": "Quantum Distribution Details",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS04LeskoPassword",
+  "formid": "0003A73D",
+  "name": "Lesko's Portable Terminal Access",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS02MechanistPassword",
+  "formid": "00036F7F",
+  "name": "Password to Mechanist Lair",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18AmmoBoxNote",
+  "formid": "00036C51",
+  "name": "Ammo Box Code",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsBottlecapMineNote",
+  "formid": "00033BCE",
+  "name": "Schematics - Bottlecap Mine",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsShishkebabNote",
+  "formid": "00033BCC",
+  "name": "Schematics - Shishkebab",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsRockitLauncherNote",
+  "formid": "00033BCB",
+  "name": "Schematics - Rock-It Launcher",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsRailwayRifleNote",
+  "formid": "00033BCA",
+  "name": "Schematics - Railway Rifle",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsNukaCocktailNote",
+  "formid": "00033BC9",
+  "name": "Schematics - Nuka Grenade",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsDeathclawGauntletNote",
+  "formid": "00033BC8",
+  "name": "Schematics - Deathclaw Gauntlet",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsDartGunNote",
+  "formid": "00033BC7",
+  "name": "Schematics - Dart Gun",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText8E",
+  "formid": "000331D3",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText8D",
+  "formid": "000331D2",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText8C",
+  "formid": "000331D1",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText8B",
+  "formid": "000331D0",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText7E",
+  "formid": "000331CF",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText7D",
+  "formid": "000331CE",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText7C",
+  "formid": "000331CD",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText7B",
+  "formid": "000331CC",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText6E",
+  "formid": "000331CB",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText6D",
+  "formid": "000331CA",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText6C",
+  "formid": "000331C9",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText6B",
+  "formid": "000331C8",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText5E",
+  "formid": "000331C7",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText5D",
+  "formid": "000331C6",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText5C",
+  "formid": "000331C5",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText5B",
+  "formid": "000331C4",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText4E",
+  "formid": "000331C3",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText4D",
+  "formid": "000331C2",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText4C",
+  "formid": "000331C1",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText4B",
+  "formid": "000331C0",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText3E",
+  "formid": "000331BF",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText3D",
+  "formid": "000331BE",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText3C",
+  "formid": "000331BD",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText3B",
+  "formid": "000331BC",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText2E",
+  "formid": "000331BB",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText2D",
+  "formid": "000331BA",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText2C",
+  "formid": "000331B9",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText2B",
+  "formid": "000331B8",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText1E",
+  "formid": "000331B7",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText1D",
+  "formid": "000331B6",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText1C",
+  "formid": "000331B5",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText1B",
+  "formid": "000331B4",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03HistoryNote",
+  "formid": "00031729",
+  "name": "Rivet City Council Minutes",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DaveBallot1",
+  "formid": "000312B2",
+  "name": "Vote for Dave",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DaveBallot3",
+  "formid": "000312B1",
+  "name": "Vote for Bob",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DaveBallot2",
+  "formid": "000312B0",
+  "name": "Vote for Rosie",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RHSLibraryMessage",
+  "formid": "0002F581",
+  "name": "Note to the Librarian",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS18RangerCompoundPassword",
+  "formid": "0002ED63",
+  "name": "Password to Ranger Compound",
+  "type": "NOTE"
+ },
+ {
+  "edid": "RHSRecipe",
+  "formid": "0002E7D6",
+  "name": "Lunch Meat Casserole Recipe",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CG04OverseerMegatonPicture",
+  "formid": "0002E38F",
+  "name": "The settlement of Megaton",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CG04OverseerGiantAntPicture",
+  "formid": "0002E38E",
+  "name": "The settlement of Megaton",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CG04OverseerMegatonNote",
+  "formid": "0002E38D",
+  "name": "Report from first survey party",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText1A",
+  "formid": "0002D3B0",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText2A",
+  "formid": "0002D3AF",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText3A",
+  "formid": "0002D3AE",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText4A",
+  "formid": "0002D3AD",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText5A",
+  "formid": "0002D3AC",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText6A",
+  "formid": "0002D3AB",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText7A",
+  "formid": "0002D3AA",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS03SurvivalGuideText8A",
+  "formid": "0002D3A9",
+  "name": "Wasteland Survival Guide",
+  "type": "NOTE"
+ },
+ {
+  "edid": "CG04OverseerPassword",
+  "formid": "00029859",
+  "name": "Overseer's Terminal Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS12LoveLetter",
+  "formid": "000291E1",
+  "name": "Love Letter",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MQ02GNRBoothAccessPassword",
+  "formid": "00028DB5",
+  "name": "GNR Booth Access Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08PinkertonPassword",
+  "formid": "00024D67",
+  "name": "Pinkerton Passcode",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08HarknessAudioLog",
+  "formid": "00024D65",
+  "name": "Pre-Harkness Audio Recording",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08PinkertonLog3",
+  "formid": "00024D64",
+  "name": "Harkness",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08PinkertonLog2",
+  "formid": "00024D63",
+  "name": "Mem chip",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08PinkertonLog1",
+  "formid": "00024D62",
+  "name": "I'm brilliant!",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08HarknessAfterPicture",
+  "formid": "00024D5E",
+  "name": "Harkness After Picture",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS08HarknessBeforePicture",
+  "formid": "00024D5D",
+  "name": "Harkness before Picture",
+  "type": "NOTE"
+ },
+ {
+  "edid": "ProjectPurityHolotape1",
+  "formid": "00023FC7",
+  "name": "Holotape",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault101PepperGomezEmail3",
+  "formid": "000224D7",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault101PepperGomezEmail2",
+  "formid": "000224D6",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault101PepperGomezEmail1",
+  "formid": "000224D5",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault101ClassroomComputerHomework2",
+  "formid": "000224D1",
+  "name": "Vault 101 Classroom Lesson Review",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault101ClassroomComputerHomework1",
+  "formid": "000224D0",
+  "name": "Vault 101 Classroom Lesson Review",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault101ClassroomComputerLessonHealth",
+  "formid": "000224CF",
+  "name": "Vault 101 Classroom Lesson Review",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault101ClassroomComputerLessonHomeEc",
+  "formid": "000224CE",
+  "name": "Vault 101 Classroom Lesson Review",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault101ClassroomComputerLessonMath",
+  "formid": "000224CD",
+  "name": "Vault 101 Classroom Lesson Review",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault101ClassroomComputerLessonScience",
+  "formid": "000224CC",
+  "name": "Vault 101 Classroom Lesson Review",
+  "type": "NOTE"
+ },
+ {
+  "edid": "Vault101ClassroomComputerLessonHistory",
+  "formid": "000224CB",
+  "name": "Vault 101 Lesson Review - History",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS15SydneysTerminalPassword",
+  "formid": "00021E93",
+  "name": "National Archives Security Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "GameLookROOT",
+  "formid": "0001CEC7",
+  "name": "A text note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS12Password",
+  "formid": "00018646",
+  "name": "Tenpenny Network Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS09MerestiEntryPassword",
+  "formid": "000031C9",
+  "name": "Meresti Entry Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS11LeoStahlNote",
+  "formid": "00015035",
+  "name": "Leo Stahl",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS11BombNote",
+  "formid": "00015034",
+  "name": "Megaton's Atomic Bomb",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS09MerestiPassword",
+  "formid": "00020364",
+  "name": "Meresti Security Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS09Level4CorpseNote",
+  "formid": "00019426",
+  "name": "Medical Analysis of West Corpses",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS09Level3CorpseNote",
+  "formid": "00019425",
+  "name": "Medical Analysis of West Corpses",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS09Level2CorpseNote",
+  "formid": "00019424",
+  "name": "Medical Analysis of West Corpses",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS09Level1CorpseNote",
+  "formid": "00019423",
+  "name": "Medical Analysis of West Corpses",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MegatonGenericBrassLanternLeoNotesBEFORE",
+  "formid": "000151D5",
+  "name": "Leo Notes",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MegatonGenericBrassLanternPassword",
+  "formid": "000151DA",
+  "name": "Brass Lantern Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MegatonGenericBrassLanternInvNotes",
+  "formid": "000151D6",
+  "name": "Brass Lantern Inventory Notes",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DemoComputerPassword",
+  "formid": "0001F93B",
+  "name": "Metro Computer Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "MS11TenpennyTowerNote",
+  "formid": "00015036",
+  "name": "Tenpenny Tower",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02VaultSuit108",
+  "formid": "0100CDE7",
+  "name": "Vault 108 Jumpsuit",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorCombatHelmet",
+  "formid": "0100CDDE",
+  "name": "Combat Helmet",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorChineseGeneral",
+  "formid": "0100C1CA",
+  "name": "Chinese Jumpsuit",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorChineseGeneralHelmet",
+  "formid": "0100C1C8",
+  "name": "Chinese General Hat",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorStealthHelmetWasteland",
+  "formid": "0100C190",
+  "name": "Chinese Stealth Helmet",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorStealthWasteland",
+  "formid": "0100C18F",
+  "name": "Chinese Stealth Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorPowerT51bHelmetWasteland",
+  "formid": "0100C18E",
+  "name": "Winterized T-51b Power Helmet",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorPowerT51bWasteland",
+  "formid": "0100C18D",
+  "name": "Winterized T-51b Power Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorCombatSnowHelmetWasteland",
+  "formid": "0100C18C",
+  "name": "Winterized Combat Helmet",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorCombatSnowWasteland",
+  "formid": "0100C18B",
+  "name": "Winterized Combat Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorChineseHelmetWasteland",
+  "formid": "0100C18A",
+  "name": "Chinese Commando Hat",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorChineseWasteland",
+  "formid": "0100C189",
+  "name": "Chinese Jumpsuit",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorSimSuit2",
+  "formid": "0100BB28",
+  "name": "Neural Interface Suit",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02OutfitArmyGeneral",
+  "formid": "0100AD7B",
+  "name": "General Chase's Overcoat",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorSimSuit",
+  "formid": "0100A6C0",
+  "name": "Neural Interface Suit",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02OutfitJumpsuitArmy",
+  "formid": "0100A0EC",
+  "name": "Army Mechanic Jumpsuit",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02OutfitOutcastScribe",
+  "formid": "0100742F",
+  "name": "Outcast Scribe Robe",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorChinese",
+  "formid": "01003F3A",
+  "name": "Chinese Jumpsuit",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorChineseHelmet",
+  "formid": "01003F39",
+  "name": "Chinese Commando Hat",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorCombatSnowHelmet",
+  "formid": "01003AFC",
+  "name": "Winterized Combat Helmet",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorCombatSnow",
+  "formid": "01003AF9",
+  "name": "Winterized Combat Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorStealthHelmet",
+  "formid": "01003A03",
+  "name": "Chinese Stealth Helmet",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorStealth",
+  "formid": "01003A02",
+  "name": "Chinese Stealth Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorPowerT51b",
+  "formid": "01001F09",
+  "name": "Winterized T-51b Power Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02ArmorPowerT51bHelmet",
+  "formid": "01001F08",
+  "name": "Winterized T-51b Power Helmet",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC02FF002Intel",
+  "formid": "01004F75",
+  "name": "Chinese Intel",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC02RequisitionHoloSniper",
+  "formid": "01002F2F",
+  "name": "Sniper Requisition Holo",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC02RequisitionHoloHeavyWeapon",
+  "formid": "01002F2E",
+  "name": "Heavy Weapons Requisition Holo",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC02RequisitionHoloFireTeam",
+  "formid": "01002F2D",
+  "name": "Fire Team Requisition Holo",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC02RequisitionHoloCloseAssault",
+  "formid": "01002F2C",
+  "name": "Close Assault Requisition Holo",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC02RecruitmentMarker",
+  "formid": "010029C8",
+  "name": "Recruitment Marker",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC02Charges",
+  "formid": "010015F3",
+  "name": "Explosive Charges",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLCAnchChimeraLaserCanonBLOCKER",
+  "formid": "0100CF2E",
+  "name": "Test Tank Laser",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapLaserRifle",
+  "formid": "0100CBFC",
+  "name": "Laser Rifle",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapShotgunCombat",
+  "formid": "0100C7C2",
+  "name": "Combat Shotgun",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapPowerFist",
+  "formid": "0100C6F0",
+  "name": "Power Fist",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapOverlookCannon",
+  "formid": "0100C169",
+  "name": "Fat Man",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapGaussRifleWasteland",
+  "formid": "0100C07D",
+  "name": "Gauss Rifle",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapShockSwordWasteland",
+  "formid": "0100C07C",
+  "name": "Jingwei's Shocksword",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapKnifeCombatWasteland",
+  "formid": "0100C07B",
+  "name": "Trench Knife",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapChinesePistolWasteland",
+  "formid": "0100C071",
+  "name": "Chinese Dragoon Pistol",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapChineseAssaultRifleWasteland",
+  "formid": "0100C070",
+  "name": "Chinese Dragoon Assault Rifle",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02Weap10mmSubmachineGunWasteland",
+  "formid": "0100C06F",
+  "name": "10mm Alloy Steel Submachine Gun",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapAssaultRifleWasteland",
+  "formid": "0100C06E",
+  "name": "Alloy Steel Assault Rifle",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02Weap10mmPistolSilencedWasteland",
+  "formid": "0100C06D",
+  "name": "Silenced 10mm Alloy Steel Pistol",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02Weap10mmPistolWasteland",
+  "formid": "0100C06C",
+  "name": "10mm Alloy Steel Pistol",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapShockSword",
+  "formid": "0100B554",
+  "name": "Jingwei's Shocksword",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapHIGHDMGChineseAssaultRifle",
+  "formid": "0100AF7D",
+  "name": "Chinese Assault Rifle",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapMontgomeryAssaultRifle",
+  "formid": "0100AACC",
+  "name": "Assault Rifle",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02TestGun",
+  "formid": "0100A4DF",
+  "name": "Test Gun",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02BombFlare",
+  "formid": "0100A4DD",
+  "name": "Signal Flare",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02Weap10mmSubmachineGun",
+  "formid": "01003F72",
+  "name": "10mm Submachine Gun",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02Weap10mmPistolSilenced",
+  "formid": "01003F4A",
+  "name": "Silenced 10mm Pistol",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02Weap10mmPistol",
+  "formid": "01003F49",
+  "name": "10mm Pistol",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapSniperRifle",
+  "formid": "01003F48",
+  "name": "Sniper Rifle",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapMinigun",
+  "formid": "01003F47",
+  "name": "Minigun",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapMissileLauncher",
+  "formid": "01003F46",
+  "name": "Missile Launcher",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapMineFrag",
+  "formid": "01003F45",
+  "name": "Frag Mine",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapKnifeCombat",
+  "formid": "01003F44",
+  "name": "Trench Knife",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapGrenadeFrag",
+  "formid": "01003F43",
+  "name": "Frag Grenade",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapFlamer",
+  "formid": "01003F42",
+  "name": "Flamer",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapChinesePistol",
+  "formid": "01003F41",
+  "name": "Chinese Pistol",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapChineseOfficerSword",
+  "formid": "01003F40",
+  "name": "Chinese Officer's Sword",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapChineseAssaultRifle",
+  "formid": "01003F3F",
+  "name": "Chinese Assault Rifle",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapAssaultRifle",
+  "formid": "01003F3E",
+  "name": "Assault Rifle",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLCAnchChimeraLobber",
+  "formid": "01003E21",
+  "name": "Test Tank Laser",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLCAnchChimeraLaserCanon",
+  "formid": "01003BFB",
+  "name": "Test Tank Laser",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02WeapGaussRifle",
+  "formid": "01003A04",
+  "name": "Gauss Rifle",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC02OA3LoadOut04Desc",
+  "formid": "0100CBA5",
+  "name": "Sniper Package",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02OA3LoadOut03Desc",
+  "formid": "0100CBA4",
+  "name": "Heavy Weapons Package",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02OA3LoadOut02Desc",
+  "formid": "0100CBA3",
+  "name": "Fire Team Package",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02OA3LoadOut01Desc",
+  "formid": "0100CBA2",
+  "name": "Close Assault Package",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02OverheardHolotape04",
+  "formid": "0100C527",
+  "name": "Resconstructed Audio Log 13.13",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02OverheardHolotape03",
+  "formid": "0100C526",
+  "name": "Resconstructed Audio Log 31.13",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02OverheardHolotape02",
+  "formid": "0100C525",
+  "name": "Resconstructed Audio Log 11.38",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02OverheardHolotape01",
+  "formid": "0100C524",
+  "name": "Resconstructed Audio Log 40.26",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02HolotapeGaryInterrogationNote",
+  "formid": "0100C523",
+  "name": "Interrogation Log",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02HackersLogNote01",
+  "formid": "0100C162",
+  "name": "Log of User Actions",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02AmericanIntelNote01",
+  "formid": "0100C15C",
+  "name": "American Intelligence Report",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02ChineseIntelNote04",
+  "formid": "0100C155",
+  "name": "Chinese Intelligence Report: T-51b Deployment",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02ChineseIntelNote03",
+  "formid": "0100C154",
+  "name": "Chinese Intelligence Report: Liberty Prime",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02ChineseIntelNote02",
+  "formid": "0100C153",
+  "name": "Chinese Bulletin: spider drones",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02ProtocolNote03",
+  "formid": "0100C06A",
+  "name": "12.1c",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02ProtocolNote02",
+  "formid": "0100C069",
+  "name": "12.1b",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02ProtocolNote01",
+  "formid": "0100C068",
+  "name": "12.1a",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02ChineseIntelNote01",
+  "formid": "0100C067",
+  "name": "Transcribed Chinese Correspondence",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02HolotapeAnch2",
+  "formid": "0100B56D",
+  "name": "Holotape - Psycho",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02HolotapeAnch1",
+  "formid": "0100B56C",
+  "name": "Holotape - I'm Okay",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02HolotapeMountain4",
+  "formid": "0100B56B",
+  "name": "Holotape - Overrun",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02HolotapeMountain3",
+  "formid": "0100B56A",
+  "name": "Holotape - Bombardment",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02HolotapeMountain2",
+  "formid": "0100B569",
+  "name": "Holotape - Invasion",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02HolotapeMountain1",
+  "formid": "0100B568",
+  "name": "Holotape - Goodbye",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02VSSTerminalReport2",
+  "formid": "01004AB2",
+  "name": "Progress Report 0540",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02VSSTerminalReport1",
+  "formid": "01004AB1",
+  "name": "Progress Report 0540",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02OA3PattersonsTerminalUnitDesc06",
+  "formid": "010029C3",
+  "name": "Sentry Bot",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02OA3PattersonsTerminalUnitDesc05",
+  "formid": "010029C2",
+  "name": "Mister Gutsy",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02OA3PattersonsTerminalUnitDesc04",
+  "formid": "010029C1",
+  "name": "Sniper",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02OA3PattersonsTerminalUnitDesc03",
+  "formid": "010029C0",
+  "name": "Missile Unit",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02OA3PattersonsTerminalUnitDesc02",
+  "formid": "010029BF",
+  "name": "Grenadier",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC02OA3PattersonsTerminalUnitDesc01",
+  "formid": "010029BE",
+  "name": "Infantryman",
+  "type": "NOTE"
+ },
+ {
+  "edid": "SchematicsTrenchKnifeNote",
+  "formid": "010024F1",
+  "name": "Schematics - Trench Knife",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01UniqueRaiderArmor02",
+  "formid": "0200B511",
+  "name": "Metal Master Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC01UniqueRaiderArmor04",
+  "formid": "0200B510",
+  "name": "Bombshell Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC01UniqueArmorPowerTribal",
+  "formid": "0200B50F",
+  "name": "Tribal Power Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC01UniqueRaiderArmor03",
+  "formid": "0200B50E",
+  "name": "Leather Rebel",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC01UniqueWorkerOutfit",
+  "formid": "0200B4B2",
+  "name": "Laborer Outfit",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC01UniqueFiltrationHelmet",
+  "formid": "0200B4B1",
+  "name": "Filtration Helmet",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC01ArmorRaider4",
+  "formid": "0200A39D",
+  "name": "Raider Commando Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC01ArmorRaider5",
+  "formid": "0200A39B",
+  "name": "Raider Ordinance Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC01ArmorRaider3",
+  "formid": "0200A39A",
+  "name": "Raider Throwdown Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC01ArmorRaider2",
+  "formid": "0200A398",
+  "name": "Raider Paingiver Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC01SlaveOutfit2",
+  "formid": "02009AC1",
+  "name": "Worn Slave Outfit",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC01ArmorMetal",
+  "formid": "02009383",
+  "name": "Gamma Shield Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC01HelmetWelders",
+  "formid": "02008B8A",
+  "name": "Welder's Mask",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC01ArmorRaiderHelmet",
+  "formid": "02007FC5",
+  "name": "Supervisor Helmet",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLCPittArmorPowerAshur",
+  "formid": "02006852",
+  "name": "Ashur's Power Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC01ArmorRaider1",
+  "formid": "020032DD",
+  "name": "Raider Iconoclast Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC01SlaveOutfit",
+  "formid": "0200087A",
+  "name": "Tattered Slave Outfit",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC01ConcealedPistol",
+  "formid": "0200A829",
+  "name": "Concealed .32 Pistol",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC01ConcealedSwitchblade",
+  "formid": "0200A828",
+  "name": "Concealed Switchblade",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC01MideaNoteItem",
+  "formid": "02005FBB",
+  "name": "Wernher's Note to Midea",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC01Scrambler",
+  "formid": "020039C8",
+  "name": "Scrambler",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC01SteelPlate",
+  "formid": "020032DE",
+  "name": "Steel Ingot",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC01Baby",
+  "formid": "02000F39",
+  "name": "Baby",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC01WernherWeap44MagnumScoped",
+  "formid": "0200B74B",
+  "name": "Scoped .44 Magnum",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC01UniqueWeapManOpener",
+  "formid": "0200B66C",
+  "name": "Man Opener",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC01WeapSteelSaw",
+  "formid": "0200B643",
+  "name": "Steel Saw",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC01UniqueWeapAutoAxe",
+  "formid": "0200B514",
+  "name": "The Mauler",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC01UniqueWeapLaserRifle",
+  "formid": "0200B513",
+  "name": "Metal Blaster",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC01UniqueWeapInfiltrator",
+  "formid": "0200B512",
+  "name": "Perforator",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC01UniqueWeapSteelKnuckles",
+  "formid": "0200B4B3",
+  "name": "Steel Knuckles",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC01WeapUniqueBill32CalPistol",
+  "formid": "0200A7CB",
+  "name": "Wild Bill's Sidearm",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC01WeapInfiltrator",
+  "formid": "0200737C",
+  "name": "Infiltrator",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC01WeapAutoAxe",
+  "formid": "020032E1",
+  "name": "Auto Axe",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC01AmmoIngots",
+  "formid": "020032E3",
+  "name": "Ingots",
+  "type": "AMMO"
+ },
+ {
+  "edid": "DLC01HarrisVendorKey",
+  "formid": "0200B5EC",
+  "name": "Harris' Supply Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC01FridayVendorKey",
+  "formid": "0200B5EB",
+  "name": "Friday's Supply Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC01PowerPlantKey",
+  "formid": "0200A5F8",
+  "name": "Power Plant Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC01AshurKey",
+  "formid": "02007FC1",
+  "name": "Ashur's Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC01SteelyardKey",
+  "formid": "02005FB9",
+  "name": "Steelyard Gate Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC01DCSlavePenKey",
+  "formid": "02002210",
+  "name": "Slave Pen Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC01Slop",
+  "formid": "02005208",
+  "name": "Slop",
+  "type": "ALCH"
+ },
+ {
+  "edid": "DLC01FFCollectionNote",
+  "formid": "0200B4B4",
+  "name": "Steel for the Mill",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01SandraBabyNote",
+  "formid": "0200B3CC",
+  "name": "Toys Wanted for Marie",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01MideaBabyNote",
+  "formid": "0200B3CB",
+  "name": "Toys Wanted for Marie",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01AshurNote4Item",
+  "formid": "0200AB9A",
+  "name": "Diary 4: The Cure",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01AshurNote3Item",
+  "formid": "0200AB99",
+  "name": "Diary 3: The Mill",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01AshurNote2Item",
+  "formid": "0200AB98",
+  "name": "Diary 2: The Scourge",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01AshurNote1Item",
+  "formid": "0200AB97",
+  "name": "Diary 1: To Marie",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01SupplyPlantTerminalNote09",
+  "formid": "0200A942",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01SupplyPlantTerminalNote08",
+  "formid": "0200A941",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01SupplyPlantTerminalNote07",
+  "formid": "0200A940",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01SupplyPlantTerminalNote06",
+  "formid": "0200A93F",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01SupplyPlantTerminalNote05",
+  "formid": "0200A93E",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01SupplyPlantTerminalNote04",
+  "formid": "0200A93D",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01SupplyPlantTerminalNote02",
+  "formid": "0200A848",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01SupplyPlantTerminalNote03",
+  "formid": "0200A847",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01SupplyPlantTerminalNote01",
+  "formid": "0200A846",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01ProtectronTerminalNote01",
+  "formid": "0200A845",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01WildBillNote",
+  "formid": "02009F4C",
+  "name": "Note from Wild Bill",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01CureResearch",
+  "formid": "020080A6",
+  "name": "Cure Research",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01TrogResearch",
+  "formid": "020080A5",
+  "name": "Trog Research",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01DowntownTerminal02Note0c",
+  "formid": "02007D73",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01DowntownTerminal02Note02",
+  "formid": "02007D72",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01DowntownTerminal02Note01",
+  "formid": "02007D71",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01DowntownTerminal01Note04",
+  "formid": "02007D6D",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01DowntownTerminal01Note03",
+  "formid": "02007D6C",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01DowntownTerminal01Note02",
+  "formid": "02007D6B",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01DowntownTerminal01Note01",
+  "formid": "02007D6A",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01MillAmmoInstructions",
+  "formid": "02007370",
+  "name": "Ammo Mill Instructions",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01MillAmmoNote",
+  "formid": "02007356",
+  "name": "Ammo Mill Instructions",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC01MideaNote",
+  "formid": "02005FBA",
+  "name": "Wernher's Note to Midea",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03VeryNaughtyNightwear",
+  "formid": "0300B964",
+  "name": "All-Nighter Nightwear",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC03LagBoltsGlasses",
+  "formid": "0300B960",
+  "name": "Lag-Bolt's Shades",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC03LagBoltsCombatTalonArmor",
+  "formid": "0300B95F",
+  "name": "Lag-Bolt's Combat Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC03LabCoat",
+  "formid": "030088E8",
+  "name": "Lab Coat",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC03SurgicalMask",
+  "formid": "030088E7",
+  "name": "Surgical Mask",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC03ArmorUniqueReconHelmet",
+  "formid": "030088B5",
+  "name": "Composite Recon Helmet",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC03WQ02Wig",
+  "formid": "03003B66",
+  "name": "Wig",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC03MetroCarArmor",
+  "formid": "030039B9",
+  "name": "",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC03ArmorTeslaPowerShock",
+  "formid": "03002480",
+  "name": "Tesla Resonance Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC03ArmorEnclave",
+  "formid": "03001081",
+  "name": "Enclave Hellfire Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC03ArmorEnclaveHelmet",
+  "formid": "03001080",
+  "name": "Enclave Hellfire Helmet",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC03SuperMutantBlood",
+  "formid": "03009F95",
+  "name": "Super Mutant Blood Sample",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC03SignalScrambler",
+  "formid": "03006530",
+  "name": "Deathclaw Control Scrambler",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC03PresMetroFuse",
+  "formid": "0300641E",
+  "name": "Main Fuse",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC03TeslaCoil",
+  "formid": "03005687",
+  "name": "Tesla Coil",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC03SenateID",
+  "formid": "03002E8E",
+  "name": "Senate Employee ID",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC03WeapSuperSledge",
+  "formid": "0300D4FF",
+  "name": "Super Sledge",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC03WeapTeslaChainEffect04",
+  "formid": "0300D4FA",
+  "name": "Tesla Cannon",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC03WeapTeslaChainEffect03",
+  "formid": "0300D4F9",
+  "name": "Tesla Cannon",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC03WeapTeslaChainEffect02",
+  "formid": "0300D4F8",
+  "name": "Tesla Cannon",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC03WeapTeslaChainEffect",
+  "formid": "0300D48E",
+  "name": "Tesla Cannon",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC03WeapUniqueCallahansMagnum",
+  "formid": "0300B806",
+  "name": "Callahan's Magnum",
+  "type": "WEAP"
+ },
+ {
+  "edid": "MQ11AutumnLaserPistol",
+  "formid": "000ABBE4",
+  "name": "Col. Autumn's Laser Pistol",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC03UniqueFlamer02",
+  "formid": "030091B3",
+  "name": "Slo-Burn Flamer",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC03UniqueFlamer",
+  "formid": "030091B1",
+  "name": "Rapid-Torch Flamer",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC03WeapShockHammer",
+  "formid": "030088BF",
+  "name": "Discharge Hammer",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC03UniqueGatlingLaser",
+  "formid": "03008895",
+  "name": "Precision Gatling Laser",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC03WeapTeslaCannon",
+  "formid": "03006725",
+  "name": "Tesla Cannon",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC03LaserShotgun",
+  "formid": "03005818",
+  "name": "Tri-beam Laser Rifle",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC03GhoulGrenade",
+  "formid": "0300522D",
+  "name": "Radioactive Gore",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC03LibertyPrimeWeapBombSPECIAL",
+  "formid": "03003CC5",
+  "name": "LibertyPrimeWeapBomb",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC03AFBVertibirdGun",
+  "formid": "03003B6D",
+  "name": "Vertibird Gun",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC03VertibirdMissileLauncher",
+  "formid": "0300292C",
+  "name": "Vertibird Missile Launcher",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC03WeapHeavyIncinerator",
+  "formid": "03001084",
+  "name": "Heavy Incinerator",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC03Turret04Laser2HR",
+  "formid": "0300101D",
+  "name": "Laser",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC03TurretGunCeiling04",
+  "formid": "0300101C",
+  "name": "Turret Gun",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC03NNSuitcaseKey",
+  "formid": "0300B965",
+  "name": "Lag-Bolt's Suitcase Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC03CitadelArmoryKey",
+  "formid": "030095C6",
+  "name": "Armory Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC03MBKeyCard",
+  "formid": "0300953F",
+  "name": "High Clearance Keycard",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC03AFBCrateKey01",
+  "formid": "030081E2",
+  "name": "Fuel Stash Conatiner Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC03WQ03MonasteryKey",
+  "formid": "030071E6",
+  "name": "Monastery Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC03EncounterRCKey",
+  "formid": "03001D2D",
+  "name": "Water Crate Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC03WQ02AquaCura",
+  "formid": "03006F62",
+  "name": "Aqua Cura",
+  "type": "ALCH"
+ },
+ {
+  "edid": "DLC03WQ03WaterHoly",
+  "formid": "03004C7A",
+  "name": "Holy Water",
+  "type": "ALCH"
+ },
+ {
+  "edid": "DLC03AquaPura",
+  "formid": "0300104F",
+  "name": "Aqua Pura",
+  "type": "ALCH"
+ },
+ {
+  "edid": "DLC03DunbarNote",
+  "formid": "0300BD82",
+  "name": "Dunbar's Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03CommsRobots",
+  "formid": "0300BD6B",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03CommsMentatsAbuse",
+  "formid": "0300BD6A",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03CommsSatelliteEquip",
+  "formid": "0300BD69",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03CommsTransfer",
+  "formid": "0300BD68",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03FireControlNote02",
+  "formid": "03007393",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03FireControlNote01",
+  "formid": "03007392",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03PresMetroMaintNote05",
+  "formid": "0300B9B9",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03PresMetroMaintNote04",
+  "formid": "0300B9B8",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03PresMetroMaintNote03",
+  "formid": "0300B9B7",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03PresMetroMaintNote02",
+  "formid": "0300B9B6",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03PresMetroMaintNote01",
+  "formid": "0300B9B5",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNoteRequitions",
+  "formid": "0300B986",
+  "name": "Available Requisitions",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNotePettyCash",
+  "formid": "0300B985",
+  "name": "Petty Cash",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNoteMissionsMegExists",
+  "formid": "0300B984",
+  "name": "Current Missions",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNotePersonalLog17MegGone",
+  "formid": "0300B983",
+  "name": "Entry 17",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNotePersonalLog16",
+  "formid": "0300B982",
+  "name": "Entry 16",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNotePersonalLog15",
+  "formid": "0300B981",
+  "name": "Entry 15",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNotePersonalLog14",
+  "formid": "0300B980",
+  "name": "Entry 14",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNotePersonalLog13",
+  "formid": "0300B97F",
+  "name": "Entry 13",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNotePersonalLog12",
+  "formid": "0300B97E",
+  "name": "Entry 12",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNoteMissionsMegNoExists",
+  "formid": "0300B97D",
+  "name": "Current Missions",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNotePersonalLog11MegExists",
+  "formid": "0300B97C",
+  "name": "Entry 11",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNotePersonalLog10",
+  "formid": "0300B97B",
+  "name": "Entry 10",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNotePersonalLog9",
+  "formid": "0300B97A",
+  "name": "Entry 9",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNotePersonalLog8",
+  "formid": "0300B979",
+  "name": "Entry 8",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNotePersonalLog7",
+  "formid": "0300B978",
+  "name": "Entry 7",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNotePersonalLog6",
+  "formid": "0300B977",
+  "name": "Entry 6",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNotePersonalLog5",
+  "formid": "0300B976",
+  "name": "Entry 5",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNotePersonalLog4",
+  "formid": "0300B975",
+  "name": "Entry 4",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNotePersonalLog3",
+  "formid": "0300B974",
+  "name": "Entry 3",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNotePersonalLog2",
+  "formid": "0300B973",
+  "name": "Entry 2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNotePersonalLog1",
+  "formid": "0300B972",
+  "name": "Entry 1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNoteRivetCity",
+  "formid": "0300B971",
+  "name": "Rivet City Mission Report",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNoteMissionMegatonMegExists",
+  "formid": "0300B970",
+  "name": "Megaton Mission Report",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQNoteMissionBigTown",
+  "formid": "0300B96F",
+  "name": "Big Town Mission Report",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03LagBoltNote",
+  "formid": "0300B968",
+  "name": "Lag-Bolt's Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03NN01",
+  "formid": "0300B957",
+  "name": "Sorry, My Darling",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03MuseumAuthorityNote03",
+  "formid": "0300B956",
+  "name": "Museum Authority Log MA-0089",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03MuseumAuthorityNote02",
+  "formid": "0300B955",
+  "name": "Museum Authority Log MA-0089",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03MuseumAuthorityNote01",
+  "formid": "0300B954",
+  "name": "Museum Authority Log MA-0089",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03CitadelArmoryPenta03",
+  "formid": "0300B802",
+  "name": "Incident Report 08-22-07",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03CitadelArmoryPenta02",
+  "formid": "0300B801",
+  "name": "Incident Report 08-16-07",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03CitadelArmoryPenta01",
+  "formid": "0300B800",
+  "name": "Incident Report 08-07-07",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03CitadelArmoryItem04",
+  "formid": "0300B7FF",
+  "name": "Item 908776",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03CitadelArmoryItem03",
+  "formid": "0300B7FE",
+  "name": "Item 908776",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03CitadelArmoryItem02",
+  "formid": "0300B7FD",
+  "name": "Item 908775",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03CitadelArmoryItem01",
+  "formid": "0300B7FC",
+  "name": "Item 908774",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQ02Note",
+  "formid": "0300B172",
+  "name": "Griffon's Bottling Instructions",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03BoSOrders",
+  "formid": "0300A675",
+  "name": "Orders",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03PowerWorksAlphaCellEntry01",
+  "formid": "0300997A",
+  "name": "Alpha Cell Entry 01",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03PowerWorksControlManifest",
+  "formid": "03009979",
+  "name": "Control Manifest",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03LDAFBEnclave02Holotape",
+  "formid": "030081E3",
+  "name": "Flamer Fuel Stash Holotape",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03LDAFBEnclave01Holotape",
+  "formid": "03007D9D",
+  "name": "Enclave Soldier Log #1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03AFBArtilleryNote02",
+  "formid": "030068E3",
+  "name": "Sector 1 Artillery Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03FFELD02Holotape",
+  "formid": "03006718",
+  "name": "Talon Company Merc Log #1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03FFELD03Holotape",
+  "formid": "03006717",
+  "name": "Wastelander Holotape #1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQ03HolyWaterPamphlet",
+  "formid": "030064FF",
+  "name": "Holy Water Pamphlet",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03EnclaveOrders",
+  "formid": "03005326",
+  "name": "Deathclaw Outpost Orders",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03EnclaveReport",
+  "formid": "03005325",
+  "name": "Deathclaw Officer's Report",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03AFBArtilleryNote01",
+  "formid": "03004A0D",
+  "name": "Sector 2 Artillery Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03WQ01Note",
+  "formid": "03003B37",
+  "name": "New Meeting Place",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC03BS1TelemetryNote",
+  "formid": "03003890",
+  "name": "Encrypted Telemetry Data",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04SteamBoatArmor",
+  "formid": "0400F929",
+  "name": "",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC04FF05SpyGlasses",
+  "formid": "0400DE12",
+  "name": "Cryptochromatic Spectacles",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC04HatConfederate",
+  "formid": "0400DE01",
+  "name": "Confederate Hat",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC04ArmorTribal",
+  "formid": "0400D74F",
+  "name": "Tribal Garb",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC04OutfitWorkmansCoveralls",
+  "formid": "0400D5C0",
+  "name": "Workman's Coveralls",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC04LabGoggles",
+  "formid": "0400D5BD",
+  "name": "Lab Goggles",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC04headscar",
+  "formid": "0400C509",
+  "name": "Scar",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC04OutfitTobar",
+  "formid": "0400B431",
+  "name": "Grifter's Fit",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC04DesmondGlasses",
+  "formid": "0400832E",
+  "name": "Desmond's Eyeglasses",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC04HatSlasherMask",
+  "formid": "04006AB4",
+  "name": "Pint-Sized Slasher Mask",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC04GhoulEcologyBook",
+  "formid": "0400FC30",
+  "name": "10 Indisputable Rules On Ghouls",
+  "type": "BOOK"
+ },
+ {
+  "edid": "DLC04MirelurkEcologyBook",
+  "formid": "0400FC2F",
+  "name": "Marsh Hunting Tips Vol IV: Mirelurks",
+  "type": "BOOK"
+ },
+ {
+  "edid": "DLC04BogTeddyBear",
+  "formid": "04011403",
+  "name": "Teddy Bear",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC04LighthouseBulb",
+  "formid": "04010BC5",
+  "name": "Lighthouse Bulb",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC04FishingPole",
+  "formid": "04010BC3",
+  "name": "Fishing Pole",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC04FF06PliksJournal",
+  "formid": "0401116D",
+  "name": "Plik's Journal",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC04FF06MemberCard",
+  "formid": "0400ECF8",
+  "name": "Safari Membership Card",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC04BrainJarPlayer01",
+  "formid": "0400CC61",
+  "name": "Lump of Brain",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC04MQ05AccessCard",
+  "formid": "0400C6FD",
+  "name": "Lab Access Card",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC04BoatTicket",
+  "formid": "0400B5E8",
+  "name": "Riverboat Ticket",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC04BogNukaQuantum",
+  "formid": "0400B31F",
+  "name": "Nuka-Cola Quantum",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC04MansionLODBook",
+  "formid": "0400A88A",
+  "name": "The Great House of Lod",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC04PungaSeeds",
+  "formid": "0400A87A",
+  "name": "Punga Seeds",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC04FF04KennyBear",
+  "formid": "04008868",
+  "name": "Kenny-Bear",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC04Jammer",
+  "formid": "040084A1",
+  "name": "Cogwave Jammer",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC04FF05DentalRecord",
+  "formid": "04006AB6",
+  "name": "Sub Self-Destruct Codes",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC04Yeast",
+  "formid": "04003FA3",
+  "name": "Yeast",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC04FF02Book",
+  "formid": "04002F46",
+  "name": "The Krivbeknih",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC04WeapBBGunNonPlayable",
+  "formid": "040125FB",
+  "name": "BB Gun",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04WeapBaseballBatNonPlayable",
+  "formid": "040125FA",
+  "name": "Baseball Bat",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04WeapHuntingRifleNonPlayable",
+  "formid": "040125F9",
+  "name": "Hunting Rifle",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04WeapLeadPipeNonPlayable",
+  "formid": "040125F8",
+  "name": "Lead Pipe",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04WeapTireIronNonPlayable",
+  "formid": "040125F7",
+  "name": "Tire Iron",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04WeapKnifeCombatNonPlayable",
+  "formid": "040125F6",
+  "name": "Combat Knife",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04WeapKnifeNonPlayable",
+  "formid": "040125F5",
+  "name": "Knife",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04WeapRitualKnife",
+  "formid": "0401098A",
+  "name": "Ritual Knife",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04GhoulGrenade",
+  "formid": "040106B0",
+  "name": "Radioactive Gore",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04WeapUniqueRewardRifle",
+  "formid": "0400ED14",
+  "name": "Backwater Rifle",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04WeapUniqueDismemberer",
+  "formid": "0400ED0F",
+  "name": "The Dismemberer",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04muckLobber",
+  "formid": "0400E015",
+  "name": "Muck Lobber",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04SwamplurkMissile",
+  "formid": "0400DA2F",
+  "name": "Radioactive Spit",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04WeapUniquePasFishingAid",
+  "formid": "0400D5B3",
+  "name": "Pa's Fishing Aid",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04WeapUniqueFertilizerShovel",
+  "formid": "0400D5A8",
+  "name": "Fertilizer Shovel",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04TrapWeapGrenadeFrag",
+  "formid": "0400D3B5",
+  "name": "Frag Grenade",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04BioGasGrenade",
+  "formid": "0400D1E4",
+  "name": "Bio-Gas Canister",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04MicrowaveEmitter",
+  "formid": "0400C1C3",
+  "name": "Microwave Emitter",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04WeapRifle",
+  "formid": "040088DE",
+  "name": "Lever-Action Rifle",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04WeapAxe",
+  "formid": "0400838F",
+  "name": "Axe",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04WeapShovel",
+  "formid": "040082B5",
+  "name": "Shovel",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04WeapShotgun",
+  "formid": "04007473",
+  "name": "Double-Barrel Shotgun",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04WeapToyKnife",
+  "formid": "04006AB7",
+  "name": "Toy Knife",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC04AmmoSwamplurkSpit",
+  "formid": "0400DA30",
+  "name": "Missile",
+  "type": "AMMO"
+ },
+ {
+  "edid": "DLC04FF02MarcellaKey",
+  "formid": "0400E301",
+  "name": "Marcella's Safe Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC04PanadaVendorKey",
+  "formid": "04010EF4",
+  "name": "Panada's Inventory Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC04HaleyVendorKey",
+  "formid": "04010EF3",
+  "name": "Haley's Inventory Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC04Room1KKEY",
+  "formid": "0400FCDF",
+  "name": "Homestead Room 1K Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC04Room1GKEY",
+  "formid": "0400FCDE",
+  "name": "Homestead Room 1G Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC04LabClearanceLevelAOLD",
+  "formid": "0400D5E1",
+  "name": "Security Clearance: Alpha",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC04MQ05RewardKey",
+  "formid": "0400C1C4",
+  "name": "Reward Vault Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC04SeaCaveKey",
+  "formid": "0400A869",
+  "name": "Sea Cave Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC04DuchessGambitKey",
+  "formid": "040072F7",
+  "name": "Duchess Gambit Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC04FF05LockerKey",
+  "formid": "04005B72",
+  "name": "Locker Key",
+  "type": "KEYM"
+ },
+ {
+  "edid": "DLC04FF03Moonshine",
+  "formid": "0400422D",
+  "name": "Moonshine",
+  "type": "ALCH"
+ },
+ {
+  "edid": "DLC04PungaRefined",
+  "formid": "04003FE9",
+  "name": "Refined Punga Fruit",
+  "type": "ALCH"
+ },
+ {
+  "edid": "DLC04PungaWild",
+  "formid": "04003FC6",
+  "name": "Wild Punga Fruit",
+  "type": "ALCH"
+ },
+ {
+  "edid": "DLC04HardwareLetter",
+  "formid": "04010ACC",
+  "name": "Holotape Note",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF02MarcellaDiary03",
+  "formid": "04010AC7",
+  "name": "Marcella's Journal - Capital Wasteland",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF02MarcellaDiary01",
+  "formid": "04010AC6",
+  "name": "Marcella's Journal - The Pitt?",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF02MarcellaDiary02",
+  "formid": "04010AC5",
+  "name": "Marcella's Journal - Leaving CommonWealth?",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05SubTermMission",
+  "formid": "04010AC4",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05SubTermDestructNote02",
+  "formid": "04010AC3",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04ExecutionHolotape",
+  "formid": "0400E1EA",
+  "name": "Smuggler Confession",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04HeadscarNote",
+  "formid": "04011136",
+  "name": "Head Scar Treatment",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF02MarcellaPlayerEntry",
+  "formid": "04010BFF",
+  "name": "Marcella's Journal - Player",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05holoPasswordAlt02",
+  "formid": "04010A4D",
+  "name": "Box 1213 - Bern's Voice",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05holoPasswordAlt01",
+  "formid": "04010A4C",
+  "name": "Box 1191 - Password Backup",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05campNote03",
+  "formid": "04010649",
+  "name": "USN DIA Field Report",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05campNote04",
+  "formid": "04010648",
+  "name": "USN DIA Field Report",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05campNote05",
+  "formid": "04010647",
+  "name": "USN DIA Field Report",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05photographTermRez",
+  "formid": "04010646",
+  "name": "Wan Yang (photo file)",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05campNote01",
+  "formid": "04010645",
+  "name": "USN DIA Field Report",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05campNote02",
+  "formid": "04010644",
+  "name": "USN DIA Field Report",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05DoubleCrossNote",
+  "formid": "040105E2",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF02MarcellaEntry03",
+  "formid": "04010052",
+  "name": "Marcella's Journal - Tribals",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF02MarcellaEntry02",
+  "formid": "04010051",
+  "name": "Marcella's Journal - Tobar",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF02MarcellaEntry01",
+  "formid": "0400FC2A",
+  "name": "Marcella's Journal - Obadiah",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF02MarcellaHolo",
+  "formid": "0400FC29",
+  "name": "Marcella's Last Words",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04BeachDiggerNote",
+  "formid": "0400F754",
+  "name": "For Ozwaldo",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04LabTerminalExperementNOTE02",
+  "formid": "0400F31F",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04LabTerminalExperementNOTE01",
+  "formid": "0400F31E",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04LabTerminalArchiveNOTE02",
+  "formid": "0400F31B",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04LabTerminalArchiveNOTE01",
+  "formid": "0400F31A",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04LabTerminalHistoryNOTE03",
+  "formid": "0400F319",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04LabTerminalHistoryNOTE02",
+  "formid": "0400F318",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04LabTerminalHistoryNOTE01",
+  "formid": "0400F317",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF01subNote02",
+  "formid": "0400EA9A",
+  "name": "Mission Parameters",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF01subNote01",
+  "formid": "0400E773",
+  "name": "Mission Parameters",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04ReliefPamphletRegister",
+  "formid": "0400E762",
+  "name": "New Plague Pamphlet",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04ReliefPamphletProtect",
+  "formid": "0400E761",
+  "name": "New Plague Pamphlet",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04ReliefPamphletSymptoms",
+  "formid": "0400E760",
+  "name": "New Plague Pamphlet",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04ReliefPamphletSigns",
+  "formid": "0400E75F",
+  "name": "New Plague Pamphlet",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04reliefLog04",
+  "formid": "0400E75D",
+  "name": "Unit Leader Log",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04reliefLog03",
+  "formid": "0400E75C",
+  "name": "Unit Leader Log",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04reliefLog02",
+  "formid": "0400E75B",
+  "name": "Unit Leader Log",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04reliefLog01",
+  "formid": "0400E75A",
+  "name": "Unit Leader Log",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04ReliefMission",
+  "formid": "0400E759",
+  "name": "A Greater Goodness Mission",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04ReliefPamphlet",
+  "formid": "0400E755",
+  "name": "New Plague Pamphlet",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04LabClearanceLevelB",
+  "formid": "0400E197",
+  "name": "Level Beta Security Badge",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05AviarySequence",
+  "formid": "0400DE09",
+  "name": "Sequence Note - Aviary Spy Bunker",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05BankMemo03",
+  "formid": "0400D978",
+  "name": "Shift Close Notes",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05BankMemo02",
+  "formid": "0400D977",
+  "name": "National Security Update",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05BankMemo01",
+  "formid": "0400D976",
+  "name": "Security Updates",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04LabClearanceLevelA",
+  "formid": "0400D5E2",
+  "name": "Level Alpha Security Badge",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05photograph",
+  "formid": "0400D1FF",
+  "name": "Wan Yang (photo file)",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05holoContacttext",
+  "formid": "0400CE01",
+  "name": "Contact Tape",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05SubTermDestructNote",
+  "formid": "0400C5EB",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04BlackBoxNote",
+  "formid": "0400C2B8",
+  "name": "Blackbox Recording",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04StartNote",
+  "formid": "0400B5E7",
+  "name": "Point Lookout",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04HenbaneNote",
+  "formid": "0400A868",
+  "name": "Note to Nadine",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05holoExtraction",
+  "formid": "0400732F",
+  "name": "Spy Extraction Details",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04CatherineMessage",
+  "formid": "040072F8",
+  "name": "Note to Nadine",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05holoDebriefing",
+  "formid": "04006ABA",
+  "name": "Espionage Debriefing",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05WantedPoster",
+  "formid": "04006AB9",
+  "name": "Wanted Person: Yang, W.",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05FieldReport",
+  "formid": "04006AB8",
+  "name": "USN DIA Field Report",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05holoPassword",
+  "formid": "04005B71",
+  "name": "Box 1207 - Spy's Audio Password",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF05holoContact",
+  "formid": "04004370",
+  "name": "Contact Tape",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF01MissionNote",
+  "formid": "04003F2D",
+  "name": "Mission Parameters",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF02ObadiahLetter",
+  "formid": "040030D5",
+  "name": "Obadiah's Letter to Marcella",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF01holoNote03",
+  "formid": "04002F1D",
+  "name": "Soil Survey Tape #3",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF01holoNote02",
+  "formid": "04002F1C",
+  "name": "Soil Survey Tape #2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC04FF01holoNote01",
+  "formid": "04002F1B",
+  "name": "Soil Survey Tape #1",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05GeneralCoat",
+  "formid": "0500C96D",
+  "name": "Colonel Autumn's Uniform",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC05SpacesuitHelmet",
+  "formid": "0500BB63",
+  "name": "Astronaut Helmet",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC05GeneralChasesOvercoat",
+  "formid": "0500AB6D",
+  "name": "General Chase's Overcoat",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC05ArmorCombatHelmet",
+  "formid": "0500A9A2",
+  "name": "Winterized Medic Helmet",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC05ArmorCombatMedic",
+  "formid": "0500A9A1",
+  "name": "Winterized Medic Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC05SamuraiArmor",
+  "formid": "05006940",
+  "name": "Samurai Armor",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC05SamuraiHelmet",
+  "formid": "0500693F",
+  "name": "Samurai Helmet",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC05AstronautSuit",
+  "formid": "050058EB",
+  "name": "Spacesuit",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC05PaulsonsOutfit",
+  "formid": "05003306",
+  "name": "Paulson's Outfit",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC05PaulsonsHat",
+  "formid": "05003305",
+  "name": "Sheriff's Hat",
+  "type": "ARMO"
+ },
+ {
+  "edid": "DLC05ButtercupToy",
+  "formid": "0500BDFC",
+  "name": "Buttercup Toy",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC05AlienGemstoneSmall",
+  "formid": "0500A9ED",
+  "name": "Small Gemstone",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC05AlienGemstoneLarge",
+  "formid": "0500A9EC",
+  "name": "Large Gemstone",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC05AlienCrystalSmall",
+  "formid": "0500A9E9",
+  "name": "Small Alien Crystal",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC05AlienCrystalLarge",
+  "formid": "0500A9E6",
+  "name": "Large Alien Crystal",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC05AlienCrystal",
+  "formid": "0500A9E5",
+  "name": "Crystal",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC05AlienImager",
+  "formid": "0500A9E3",
+  "name": "Imager",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC05AlienGemstone",
+  "formid": "0500A9E0",
+  "name": "Gemstone",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC05AlienMechanism",
+  "formid": "0500A85E",
+  "name": "Mechanism",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC05AlienMaterial",
+  "formid": "0500A85C",
+  "name": "Unidentified Material",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC05AlienDevice",
+  "formid": "0500A85A",
+  "name": "Device",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC05AlienContraption",
+  "formid": "0500A858",
+  "name": "Contraption",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC05AlienAppliance",
+  "formid": "0500A856",
+  "name": "Appliance",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC05AlienThingamabon",
+  "formid": "0500A854",
+  "name": "Thingamabob",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC05AlienDoodad",
+  "formid": "0500A852",
+  "name": "Doodad",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC05AlienTool",
+  "formid": "0500A850",
+  "name": "Tool",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC05AlienGizmo",
+  "formid": "0500A84E",
+  "name": "Gizmo",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC05Widget",
+  "formid": "0500A84C",
+  "name": "Widget",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC05RobotControlItem",
+  "formid": "05009A36",
+  "name": "Drone Control Device",
+  "type": "MISC"
+ },
+ {
+  "edid": "DLC05DeathRayLaserLevel2",
+  "formid": "0500D833",
+  "name": "Liberty Laser",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05DeathRayLaserSpace",
+  "formid": "0500D830",
+  "name": "Liberty Laser",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05DeathRayLaserLevel1",
+  "formid": "0500D82D",
+  "name": "Liberty Laser",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05ZetaEnemyLaserLevel2",
+  "formid": "0500C04A",
+  "name": "Liberty Laser",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05ZetaEnemyLaserLevel3",
+  "formid": "0500BDFE",
+  "name": "Liberty Laser",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05ZetaEnemyLaserLevel1",
+  "formid": "0500BD02",
+  "name": "Liberty Laser",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05ZetaLaserLevel3",
+  "formid": "0500AC12",
+  "name": "Liberty Laser",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05ZetaLaserLevel2",
+  "formid": "0500AC11",
+  "name": "Liberty Laser",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05ZetaLaserLevel1",
+  "formid": "0500AC10",
+  "name": "Liberty Laser",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapUniquePlasmaPistol",
+  "formid": "0500AB86",
+  "name": "MPLX Novasurge",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapCaptainsSideArm",
+  "formid": "0500A9DD",
+  "name": "Captain's Sidearm",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapRobotCannonNonPlayerC",
+  "formid": "0500A9AD",
+  "name": "Drone Cannon",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapRobotCannonNonPlayerB",
+  "formid": "0500A9AC",
+  "name": "Drone Cannon",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapRifleC",
+  "formid": "0500A9AB",
+  "name": "Alien Disintegrator",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapRifleB",
+  "formid": "0500A9AA",
+  "name": "Alien Disintegrator",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapPistolC",
+  "formid": "0500A9A9",
+  "name": "Alien Atomizer",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapPistolB",
+  "formid": "0500A9A8",
+  "name": "Alien Atomizer",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapBatonC",
+  "formid": "0500A9A7",
+  "name": "Shock Baton",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapBatonB",
+  "formid": "0500A9A6",
+  "name": "Shock Baton",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapPistolUnique",
+  "formid": "0500A77F",
+  "name": "Atomic Pulverizer",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapRifleUnique",
+  "formid": "0500A77E",
+  "name": "Destabilizer",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapRobotCannonUnique",
+  "formid": "0500A77D",
+  "name": "Drone Cannon Ex-B",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05TurretGunCeiling01",
+  "formid": "05009A32",
+  "name": "Turret Gun",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05TESTWeapDroidLaser1HP",
+  "formid": "05009942",
+  "name": "Hand Laser",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05weapPaulsonsRevolver",
+  "formid": "0500829F",
+  "name": "Paulson's Revolver",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapKatana",
+  "formid": "050080B5",
+  "name": "Katana",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapRobotCannonNonPlayer",
+  "formid": "05007BA1",
+  "name": "Drone Cannon",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapMineCryo",
+  "formid": "05006FC0",
+  "name": "Cryo Mine",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05weapPaulsonsRevolverNonPlayable",
+  "formid": "05006E1E",
+  "name": "Paulson's Revolver",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapClawArm",
+  "formid": "05006BDC",
+  "name": "",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapBatonUnique",
+  "formid": "05003C54",
+  "name": "Electro-Suppressor",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapSpanner",
+  "formid": "05003C52",
+  "name": "Spanner",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapGrenadeCryo",
+  "formid": "05002A71",
+  "name": "Cryo Grenade",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapRobotCannon",
+  "formid": "05000845",
+  "name": "Drone Cannon",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapRifle",
+  "formid": "05000842",
+  "name": "Alien Disintegrator",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapPistol",
+  "formid": "0500083F",
+  "name": "Alien Atomizer",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapBaton",
+  "formid": "0500083D",
+  "name": "Shock Baton",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05WeapSamuraiSword",
+  "formid": "0500083B",
+  "name": "Samurai's Sword",
+  "type": "WEAP"
+ },
+ {
+  "edid": "DLC05AmmoAlien",
+  "formid": "0500160C",
+  "name": "Alien Power Module",
+  "type": "AMMO"
+ },
+ {
+  "edid": "DLC05AlienBiogelAdapted",
+  "formid": "05007A6C",
+  "name": "Adapted Biogel",
+  "type": "ALCH"
+ },
+ {
+  "edid": "DLC05AlienBiogel",
+  "formid": "05007A6B",
+  "name": "Alien Biogel",
+  "type": "ALCH"
+ },
+ {
+  "edid": "DLC05AlienEpoxy",
+  "formid": "05006BE3",
+  "name": "Alien Epoxy",
+  "type": "ALCH"
+ },
+ {
+  "edid": "DLC05AlienSquid",
+  "formid": "05000F8D",
+  "name": "Alien Squid Food",
+  "type": "ALCH"
+ },
+ {
+  "edid": "DLC05AlienWorm",
+  "formid": "05000F8C",
+  "name": "Alien Worm Food",
+  "type": "ALCH"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape25",
+  "formid": "0500AC06",
+  "name": "Alien Captive Recorded Log 25",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape24",
+  "formid": "0500AC05",
+  "name": "Alien Captive Recorded Log 24",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape23",
+  "formid": "0500AC04",
+  "name": "Alien Captive Recorded Log 23",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape22",
+  "formid": "0500ABC6",
+  "name": "Alien Captive Recorded Log 22",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape21",
+  "formid": "0500ABC5",
+  "name": "Alien Captive Recorded Log 21",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05MPLXPistolNote",
+  "formid": "0500AB88",
+  "name": "MPLX \"Novasurge\" Prototype Plasma Pistol",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05UnderwoodNote04",
+  "formid": "0500AB84",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05UnderwoodNote03",
+  "formid": "0500AB83",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05UnderwoodNote02",
+  "formid": "0500AB82",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05UnderwoodNote01",
+  "formid": "0500AB81",
+  "name": "",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape20",
+  "formid": "0500AB80",
+  "name": "Alien Captive Recorded Log 20",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape19",
+  "formid": "0500AB7F",
+  "name": "Alien Captive Recorded Log 19",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape18",
+  "formid": "0500AB7E",
+  "name": "Alien Captive Recorded Log 18",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape17",
+  "formid": "0500AB7D",
+  "name": "Alien Captive Recorded Log 17",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05AnchorageHolotape",
+  "formid": "0500AB7C",
+  "name": "Anchorage Quartermaster Shipment",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape16",
+  "formid": "0500AB7B",
+  "name": "Alien Captive Recorded Log 16",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape15",
+  "formid": "0500AB7A",
+  "name": "Alien Captive Recorded Log 15",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape14",
+  "formid": "0500AB79",
+  "name": "Alien Captive Recorded Log 14",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape13",
+  "formid": "0500AB78",
+  "name": "Alien Captive Recorded Log 13",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape12",
+  "formid": "0500AB77",
+  "name": "Alien Captive Recorded Log 12",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape11",
+  "formid": "0500AB76",
+  "name": "Alien Captive Recorded Log 11",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape10",
+  "formid": "0500AB75",
+  "name": "Alien Captive Recorded Log 10",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape09",
+  "formid": "0500AB74",
+  "name": "Alien Captive Recorded Log 9",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape08",
+  "formid": "0500A890",
+  "name": "Alien Captive Recorded Log 8",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape07",
+  "formid": "0500A88F",
+  "name": "Alien Captive Recorded Log 7",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape06",
+  "formid": "0500A88E",
+  "name": "Alien Captive Recorded Log 6",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape05",
+  "formid": "0500A88D",
+  "name": "Alien Captive Recorded Log 5",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape04",
+  "formid": "05009A0F",
+  "name": "Alien Captive Recorded Log 4",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape03",
+  "formid": "05009A0E",
+  "name": "Alien Captive Recorded Log 3",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape02",
+  "formid": "05009A0D",
+  "name": "Alien Captive Recorded Log 2",
+  "type": "NOTE"
+ },
+ {
+  "edid": "DLC05CaptiveHolotape01",
+  "formid": "05009A0C",
+  "name": "Alien Captive Recorded Log 1",
+  "type": "NOTE"
+ }
+]

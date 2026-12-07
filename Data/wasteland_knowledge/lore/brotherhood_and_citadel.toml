@@ -1,0 +1,22 @@
+# Brotherhood of Steel, Outcasts, and the Citadel (2277).
+
+[[entry]]
+id = "brotherhood-citadel"
+text = "The Citadel, built inside the shattered concrete rings of the old Pentagon on the Potomac, serves as Elder Owyn Lyons's Brotherhood of Steel fortress, training yard, and tech workshop."
+keywords = ["citadel", "pentagon", "brotherhood", "elder lyons", "sarah lyons", "paladin", "scribe", "power armor", "liberty prime"]
+known_by = "everyone"
+depth = "common"
+
+[[entry]]
+id = "brotherhood-mission"
+text = "Unlike West Coast chapters that only hoard pre-war tech, Elder Lyons's Capital Wasteland Brotherhood fights daily across D.C. to protect civilians from Super Mutants and support Project Purity."
+keywords = ["brotherhood", "lyons", "super mutant", "mutants", "purity", "rothschild", "durga", "cross"]
+known_by = "faction:Brotherhood"
+depth = "common"
+
+[[entry]]
+id = "brotherhood-outcasts"
+text = "The Brotherhood Outcasts under Protector Henry Casdin at Fort Independence split from Elder Lyons over his humanitarian detour; they wear black-and-red Power Armor and trade munitions strictly for pre-war technology."
+keywords = ["outcast", "outcasts", "casdin", "fort independence", "tech", "technology"]
+known_by = "everyone"
+depth = "common"

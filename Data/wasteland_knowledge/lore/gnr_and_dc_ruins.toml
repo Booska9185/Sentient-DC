@@ -1,0 +1,15 @@
+# Galaxy News Radio and Downtown D.C. Ruins (2277).
+
+[[entry]]
+id = "gnr-plaza"
+text = "Galaxy News Radio broadcasts from the GNR Building Plaza in Chevy Chase, guarded by Lyons' Pride against relentless Super Mutant assaults; Three Dog's transmitter relays through the Washington Monument."
+keywords = ["gnr", "galaxy news", "three dog", "radio", "chevy chase", "washington monument", "dish", "relay"]
+known_by = "everyone"
+depth = "common"
+
+[[entry]]
+id = "dc-metro-ruins"
+text = "Most surface streets in downtown Washington, D.C. are choked with rubble, forcing travelers through dark Metro tunnels infested with Feral Ghouls and Raiders to reach the Mall, Capitol Building, and Jefferson Memorial."
+keywords = ["metro", "tunnel", "tunnels", "subway", "mall", "capitol", "jefferson", "memorial", "downtown", "ruins"]
+known_by = "everyone"
+depth = "common"

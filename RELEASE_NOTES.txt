@@ -1,0 +1,39 @@
+Sentient DC 1.1.2
+Fallout 3 1.7.0.3 + FOSE 1.2.2 beta 2 or 1.3
+
+Two downloads, the same mod:
+- One-Click (GitHub Releases): extract and run Install Sentient.cmd. Sentient brings its own official Python 3.12.10.
+- Nexus: no scripts or bundled runtime. Install Python 3.12 from python.org, then run sentient_fallout3_setup.pyw.
+For Mod Organizer 2, run setup once and restart MO2 to load Sentient Startup, then use your usual FOSE entry.
+
+New
+- Interrupt a line with a new player turn or by ending the conversation.
+- Public news can travel when a recorded NPC carries it to another town. Locals can mention it or follow up on their own unfinished tasks.
+- NPCs remember how you speak to them. Familiarity and trust affect how readily they help or share news.
+- Open Memory Journal in the control panel. Say "Make a note: ..." to save a note alongside notable conversations and completed lessons.
+- Ask "Show me the way to ..." for guidance. Directions use the current scene and nearby landmarks the game reports.
+- Ask "Let my companion join us" or "Ask [name] what they think" when they are nearby.
+- Ask a hunter, smith, or medic to teach you. Answer their exercise with "first" or "second".
+- Try "I surrender", "I have permission to pass", or "I will pay 10 caps to pass". An eligible opponent can stand down. The game checks your caps before a toll is paid.
+
+Fixed
+- One person, one memory: an NPC you speak to aloud (F10) now answers under the same name and memory as in group scenes. Generic NPCs such as a Child of Atom no longer show as two different people. Existing saves are merged automatically the first time they load.
+- NPC bios use the NPC's real race, class and location instead of a default "citizen in Megaton".
+- The Children of Atom worship Atom, not "the Lord". Scenes no longer invent factions that are not in Fallout 3.
+- A companion asked to join a conversation no longer stops the reply with an error.
+- Fallout3AIChat.log keeps one game session (the previous one moves to Fallout3AIChat.log.old), and each line has a date.
+
+Sentient DC 1.1.0
+Fallout 3 1.7.0.3 + FOSE 1.2.2 beta 2 or 1.3
+
+Creature speech is on by default. Dogs, radroaches, bighorners, robots, and every other creature speak English with human NPCs. The Settings tab toggle is CREATURE_SPEECH: all (on), sentient, or none. It is stored in the game .env and in Data/FOSE/Plugins/Sentient/config/gameplay.json. sentient_core/dm_director.py reads the same switch.
+
+Conversations run about six lines. The player can cut in. NPCs already within earshot talk in place, including anyone sitting or working. Only a far NPC in the same interior walks over. The anchor keeps its pose. Dead and sleeping NPCs stay out. Combat banter does not take over AI. If a walker is stuck, the scene is logged and dropped, and that pair waits before trying again.
+
+3D voice: generated lines play from the speaking NPC, so direction and level follow them as you turn or move.
+
+F7 opens and closes the microphone once per press. It does not open a menu. F6 talks, F8 listens, F10 speaks your mind. V stays VATS.
+
+The first time an NPC answers, they say their own name in a natural sentence. Animals and every other creature speak real English sentences. Creature speech can be turned off in Settings.
+
+The burnt-orange desert control panel ships with Sentient Vegas. Sentient DC keeps the Vault green Pip-Boy.

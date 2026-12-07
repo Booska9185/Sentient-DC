@@ -1,0 +1,40 @@
+{
+  "environment": {
+    "active_cell": "Seyda Neen",
+    "custom_mod_info": "fixture only"
+  },
+  "player_tracker": {
+    "name": "Test Wanderer",
+    "race": "dark elf",
+    "gender": "male",
+    "class": "Adventurer",
+    "level": 1,
+    "health": { "current": 45, "base": 45 },
+    "magicka": { "current": 100, "base": 100 },
+    "fatigue": { "current": 170, "base": 170 },
+    "attributes": { "Strength": 50 },
+    "skills": { "Longblade": 25 },
+    "known_spells": [],
+    "passive_abilities": [],
+    "powers": [],
+    "equipped_gear": [],
+    "inventory": []
+  },
+  "entity_tracker": {
+    "target": {
+      "id": "fargoth",
+      "name": "Fargoth",
+      "entity_type": "NPC",
+      "cell": "Seyda Neen"
+    },
+    "nearby_actors": [
+      {
+        "id": "fargoth",
+        "name": "Fargoth",
+        "type": "NPC",
+        "distance": 1088,
+        "stats": { "health": { "current": 41, "max": 41 } }
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+# Major Fallout 3 quest milestones and wasteland rumors (2277).
+
+spread_days = 3
+
+[[event]]
+id = "fo3-vault101-escape"
+trigger = "MQ01:completed"
+fact = "Word is someone actually opened Vault 101's door and walked out alive, looking for their father James."
+who_first = ["locals:Megaton", "locals:Springvale"]
+
+[[event]]
+id = "fo3-megaton-saved"
+trigger = "MS11:completed"
+fact = "Somebody finally disarmed that live atomic bomb sitting in the middle of Megaton. Folk in town are breathing a lot easier."
+who_first = ["locals:Megaton", "everyone"]
+
+[[event]]
+id = "fo3-gnr-signal-restored"
+trigger = "MQ03:completed"
+fact = "Three Dog's Galaxy News Radio signal is booming loud and clear across the whole Capital Wasteland again after someone fixed the Washington Monument relay dish."
+who_first = ["everyone"]
+
+[[event]]
+id = "fo3-waters-of-life"
+trigger = "MQ06:completed"
+fact = "Enclave vertibirds hit the Jefferson Memorial and seized Project Purity. Doctor Li and the scientists barely escaped to the Citadel."
+who_first = ["locals:Rivet City", "locals:Citadel", "faction:Brotherhood of Steel", "faction:Enclave", "everyone"]
+
+[[event]]
+id = "fo3-take-it-back"
+trigger = "MQ11:completed"
+fact = "The Brotherhood of Steel marched Liberty Prime right down to the Jefferson Memorial, smashed the Enclave blockade, and turned Project Purity back on."
+who_first = ["everyone"]
+
+[[event]]
+id = "fo3-broken-steel"
+trigger = "DLC03MQ06:completed"
+fact = "The Enclave's mobile base crawler at Adams Air Force Base is smoking wreckage, and Aqua Pura caravans are hauling clean water to settlements across the wasteland."
+who_first = ["everyone"]
+
+[[event]]
+id = "fo3-wasteland-survival-guide"
+trigger = "MS03:completed"
+fact = "Moira Brown finally finished her Wasteland Survival Guide in Megaton — travelers everywhere are swapping copies."
+who_first = ["locals:Megaton", "everyone"]
+
+[[event]]
+id = "fo3-tenpenny-ghouls"
+trigger = "MS12:completed"
+fact = "Talk along the caravan routes is all about the showdown between Roy Phillips's ghouls and Allistair Tenpenny's residents at Tenpenny Tower."
+who_first = ["locals:Tenpenny Tower", "locals:Underworld", "locals:Megaton"]
+
+[[event]]
+id = "fo3-replicated-man"
+trigger = "MS08:completed"
+fact = "Rumor in Rivet City whispers about an escaped synthetic human from the Commonwealth hiding right in the Capital Wasteland."
+who_first = ["locals:Rivet City"]
+only = true
+
+[[event]]
+id = "fo3-head-of-state"
+trigger = "MS15:completed"
+fact = "Former slaves from the Temple of the Union marched on the Lincoln Memorial to claim it as a free settlement."
+who_first = ["locals:Temple of the Union", "locals:Lincoln Memorial", "locals:Rivet City"]
+
+[[event]]
+id = "fo3-oasis"
+trigger = "MS14:completed"
+fact = "Travelers swear there is an impossible patch of living green trees hidden far to the north called Oasis, tended by the Treeminders."
+who_first = ["locals:Oasis"]

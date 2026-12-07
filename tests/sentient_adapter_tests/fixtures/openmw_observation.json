@@ -1,0 +1,109 @@
+{
+  "engine_version": "0.51.0",
+  "payload_version": "tracker-fixture-1",
+  "world_id": "world_fixture",
+  "session_id": "session_fixture",
+  "request_id": "request_fixture_001",
+  "active_cell": "Seyda Neen",
+  "player": {
+    "recordId": "player",
+    "name": "Fixture Traveler",
+    "race": "dark elf",
+    "gender": "male",
+    "class": "Adventurer",
+    "level": 1,
+    "health": {"base": 45, "current": 45},
+    "magicka": {"base": 100, "current": 100},
+    "fatigue": {"base": 170, "current": 161},
+    "attributes": {"Strength": 50, "Willpower": 30, "Agility": 50},
+    "skills": {"Block": 35, "Mediumarmor": 35, "Shortblade": 15},
+    "factions": [{"id": "faction_blades", "name": "Blades", "rank": 1, "rank_name": "Associate"}],
+    "equipped_gear": [
+      {"id": "common_shirt_01", "name": "Common Shirt", "slot": "shirt"},
+      {"id": "chargen_dagger", "name": "Iron Dagger", "slot": "right_hand"}
+    ],
+    "inventory": [
+      {"id": "gold_001", "name": "Gold", "count": 108},
+      {"id": "chargen_dagger", "name": "Iron Dagger", "count": 1}
+    ],
+    "known_spells": [{"id": "firebite", "name": "Firebite", "count": 1}],
+    "powers": [{"id": "ancestor_guardian", "name": "Ancestor Guardian", "description": "Sanctuary 50 pts for 60s"}],
+    "passive_abilities": [{"id": "resist_fire", "name": "Resist Fire", "description": "Resist Fire 75 pts"}],
+    "bounty": 0,
+    "reputation": 0
+  },
+  "target": {
+    "recordId": "fixture_guard",
+    "name": "Fixture Guard",
+    "entity_type": "NPC",
+    "race": "imperial",
+    "gender": "male",
+    "class": "Guard",
+    "level": 1,
+    "health": {"base": 285, "current": 285},
+    "disposition": 50,
+    "inventory": [{"id": "gold_001", "name": "Gold", "count": 14}],
+    "powers": [{"id": "ancestor_guardian", "name": "Ancestor Guardian"}]
+  },
+  "nearby_actors": [
+    {
+      "recordId": "fixture_guard",
+      "name": "Fixture Guard",
+      "type": "NPC",
+      "stats": {
+        "health": {"max": 285, "current": 285},
+        "magicka": {"max": 110, "current": 110},
+        "fatigue": {"max": 309, "current": 309},
+        "race": "imperial",
+        "gender": "male",
+        "class": "Guard",
+        "level": 1,
+        "disposition": 50
+      },
+      "x": -11571,
+      "y": -71839,
+      "z": 147,
+      "distance": 618,
+      "proximity": "vicinity"
+    },
+    {
+      "recordId": "mudcrab",
+      "name": "Mudcrab",
+      "type": "Creature",
+      "stats": {"health": {"max": 15, "current": 15}, "magicka": {"max": 5, "current": 5}},
+      "x": -15239,
+      "y": -67874,
+      "z": 175,
+      "distance": 5073,
+      "proximity": "perimeter"
+    }
+  ],
+  "cell_objects": [
+    {
+      "recordId": "ex_nord_door_01",
+      "name": "ex_nord_door_01",
+      "type": "Door",
+      "x": -11655,
+      "y": -70979,
+      "z": 345,
+      "distance": 595,
+      "proximity": "vicinity"
+    }
+  ],
+  "quests": [{"id": "a1_1", "name": "Deliver the Package", "state": "active", "stage": 10}],
+  "journal": [{"quest_id": "a1_1", "index": 1, "text": "I should deliver the package."}],
+  "dialogue": {
+    "speaker_id": "fixture_guard",
+    "speaker": "Fixture Guard",
+    "topic": "greeting",
+    "text": "Move along, traveler."
+  },
+  "line_of_sight": {"target_id": "fixture_guard", "visible": true, "raycast": "clear"},
+  "detection": {"target_id": "fixture_guard", "detected": true, "distance": 618},
+  "combat": {"in_combat": false, "last_damage": null},
+  "death": {"recent": false},
+  "environmental_events": [
+    {"event_type": "weather", "weather": "rain", "cell": "Seyda Neen"},
+    {"event_type": "cell_entered", "cell": "Seyda Neen"}
+  ]
+}

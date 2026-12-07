@@ -1,0 +1,110 @@
+#pragma once
+// Read-only engine access for Fallout 3 1.7.0.3 and the JSON snapshots the Sentient daemon expects
+// (player_data / target_data / nearby_entities in the same shape the MWSE client sends).
+
+#include <cstdint>
+#include <string>
+#include <vector>
+
+class TESObjectREFR;
+
+namespace fo3ai {
+
+struct ActorInfo {
+    TESObjectREFR* ref = nullptr;
+    std::uint32_t refId = 0;
+    std::uint32_t baseId = 0;
+    std::string name;
+    std::string race;
+    std::string className;
+    std::string primaryFaction;
+    bool female = false;
+    bool creature = false;
+    bool dead = false;
+    bool isTeammate = false;
+    int level = 1;
+    std::uint32_t voiceTypeId = 0;
+    double health = 0.0;
+    double disposition = -1.0;  // toward the player; -1 when the engine reported nothing
+    float distance = 0.0f;
+};
+
+struct InvItem {
+    std::uint32_t formId = 0;
+    std::string id;
+    std::string name;
+    int count = 0;
+    bool equipped = false;
+    std::string slot;
+};
+
+struct DialogMenuLine {
+    std::uint32_t speakerRefId = 0;
+    std::uint32_t speakerBaseId = 0;
+    std::string speakerName;
+    std::string prompt;
+    std::string response;
+};
+
+void GameStateInit();
+void SetCreatureSpeechMode(const std::string& mode);
+std::string LookupItemFormId(const std::string& idOrHex);
+std::string LookupItemEditorId(std::uint32_t formId);
+
+TESObjectREFR* Player();
+TESObjectREFR* CrosshairRef();
+bool IsMenuMode();
+bool IsMenuOpen(std::uint32_t menuType);
+bool IsLivingActor(TESObjectREFR* ref);
+bool Describe(TESObjectREFR* ref, ActorInfo& out);
+bool CanActorSpeak(const ActorInfo& actor);
+bool ReadActiveDialogMenu(DialogMenuLine& out);
+std::vector<ActorInfo> NearbyActors(float radius, std::size_t limit);
+std::vector<ActorInfo> NearbyCorpses(float radius, std::size_t limit);
+std::vector<InvItem> ActorItems(TESObjectREFR* ref);
+float ActorDistance(TESObjectREFR* a, TESObjectREFR* b);
+TESObjectREFR* NearestActor(float radius);
+std::string CellName();
+std::string PlayerPoseJson();  // live map: {x,y,z,heading,cell_id,cell_name,interior,world_id,world_name} or null
+std::string PoseActorsJson(const std::vector<ActorInfo>& actors);
+std::string PlayerName();
+std::string ActivePlayerNoteName();
+std::string FormIdHex(std::uint32_t id);
+
+// One of ref's factions by "0x0001B2A4", "0001B2A4" or its name. Returns its FormID (0 if ref isn't in it),
+// with its display name and ref's rank there.
+std::uint32_t FindFaction(TESObjectREFR* ref, const std::string& key, std::string& nameOut, int& rankOut);
+// The current weather as a plain word ("clear", "cloudy", ...), or "" when the weather doesn't state one.
+std::string WeatherText();
+
+std::string PlayerDataJson();
+std::string TargetDataJson(const ActorInfo& actor);
+std::string NearbyJson(float radius);
+
+// Engine condition evaluators (the same ones the game's scripts and dialogue conditions use).
+bool HasLineOfSight(TESObjectREFR* from, TESObjectREFR* to);
+bool Detects(TESObjectREFR* who, TESObjectREFR* target);
+bool InCombat(TESObjectREFR* ref);
+bool WeaponOut(TESObjectREFR* ref);
+bool Sneaking(TESObjectREFR* ref);
+bool Talking(TESObjectREFR* ref);
+bool Sleeping(TESObjectREFR* ref);
+bool SameInteriorCell(TESObjectREFR* a, TESObjectREFR* b);
+double GameHour();
+std::string GameTimeText();
+const void* PlayerCellPtr();
+
+// What the crosshair points at, for activation events: "container", "book", "note", "item", "corpse", "actor", "door", "terminal", or "".
+std::string RefKind(TESObjectREFR* ref, std::string& displayName);
+
+struct QuestStage {
+    const void* quest = nullptr;
+    std::string name;
+    int stage = 0;
+};
+std::vector<QuestStage> RunningQuestStages();
+
+// Finds a TESGlobal by editor name (globals keep their names at runtime); returns its value slot or null.
+float* FindGlobalValue(const char* editorName, std::uint32_t* formId = nullptr);
+
+}  // namespace fo3ai

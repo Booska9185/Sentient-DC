@@ -1,0 +1,88 @@
+# ==============================================================================
+# Sentient Fallout 3 - Environment Configuration (.env)
+# ==============================================================================
+# Copy/rename this file to '.env' in your Fallout 3 root folder.
+# You can also edit all settings live from the Web Control Panel at:
+#   http://127.0.0.1:50008
+#
+# Providers:
+#   1. Local model (Default): LM Studio / llama.cpp server, Ollama, KoboldCpp
+#   2. Google Gemini (cloud option)
+#   3. OpenRouter (cloud option: Claude, GPT-4o, DeepSeek, Llama, etc.)
+# Only the provider selected by API_PROVIDER is used (no silent cloud fallback).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. LOCAL MODEL (Default)
+# Start your local server first. LM Studio: http://127.0.0.1:1234/v1
+# Ollama: http://127.0.0.1:11434/v1. Use 127.0.0.1 rather than localhost.
+# ------------------------------------------------------------------------------
+API_PROVIDER=local
+LOCAL_LLM_URL=http://127.0.0.1:1234/v1
+LOCAL_LLM_MODEL=google/gemma-4-12b-qat
+
+# ------------------------------------------------------------------------------
+# 2. GOOGLE GEMINI (cloud option)
+# Get a key at: https://aistudio.google.com/
+# To use: set API_PROVIDER=gemini.
+# ------------------------------------------------------------------------------
+GEMINI_API_KEY=
+PRIMARY_MODEL=gemini-3.5-flash-lite
+FALLBACK_MODEL=gemini-3.1-flash-lite-preview
+LIGHTWEIGHT_MODEL=gemma-4-26b-a4b-it
+
+# ------------------------------------------------------------------------------
+# 3. OPENROUTER (cloud option)
+# Get a key at: https://openrouter.ai/keys
+# To use: set API_PROVIDER=openrouter and paste your key below.
+# ------------------------------------------------------------------------------
+# OPENROUTER_API_KEY=
+# OPENROUTER_MODEL=anthropic/claude-3.5-sonnet
+
+# ==============================================================================
+# 4. VOICE & AMBIENT IMMERSION
+# ==============================================================================
+# Open/toggle mic (F7) -> whisper-server -> cloned voice server.
+# Set VOICE_OUTPUT_ENABLED=false or MIC_ENABLED=false if playing subtitle-only.
+MIC_ENABLED=true
+VOICE_OUTPUT_ENABLED=true
+AMBIENT_BARKS_ENABLED=true
+WHISPER_SERVER_URL=http://127.0.0.1:8080
+WHISPER_LANGUAGE=en
+XTTS_SERVICE_URL=http://127.0.0.1:8021
+XTTS_MODEL=main
+XTTS_LANGUAGE=en
+XTTS_LOW_VRAM=true
+XTTS_ENABLE_LIP_SYNC=true
+VOICE_REFERENCE_DIR=Data/Sound/Voice
+
+# ==============================================================================
+# 5. GAMEPLAY SWITCHES (editable live from the Pip-Boy Control Panel)
+# ==============================================================================
+CREATURE_SPEECH=sentient
+MIC_TARGET_MODE=open
+TEXT_INPUT_ENABLED=true
+MIC_READY_ICON=true
+SHOW_ACTIVE_NPC_NAME=true
+GENERATED_NAMES_ENABLED=true
+VOICE_SPEED=1.15
+AI_REPLY_LANGUAGE=English
+AUTO_LAUNCH_DAEMON=true
+PIPBOY_THEME=green
+
+# ==============================================================================
+# 6. HOTKEYS (Fallout 3 FOSE — avoids VATS [V] and normal movement/activate)
+# ==============================================================================
+HOTKEY_TALK=F6
+MICROPHONE_HOTKEY=F7
+HOTKEY_LISTEN=F8
+HOTKEY_DESCRIBE=F10
+# HOTKEY_NARRATE=
+HOTKEY_ACCEPT=Y
+HOTKEY_DECLINE=N
+
+# ==============================================================================
+# 7. OPTIONAL DEBUG SWITCH
+# ==============================================================================
+# Verbose logging: startup banner, per-request IPC trace, provider self-test.
+# SENTIENT_DEBUG=1

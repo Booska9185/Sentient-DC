@@ -1,0 +1,677 @@
+{
+  "count": 112,
+  "perks": [
+    {
+      "form_id": "00061822",
+      "editor_id": "WellRestedPerk",
+      "name": "Well Rested",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00058FDF",
+      "editor_id": "PowerArmorTraining",
+      "name": "Power Armor Training",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000C1A6C",
+      "editor_id": "MS04PerceptionPerk",
+      "name": "Ant Sight",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000C1A6B",
+      "editor_id": "MS04StrengthPerk",
+      "name": "Ant Might",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00099834",
+      "editor_id": "GrimReaperSprint",
+      "name": "Grim Reaper's Sprint",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0009982E",
+      "editor_id": "SizeMatters",
+      "name": "Size Matters",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0009982D",
+      "editor_id": "Chemist",
+      "name": "Chemist",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00099828",
+      "editor_id": "Commando",
+      "name": "Commando",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00099827",
+      "editor_id": "ChemResistant",
+      "name": "Chem Resistant",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00094EC4",
+      "editor_id": "AdamantiumSkeleton",
+      "name": "Adamantium Skeleton",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00094EC1",
+      "editor_id": "Finesse",
+      "name": "Finesse",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00094EBF",
+      "editor_id": "FastMetabolism",
+      "name": "Fast Metabolism",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00094EBD",
+      "editor_id": "NightPerson",
+      "name": "Night Person",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00094EBC",
+      "editor_id": "Cannibal",
+      "name": "Cannibal",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00094EBB",
+      "editor_id": "Gunslinger",
+      "name": "Gunslinger",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00094EBA",
+      "editor_id": "BloodyMess",
+      "name": "Bloody Mess",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00094EB9",
+      "editor_id": "LadyKiller",
+      "name": "Lady Killer",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00094EB8",
+      "editor_id": "BlackWidow",
+      "name": "Black Widow",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0007B202",
+      "editor_id": "ActionGirl",
+      "name": "Action Girl",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00069310",
+      "editor_id": "DaddysGirl",
+      "name": "Daddy's Girl",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00044CB1",
+      "editor_id": "IntenseTraining",
+      "name": "Intense Training",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00044CB0",
+      "editor_id": "Infiltrator",
+      "name": "Infiltrator",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00044CAF",
+      "editor_id": "ConcentratedFire",
+      "name": "Concentrated Fire",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00044CAD",
+      "editor_id": "ImpartialMediation",
+      "name": "Impartial Mediation",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00044CAC",
+      "editor_id": "Lawbringer",
+      "name": "Lawbringer",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00044CAB",
+      "editor_id": "Cyborg",
+      "name": "Cyborg",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00044CAA",
+      "editor_id": "ParalyzingPalm",
+      "name": "Paralyzing Palm",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00044CA9",
+      "editor_id": "LeadBelly",
+      "name": "Lead Belly",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00044CA8",
+      "editor_id": "ContractKiller",
+      "name": "Contract Killer",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00044CA7",
+      "editor_id": "NerdRage",
+      "name": "Nerd Rage!",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00044CA6",
+      "editor_id": "Scoundrel",
+      "name": "Scoundrel",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0004494E",
+      "editor_id": "GunNut",
+      "name": "Gun Nut",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00044948",
+      "editor_id": "DaddysBoy",
+      "name": "Daddy's Boy",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00035E04",
+      "editor_id": "MS10Barkskin",
+      "name": "Barkskin",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000331DF",
+      "editor_id": "MS03Perk3E",
+      "name": "Survival Guru",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000331DE",
+      "editor_id": "MS03Perk3D",
+      "name": "Survival Guru",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000331DD",
+      "editor_id": "MS03Perk3C",
+      "name": "Survival Guru",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000331DC",
+      "editor_id": "MS03Perk3B",
+      "name": "Survival Guru",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000331DB",
+      "editor_id": "MS03Perk2E",
+      "name": "Survival Expert",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000331DA",
+      "editor_id": "MS03Perk2D",
+      "name": "Survival Expert",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000331D9",
+      "editor_id": "MS03Perk2C",
+      "name": "Survival Expert",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000331D8",
+      "editor_id": "MS03Perk2B",
+      "name": "Survival Expert",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000331D7",
+      "editor_id": "MS03Perk1E",
+      "name": "Junior Survivor",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000331D6",
+      "editor_id": "MS03Perk1D",
+      "name": "Junior Survivor",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000331D5",
+      "editor_id": "MS03Perk1C",
+      "name": "Junior Survivor",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "000331D4",
+      "editor_id": "MS03Perk1B",
+      "name": "Junior Survivor",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DE5",
+      "editor_id": "Explorer",
+      "name": "Explorer",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DE3",
+      "editor_id": "FortuneFinder",
+      "name": "Fortune Finder",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DE1",
+      "editor_id": "Comprehension",
+      "name": "Comprehension",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DE0",
+      "editor_id": "Toughness",
+      "name": "Toughness",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DDE",
+      "editor_id": "StrongBack",
+      "name": "Strong Back",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DDB",
+      "editor_id": "IronFist",
+      "name": "Iron Fist",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DD9",
+      "editor_id": "Entomologist",
+      "name": "Entomologist",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DD8",
+      "editor_id": "Educated",
+      "name": "Educated",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DD6",
+      "editor_id": "Thief",
+      "name": "Thief",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DD3",
+      "editor_id": "SwiftLearner",
+      "name": "Swift Learner",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DCC",
+      "editor_id": "Ninja",
+      "name": "Ninja",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DC5",
+      "editor_id": "SolarPowered",
+      "name": "Solar Powered",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DC4",
+      "editor_id": "ComputerWhiz",
+      "name": "Computer Whiz",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DC2",
+      "editor_id": "RoboticsExpert",
+      "name": "Robotics Expert",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DBD",
+      "editor_id": "Tag",
+      "name": "Tag!",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DBC",
+      "editor_id": "MysteriousStranger",
+      "name": "Mysterious Stranger",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DBB",
+      "editor_id": "BetterCriticals",
+      "name": "Better Criticals",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DBA",
+      "editor_id": "ActionBoy",
+      "name": "Action Boy",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DB8",
+      "editor_id": "MasterTrader",
+      "name": "Master Trader",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DB7",
+      "editor_id": "LightStep",
+      "name": "Light Step",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DB5",
+      "editor_id": "AnimalFriend",
+      "name": "Animal Friend",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DB4",
+      "editor_id": "Sniper",
+      "name": "Sniper",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DB3",
+      "editor_id": "SilentRunning",
+      "name": "Silent Running",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DB2",
+      "editor_id": "Pyromaniac",
+      "name": "Pyromaniac",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DB1",
+      "editor_id": "LifeGiver",
+      "name": "Life Giver",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DAD",
+      "editor_id": "MisterSandman",
+      "name": "Mister Sandman",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DAC",
+      "editor_id": "HereandNow",
+      "name": "Here and Now",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DAB",
+      "editor_id": "DemolitionExpert",
+      "name": "Demolition Expert",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DAA",
+      "editor_id": "Scrounger",
+      "name": "Scrounger",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00031DA9",
+      "editor_id": "RadResistance",
+      "name": "Rad Resistance",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00030FEB",
+      "editor_id": "MS03DreamCrusherPerk",
+      "name": "Dream Crusher",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0003066B",
+      "editor_id": "MS03MutationPerk",
+      "name": "Rad Regeneration",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002D3A2",
+      "editor_id": "MS03Perk1A",
+      "name": "Junior Survivor",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002D3A1",
+      "editor_id": "MS03Perk2A",
+      "name": "Survival Expert",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0002D3A0",
+      "editor_id": "MS03Perk3A",
+      "name": "Survival Guru",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00024D5C",
+      "editor_id": "MS08RewardPerk",
+      "name": "Wired Reflexes",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00003142",
+      "editor_id": "ChildAtHeart",
+      "name": "Child at Heart",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00003131",
+      "editor_id": "MS09Hematophage",
+      "name": "Hematophage",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "00014B97",
+      "editor_id": "LittleLeaguer",
+      "name": "Little Leaguer",
+      "plugin": "Fallout3.esm"
+    },
+    {
+      "form_id": "0100BF70",
+      "editor_id": "DLC02CovertOps",
+      "name": "Covert Ops",
+      "plugin": "Anchorage.esm"
+    },
+    {
+      "form_id": "020073EA",
+      "editor_id": "DLC01PittFighter",
+      "name": "Pitt Fighter",
+      "plugin": "ThePitt.esm"
+    },
+    {
+      "form_id": "020073E8",
+      "editor_id": "DLC01AutoAxpert",
+      "name": "Auto Axpert",
+      "plugin": "ThePitt.esm"
+    },
+    {
+      "form_id": "02007354",
+      "editor_id": "DLC01BoosterShot",
+      "name": "Booster Shot",
+      "plugin": "ThePitt.esm"
+    },
+    {
+      "form_id": "03004C71",
+      "editor_id": "DLC03QuantumChemist",
+      "name": "Quantum Chemist",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03004C6F",
+      "editor_id": "DLC03EscalatorToHeaven",
+      "name": "Escalator to Heaven",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03004C6E",
+      "editor_id": "DLC03KarmicRebalance",
+      "name": "Karmic Rebalance",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03004C6D",
+      "editor_id": "DLC03DevilsHighway",
+      "name": "Devil's Highway",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03004C6C",
+      "editor_id": "DLC03NuclearAnomaly",
+      "name": "Nuclear Anomaly",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03004C6B",
+      "editor_id": "DLC03AlmostPerfect",
+      "name": "Almost Perfect",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03003213",
+      "editor_id": "DLC03DeepSleep",
+      "name": "Deep Sleep",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "03003211",
+      "editor_id": "DLC03Puppies",
+      "name": "Puppies!",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "030011C2",
+      "editor_id": "DLC03NervesOfSteel",
+      "name": "Nerves of Steel",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "030011C1",
+      "editor_id": "DLC03RadTolerance",
+      "name": "Rad Tolerance",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "030011C0",
+      "editor_id": "DLC03PartyGirl",
+      "name": "Party Girl",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "030011BF",
+      "editor_id": "DLC03PartyBoy",
+      "name": "Party Boy",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "030011BE",
+      "editor_id": "DLC03Warmonger",
+      "name": "Warmonger",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "030011BD",
+      "editor_id": "DLC03RadAbsorption",
+      "name": "Rad Absorption",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "0300108E",
+      "editor_id": "DLC03NoWeakness",
+      "name": "No Weakness",
+      "plugin": "BrokenSteel.esm"
+    },
+    {
+      "form_id": "04011097",
+      "editor_id": "DLC04PungaPoweralt02",
+      "name": "Punga Power!",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "04011096",
+      "editor_id": "DLC04PungaPoweralt01",
+      "name": "Punga Power!",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400FC2E",
+      "editor_id": "DLC04MirelurkEcology",
+      "name": "Mirelurk Ecology",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400D1FE",
+      "editor_id": "DLC04FF06GhoulEcology",
+      "name": "Ghoul Ecology",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400D1FD",
+      "editor_id": "DLC04GrayMatters",
+      "name": "Gray Matters",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400D1FB",
+      "editor_id": "DLC04SwingForTheFences",
+      "name": "Swing For The Fences",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0400D1FA",
+      "editor_id": "DLC04SuperiorDefender",
+      "name": "Superior Defender",
+      "plugin": "PointLookout.esm"
+    },
+    {
+      "form_id": "0500ABB0",
+      "editor_id": "DLC05Xenotech",
+      "name": "Xenotech Expert",
+      "plugin": "Zeta.esm"
+    }
+  ]
+}

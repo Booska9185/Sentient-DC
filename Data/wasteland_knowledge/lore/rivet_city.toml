@@ -1,0 +1,22 @@
+# Rivet City lore (Capital Wasteland, 2277).
+
+[[entry]]
+id = "rivet-city-overview"
+text = "Rivet City is a bustling fortified settlement built inside the rusted hull of a pre-war aircraft carrier beached on the Potomac River in the southeastern ruins of D.C. Crossing the retractable swing bridge requires clearance from security."
+keywords = ["rivet city", "carrier", "ship", "bridge", "potomac", "harkness", "security", "here"]
+known_by = "everyone"
+depth = "common"
+
+[[entry]]
+id = "rivet-city-marketplace"
+text = "The upper deck Marketplace houses Flak & Shrapnel's munitions shop, Potomac Attire run by Bannon, Seagrave Holmes's Supply Store, Gary's Galley, and the Muddy Rudder bar on the lower bow."
+keywords = ["market", "flak", "shrapnel", "bannon", "seagrave", "galley", "muddy rudder", "shop", "weapons", "repair"]
+known_by = "locals:Rivet City"
+depth = "common"
+
+[[entry]]
+id = "rivet-city-science-and-history"
+text = "Doctor Madison Li leads the Science Lab on the carrier, growing fresh hydroponic produce and guarding the memory of Project Purity; down the corridor Abraham Washington curates pre-war relics at the Capitol Preservation Society."
+keywords = ["madison li", "science", "lab", "project purity", "purity", "abraham washington", "museum", "declaration", "doctor preston", "clinic"]
+known_by = "locals:Rivet City"
+depth = "common"

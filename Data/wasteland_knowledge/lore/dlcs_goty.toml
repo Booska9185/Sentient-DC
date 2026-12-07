@@ -1,0 +1,36 @@
+# Fallout 3 GOTY Expansion regions (Operation Anchorage, The Pitt, Broken Steel, Point Lookout, Mothership Zeta).
+
+[[entry]]
+id = "dlc-anchorage-and-outcasts"
+text = "The Brotherhood Outcasts at Bailey's Crossroads Outpost are obsessed with cracking open a pre-war VR simulation pod running the Liberation of Anchorage."
+keywords = ["anchorage", "simulation", "outpost", "bailey", "outcasts", "power armor"]
+known_by = "everyone"
+depth = "common"
+
+[[entry]]
+id = "dlc-the-pitt"
+text = "Far north up the river lies The Pitt, the toxic industrial ruins of Pittsburgh ruled by Ashur's steel-mill raiders and plagued by Trogs while Wernher plots a slave rebellion."
+keywords = ["pitt", "pittsburgh", "ashur", "wernher", "trog", "trogs", "steeltown", "mill", "cure"]
+known_by = "everyone"
+depth = "common"
+
+[[entry]]
+id = "dlc-broken-steel"
+text = "After Project Purity starts flowing, Brotherhood Aqua Pura caravans distribute purified water across the Capital Wasteland while Brotherhood squads clash with surviving Enclave patrols around Adams Air Force Base."
+keywords = ["aqua pura", "adams", "air force", "broken steel", "crawler", "purity", "griffon"]
+known_by = "everyone"
+depth = "common"
+
+[[entry]]
+id = "dlc-point-lookout"
+text = "Down the Potomac by riverboat with Captain Tobar sits Point Lookout, a fog-choked Maryland marshland haunted by hostile Swampfolk, Tribals, Desmond Lockheart, and Professor Calvert's brain."
+keywords = ["point lookout", "tobar", "swampfolk", "desmond", "calvert", "punga", "duchess gambit"]
+known_by = "everyone"
+depth = "common"
+
+[[entry]]
+id = "dlc-mothership-zeta"
+text = "Rumors near a crashed alien beacon speak of strange green lights in the night sky and Zetans abducting humans aboard Mothership Zeta."
+keywords = ["zeta", "mothership", "alien", "aliens", "ufo", "beacon", "somah", "sally"]
+known_by = "everyone"
+depth = "common"

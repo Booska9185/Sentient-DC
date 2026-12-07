@@ -1,0 +1,299 @@
+form_id,editor_id,name,plugin
+0007E262,CreatureHits,Hit sounds for creatures,Fallout3.esm
+00070EC9,ControlRumble,,Fallout3.esm
+0007086C,Vault106DialogueShell,,Fallout3.esm
+00070869,Vault108DialogueShell,,Fallout3.esm
+0006136D,FreeformPowerArmor,,Fallout3.esm
+000C8E15,DialogueMSMini,Mini Quests Dialog and Scripting,Fallout3.esm
+000C6E93,WaterBeggars,WaterBeggars,Fallout3.esm
+000C4992,HD00JukeboxMusic,HD00 Jukebox Music,Fallout3.esm
+000C0F66,MSObjectives,MSObjectives,Fallout3.esm
+0007C638,DialogueTheFamily,Dialogue for Meresti,Fallout3.esm
+0005A6C9,MS10Fin,MS10Fin,Fallout3.esm
+00059C5D,MQ04RadioQuest,MQ04 Radio Quest,Fallout3.esm
+000581FB,DialogueOasis,Dialog Oasis,Fallout3.esm
+0003E819,FFRadioSignals09,,Fallout3.esm
+0003D75A,FFRadioSignals08,,Fallout3.esm
+00039271,FFRadioSignals06,,Fallout3.esm
+0002DF17,FFRadioSignals07,,Fallout3.esm
+0002A3F8,FFRadioSignals05,,Fallout3.esm
+0002A274,MS10,Oasis,Fallout3.esm
+0002395B,FFRadioSignals04,,Fallout3.esm
+0001FE4E,FFRadioSignals03,,Fallout3.esm
+0001B1A7,MS05NukaRobots,Nuka-Cola Robot Chatter,Fallout3.esm
+000B87B5,GenericIdleChatter,Idle chatter,Fallout3.esm
+000AF3A2,MS01EscortSticky,Happy Birthday to You,Fallout3.esm
+000A6119,DialogueBoSBack,BoS Backstory,Fallout3.esm
+000A0C29,FreeformSupermutantCaptives,,Fallout3.esm
+00062123,MuseumTechQuest,Museum of Technology Quest,Fallout3.esm
+00061F98,FFOutcasts,,Fallout3.esm
+0009B5BB,MS15Museum,Abraham Washington Buys Stuff,Fallout3.esm
+00098CE8,FreeformTenpenny,,Fallout3.esm
+000963D4,Doctors,,Fallout3.esm
+000943EE,FollowersHireFawkes,Hiring Fawkes Quest,Fallout3.esm
+000943ED,FollowersHireDogmeat,Hiring Dogmeat Quest,Fallout3.esm
+000943EC,FollowersHireClover,Hiring Clover Quest,Fallout3.esm
+000943EB,FollowersHireRL3,Hiring RL-3 Quest,Fallout3.esm
+0009426D,FollowersHireButch,Hiring Butch Quest,Fallout3.esm
+00093BAD,FFradioSignals02,,Fallout3.esm
+0009325C,GenericChineseTroop,Generic Chinese Troops,Fallout3.esm
+0006F6BB,FFRadioSignals01,,Fallout3.esm
+0008B5AD,MS17Radio,Agatha's Radio,Fallout3.esm
+0008A3BA,MS18Radio,Ranger Emergency Frequency,Fallout3.esm
+000872E6,MQSearch,The Search Continues,Fallout3.esm
+0008398F,MS16RadioVault101External,Vault 101 Radio Beacon,Fallout3.esm
+0007F47A,HD00RobotsDialog,HD00 Robots Dialogue,Fallout3.esm
+0007C70B,GenericFriendlyFireCustomVoice,Friendly hit dialogue for custom voice types,Fallout3.esm
+0007B234,HD02,My House in Tenpenny Tower,Fallout3.esm
+0007AE95,GenericFeralGhoul,Feral Ghoul Dialogue Quest,Fallout3.esm
+0007A028,UniqueFriendlyFire,Override generic friendly fire dialogue,Fallout3.esm
+00076D9A,DialogueVault87,Dialog Vault 87,Fallout3.esm
+0007691F,AchievementQuest,Achievement Tracking Quest,Fallout3.esm
+00076764,Inns,Inns,Fallout3.esm
+00075D21,DialogueCrimeKarma,Crime/Karma dialogue for specific NPCs,Fallout3.esm
+00071622,RadioVault101PA,Vault 101 PA system,Fallout3.esm
+0006F1E8,PerkLawbringer,Lawbringer,Fallout3.esm
+0006F1E7,PerkContractKiller,Contract Killer,Fallout3.esm
+0006AA20,MQ05LD,MQ05LD,Fallout3.esm
+00068A9F,EndingBinks,Ending Binks Quest,Fallout3.esm
+00066FE9,RadioEnclavePA,Radio Enclave PA System,Fallout3.esm
+00063BF3,MS08Fin,MS08Fin,Fallout3.esm
+00062736,FollowersHireCross,Hiring Star Paladin Cross Quest,Fallout3.esm
+00061BE4,GenericCustomVoice,Generic dialogue for custom voices,Fallout3.esm
+00061BE3,GenericCustomVoiceCombat,Extra combat/detection dialogue,Fallout3.esm
+0006023F,MQ11LD,,Fallout3.esm
+0005ECFD,MS06LincolnArtifacts,Lincoln Artifacts,Fallout3.esm
+00059C85,CGTutorial,Chargen tutorial,Fallout3.esm
+0003E570,FFHitSquadQuest,,Fallout3.esm
+0004C0E6,GenericCrimeKarmaKids,,Fallout3.esm
+0004ADF6,GenericCrimeKarma,,Fallout3.esm
+0004ADF5,GenericTranquilityLane,,Fallout3.esm
+0004ADF3,GenericVault101,,Fallout3.esm
+0004ADF2,GenericEnclave,,Fallout3.esm
+0004ADF1,GenericLittleLamplight,,Fallout3.esm
+0004ADF0,GenericBrotherhoodOutcast,,Fallout3.esm
+0004ADEF,GenericTalonCompany,,Fallout3.esm
+0004ADEE,GenericAdult,,Fallout3.esm
+00049037,GenericKids,GenericKids,Fallout3.esm
+0004759F,DialogueTenpennyDashwoodSneak,DialogueTenpennyDashwoodSneak,Fallout3.esm
+0003F5C5,MS09Fin,,Fallout3.esm
+00044935,AudioHolotapes,Holotape Infos,Fallout3.esm
+00041E7F,GenericPlayer,GenericPlayer,Fallout3.esm
+00040C5D,GenericFriendlyFire,,Fallout3.esm
+00040691,HD01,My House in Megaton,Fallout3.esm
+0003DBAE,FFEUniqueB,FFEUniqueB,Fallout3.esm
+0003DBAD,FFERepeatB,"Repeating encounters, set B",Fallout3.esm
+0003DBAB,FFETrigger,Holds data from the trigger zones,Fallout3.esm
+0003DA2A,MS11Fin,MS11Fin,Fallout3.esm
+00038959,BH01,Collectable Bobbleheads,Fallout3.esm
+0002FA33,FollowersHireJericho,Hiring Jericho Quest,Fallout3.esm
+00024863,MS16fin,Vault 101,Fallout3.esm
+0001EF3A,MS17Fin,,Fallout3.esm
+0003D204,MS13Slaves,MS13Slaves,Fallout3.esm
+0003C212,MS05Fin,,Fallout3.esm
+0003A82C,MS02Fin,MS02Fin,Fallout3.esm
+0003A518,FreeformDungeons,,Fallout3.esm
+00038AEF,CG03Test,G.O.A.T. script quest,Fallout3.esm
+00037226,DialogueCanterburyCommons,Canterbury Commons,Fallout3.esm
+000371D2,FollowersHireCharon,Hiring Charon Quest,Fallout3.esm
+000371D1,Followers,Quest to Handle Followers,Fallout3.esm
+00036C05,MS04Fin,,Fallout3.esm
+00035B9F,FFEUniqueCond,Conditionalized stages for unique encounters,Fallout3.esm
+00035B9E,FFERepeatCond,Conditionalized stages for repeatable encounters,Fallout3.esm
+00032B30,FFERepeatA,"Repeatable encounters, set A",Fallout3.esm
+00031ECC,MS03Fin,,Fallout3.esm
+00031E39,FFEUniqueA,Unique freeform encounters,Fallout3.esm
+000300AD,ConvUnderworld,Underworld Conversations,Fallout3.esm
+0002ECDC,MS01Fin,,Fallout3.esm
+0002E8F7,MS18Fin,,Fallout3.esm
+0002E378,ConvAndale,,Fallout3.esm
+0002E377,DialogueAndale,Andale Dialogue,Fallout3.esm
+0002D954,MS01Crowd,,Fallout3.esm
+0002D881,MS14Fin,,Fallout3.esm
+0002C881,DialogueRepublicDave,Republic of Dave,Fallout3.esm
+0002BF5B,DialogueDukovsPlace,Dialogue Dukov's Place,Fallout3.esm
+0002B925,ConvBigtown,BigTown Conversations,Fallout3.esm
+000284F0,MS06Fin,,Fallout3.esm
+0002816F,DialogueBigtown,Bigtown,Fallout3.esm
+0002AA01,DialogueUnderworld,Underworld,Fallout3.esm
+00028D94,GenericSlaver,,Fallout3.esm
+00028930,GenericRaider,,Fallout3.esm
+00025960,DialogueGNR,,Fallout3.esm
+0001E5CA,RadioTenpenny,,Fallout3.esm
+00015A37,GenericRobot,,Fallout3.esm
+00022581,MS15Fin,,Fallout3.esm
+00022486,RadioGalaxyNewsQuest,Galaxy News Radio,Fallout3.esm
+0002242A,GenericSupMutBehemoth,,Fallout3.esm
+00021854,GenericBrotherhood,Generic Brotherhood of Steel dialogue,Fallout3.esm
+0002012B,NQlvl,Non-Quest Level shared quest,Fallout3.esm
+0001CE93,MS12Fin,,Fallout3.esm
+0001857C,ConvParadiseFalls,,Fallout3.esm
+00018579,DialogueLilLamplight,Little Lamplight,Fallout3.esm
+00018578,DialogueParadiseFalls,Paradise Falls,Fallout3.esm
+00018576,ConvCitadel,Citadel Conversations,Fallout3.esm
+00018569,DialogueCitadel,Citadel Dialogue,Fallout3.esm
+00003126,DialogueTenpennyIntercom,,Fallout3.esm
+00020387,DadDialogueQuest,,Fallout3.esm
+0001F93C,GenericSupermutant,,Fallout3.esm
+0001F388,CG00,,Fallout3.esm
+0001EFF9,MQ00,Pre-Quest Dialogue and Conversation,Fallout3.esm
+0001D7AF,DialogueWarrington,,Fallout3.esm
+0001D572,DialogueRivetCity,Rivet City Dialogue,Fallout3.esm
+0001CC5E,MQ05Conversations,,Fallout3.esm
+00019A1A,RadioEnclaveQuest,Enclave Radio,Fallout3.esm
+00018F93,DialogueTenpenny,Tenpenny Tower Dialog,Fallout3.esm
+000173E0,FreeformCanterburyCommons,,Fallout3.esm
+000173DF,FreeformRepublicOfDave,,Fallout3.esm
+000173DE,FreeformBigtown,,Fallout3.esm
+000173DD,FreeformAndale,,Fallout3.esm
+000173DC,FreeformOasis,,Fallout3.esm
+000173DB,FreeformParadiseFalls,,Fallout3.esm
+000173DA,FreeformUnderworld,,Fallout3.esm
+000173D9,FreeformCitadel,The Citadel,Fallout3.esm
+000173D8,FreeformMegaton,Megaton,Fallout3.esm
+000173D1,FreeformDC,DC Ruins,Fallout3.esm
+000173D0,FreeformWasteland,,Fallout3.esm
+0001D493,MQ01LD,MQ01 Level Design Quest,Fallout3.esm
+00014EA5,MS18,Reilly's Rangers,Fallout3.esm
+00014EA4,MS17,Agatha's Song,Fallout3.esm
+00014EA3,MS16,Trouble on the Homefront,Fallout3.esm
+00014EA2,MS15,Stealing Independence,Fallout3.esm
+00014EA1,MS14,You Gotta Shoot 'Em in the Head,Fallout3.esm
+00014EA0,MS13,Strictly Business,Fallout3.esm
+00014E9F,MS12,Tenpenny Tower,Fallout3.esm
+00014E9E,MS11,The Power of the Atom,Fallout3.esm
+00014E9C,MS09,Blood Ties,Fallout3.esm
+00014E9B,MS08,The Replicated Man,Fallout3.esm
+00014E99,MS06,Head of State,Fallout3.esm
+00014E98,MS05,The Nuka-Cola Challenge,Fallout3.esm
+00014E97,MS04,Those!,Fallout3.esm
+00014E96,MS03,Wasteland Survival Guide,Fallout3.esm
+00014E95,MS02,The Superhuman Gambit,Fallout3.esm
+00014E94,MS01,Big Trouble in Big Town,Fallout3.esm
+00014E93,MQA,Project Impurity,Fallout3.esm
+00014E92,MQ12,Last Rites,Fallout3.esm
+00014E91,MQ11,Take it Back!,Fallout3.esm
+00014E90,MQ10,Infiltration,Fallout3.esm
+00014E8F,MQ09,The American Dream,Fallout3.esm
+00014E8E,MQ08,Finding the Garden of Eden,Fallout3.esm
+00014E8D,MQ07,Rescue from Paradise,Fallout3.esm
+00014E8C,MQ06,Picking Up the Trail,Fallout3.esm
+00014E8B,MQ05,The Waters of Life,Fallout3.esm
+00014E8A,MQ04,Tranquility Lane,Fallout3.esm
+00014E89,MQ03,Scientific Pursuits,Fallout3.esm
+00014E88,MQ02,Galaxy News Radio,Fallout3.esm
+00014E87,MQ01,Following in His Footsteps,Fallout3.esm
+00014E86,CG04,Escape!,Fallout3.esm
+00014E85,CG03,Future Imperfect,Fallout3.esm
+00014E84,CG02,Growing Up Fast,Fallout3.esm
+00014E83,CG01,Baby Steps,Fallout3.esm
+0000413C,ConvMegaton,Megaton Conversations,Fallout3.esm
+00003B36,MainQuestConversations,Main Quest Conversations,Fallout3.esm
+00003B31,DialogueMegaton,Megaton,Fallout3.esm
+000038B2,Generic,,Fallout3.esm
+0100BF9C,DLC02ChineseDialogue,Chinese Combat Dialogue,Anchorage.esm
+0100BA28,DLC02StrikeTeamOff,DLC02StrikeTeamOff,Anchorage.esm
+0100B567,DLC02AudioHolotapes,Anchorage Holotape Infos,Anchorage.esm
+0100766A,DLC02Voices,DLC02 Voices Quest,Anchorage.esm
+0100362D,DLC02ConvSoldier,Soldier Conversation System,Anchorage.esm
+010034DA,DLC02FF,DLC02FF,Anchorage.esm
+01002DF1,DLC02ConvOutcast,Outcast Conversation System,Anchorage.esm
+01002D0A,DLC02StrikeTeam,Strike Team Quest,Anchorage.esm
+01002233,DLC02OAFin,DLC02 Post-Quest,Anchorage.esm
+010014F6,DLC02OA4,Operation: Anchorage!,Anchorage.esm
+010013FA,DLC02RadioOutcast,Outcast Distress Call,Anchorage.esm
+010009C0,DLC02OA3,Paving the Way,Anchorage.esm
+010009BF,DLC02OA2,The Guns of Anchorage,Anchorage.esm
+010009BE,DLC02OA1,Aiding the Outcasts,Anchorage.esm
+01000803,DLC02LD,,Anchorage.esm
+01000801,DLC02AnchorageCreatorQuest,,Anchorage.esm
+0200B12D,DLC01DialogAshurRadio,,ThePitt.esm
+0200A686,DLC01FFCollection,,ThePitt.esm
+0200A358,DLC01FFLD,Find Wild Bill,ThePitt.esm
+020080A2,DLC01GenericTrog,,ThePitt.esm
+02007353,DLC01Quest03fin,,ThePitt.esm
+02006526,DLC01Generic,,ThePitt.esm
+02006525,DLC01GenericRaider,,ThePitt.esm
+020062A5,DLC01ConvRaider,Pitt Raider Conversation System,ThePitt.esm
+02005526,DLC01ConvSlave,Slave Conversation System,ThePitt.esm
+02003E65,DLC01DialogDowntown,,ThePitt.esm
+02003B77,DLC01DialogueHaven,,ThePitt.esm
+020032AF,DLC01GenericSlave,,ThePitt.esm
+020029B8,DLC01FF,Free Form Game Play,ThePitt.esm
+020021F2,DLC01Quest01Radio,,ThePitt.esm
+02000F32,DLC01GuardTest,,ThePitt.esm
+0200108D,DLC01Quest03,Free Labor,ThePitt.esm
+0200108C,DLC01Quest01,Into The Pitt,ThePitt.esm
+0200108B,DLC01Quest02,Unsafe Working Conditions,ThePitt.esm
+00022486,RadioGalaxyNewsQuest,Galaxy News Radio,BrokenSteel.esm
+00014E93,MQA,Project Impurity,BrokenSteel.esm
+03008C72,DLC03PostQuest,DLC03 Post Quest Handling,BrokenSteel.esm
+0300837B,DLC03BS00,DLC03 Transition Dialogue,BrokenSteel.esm
+03008248,DLC03WQSick,,BrokenSteel.esm
+0300817C,DLC03DialoguePresidentialMetro,DLC03 Presidential Metro Dialogue,BrokenSteel.esm
+03006B28,DLC03WQ01Fin,,BrokenSteel.esm
+03006231,DLC03EnclaveBase,Enclave Base Background Quest,BrokenSteel.esm
+03005C28,DLC03WQFunctions,,BrokenSteel.esm
+03004C75,DLC03WQ03,Holy Water,BrokenSteel.esm
+03003B67,DLC03WQ02,The Amazing Aqua Cura!,BrokenSteel.esm
+03003B42,DLC03WQ01,Protecting the Water Way,BrokenSteel.esm
+03003853,DLC03WQ,,BrokenSteel.esm
+03003383,DLC03AudioHolotapes,Audio Holotapes for DLC03,BrokenSteel.esm
+03002DC4,DLC03ConvCitadel,DLC03 Citadel Conversations,BrokenSteel.esm
+03002DC3,DLC03DialogueCitadel,,BrokenSteel.esm
+030027F4,DLC03NQlvl,DLC03 non-quest,BrokenSteel.esm
+00014E9E,MS11,The Power of the Atom,BrokenSteel.esm
+030011AD,DLC03BS3,Who Dares Wins,BrokenSteel.esm
+030011AB,DLC03Encounters,DLC03Encounters,BrokenSteel.esm
+03000AFD,DLC03BS2,Shock Value,BrokenSteel.esm
+00014E91,MQ11,Take it Back!,BrokenSteel.esm
+03000802,DLC03BS1,Death From Above,BrokenSteel.esm
+03000801,DLC03CreatorQuest,DLC03CreatorQuest,BrokenSteel.esm
+04012C64,DLC04MuckBubbleQuest,DLC04MuckBubbleQuest,PointLookout.esm
+04011D33,DLC04MansionSmokeFXQuest,,PointLookout.esm
+04011CBA,DLC04LighthouseLightFXQuest,,PointLookout.esm
+0400EE15,DLC04MQCompletedFunctionQuest,,PointLookout.esm
+04010797,DLC04ConvTribal,,PointLookout.esm
+040103A1,DLC04AchievementQuest,,PointLookout.esm
+0400F939,DLC04FF02graveyard,graveyard for unused topics,PointLookout.esm
+0400D966,DLC04GenericRobot,,PointLookout.esm
+0400CDFC,DLC04GenericSwampFolk,,PointLookout.esm
+0400C2B6,DLC04Holotapes,,PointLookout.esm
+0400B84D,DLC04MQ05Conv,,PointLookout.esm
+0400B083,DLC04FF03a,,PointLookout.esm
+04009B5E,DLC04FF06,Plik's Safari,PointLookout.esm
+04008335,DLC04MQPQ,,PointLookout.esm
+0400815C,DLC04FF04,Latchkey Kenny,PointLookout.esm
+04006650,DLC04Generic,,PointLookout.esm
+0400584B,DLC04MQ05b,A Meeting Of The Minds,PointLookout.esm
+0400584A,DLC04MQ05a,A Meeting Of The Minds,PointLookout.esm
+04005849,DLC04MQ04,Thought Control,PointLookout.esm
+04005848,DLC04MQ03,Hearing Voices,PointLookout.esm
+04005847,DLC04MQ02,Walking With Spirits,PointLookout.esm
+04005846,DLC04MQ01,The Local Flavor,PointLookout.esm
+0400436E,DLC04FF05,The Velvet Curtain,PointLookout.esm
+04003F70,DLC04FF03,A Spoonful of Whiskey,PointLookout.esm
+040035BF,DLC04MQ02LD,Defending The Mansion,PointLookout.esm
+04002F47,DLC04FF02,The Dark Heart of Blackhall,PointLookout.esm
+04002F18,DLC04FF01,An Antique Land,PointLookout.esm
+0500CAD4,DLC05ExLab,,Zeta.esm
+0500A752,DLC05Post,Post-Quest Dialogue,Zeta.esm
+05007D27,DLC05SamuraiScenes,,Zeta.esm
+05006E2B,DLC05CoreScene,,Zeta.esm
+05005CC2,DLC05AlienTechFunctions,,Zeta.esm
+05005C70,DLC05FF01,Steerage Rats,Zeta.esm
+05004E40,DLC05BridgeLD,,Zeta.esm
+05004E1A,DLC05Conversations,DLC05 NPC Conversations,Zeta.esm
+050049FA,DLC05DeathRayQ,Death Ray,Zeta.esm
+0500424A,DLC05SteamworksLD,,Zeta.esm
+0500422E,DLC05SpaceWalkQ,Space Walk,Zeta.esm
+050041CC,DLC05HQ,Hangar Scripting/Staging Support Quest,Zeta.esm
+05003E39,DLC05AlienBroadcast,,Zeta.esm
+05003CB8,DLC05CryoQ,Cryo Lab,Zeta.esm
+05003419,DLC05Generic,Generic Dialogue,Zeta.esm
+05003418,DLC05AlienDialogue,Alien Dialogue,Zeta.esm
+05003392,DLC05Asm,Robot Assembly Scripting/Staging Support Quest,Zeta.esm
+05000804,DLC05MZ3,This Galaxy Ain't Big Enough...,Zeta.esm
+05000803,DLC05MZ2,Among the Stars,Zeta.esm
+05000802,DLC05MZ1,Not of This World,Zeta.esm
+05000801,DLC05CreatorQuest,,Zeta.esm

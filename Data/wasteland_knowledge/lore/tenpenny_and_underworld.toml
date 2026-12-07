@@ -1,0 +1,29 @@
+# Tenpenny Tower and Underworld lore (Capital Wasteland, 2277).
+
+[[entry]]
+id = "tenpenny-overview"
+text = "Tenpenny Tower is an exclusive, heavily guarded pre-war hotel tower in the southwestern wasteland owned by Allistair Tenpenny. Only wealthy smoothskins are permitted past Chief Gustavo's security gate."
+keywords = ["tenpenny", "tower", "allistair", "gustavo", "suite", "security", "wealthy"]
+known_by = "everyone"
+depth = "common"
+
+[[entry]]
+id = "tenpenny-ghoul-tension"
+text = "Roy Phillips and a band of desperate ghouls camped in nearby Warrington Station are demanding entry to Tenpenny Tower, putting Chief Gustavo and the tower tenants on edge."
+keywords = ["roy phillips", "ghouls", "warrington", "smoothskin", "bigot", "gate"]
+known_by = "locals:Tenpenny"
+depth = "common"
+
+[[entry]]
+id = "underworld-overview"
+text = "Underworld is a peaceful ghoul community tucked safely inside the Museum of History on the National Mall, out of reach of the Super Mutants swarming the Mall trenches."
+keywords = ["underworld", "museum", "mall", "ghoul", "ghouls", "here"]
+known_by = "everyone"
+depth = "common"
+
+[[entry]]
+id = "underworld-residents"
+text = "In Underworld, Carol runs Carol's Place inn, Ahzrukhal sells drinks and holds Charon's contract at the Ninth Circle, Doctor Barrows runs the Chop Shop clinic, and Tulip sells wares alongside Winthrop the tinkerer."
+keywords = ["carol", "ahzrukhal", "ninth circle", "charon", "barrows", "chop shop", "tulip", "winthrop", "crowley"]
+known_by = "locals:Underworld"
+depth = "common"

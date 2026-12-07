@@ -1,0 +1,108 @@
+{
+  "world_id": "fixture_world_openmw",
+  "active_cell": "Seyda Neen",
+  "player": {
+    "name": "Test Wanderer",
+    "race": "dark elf",
+    "gender": "male",
+    "class": "Adventurer",
+    "level": 1,
+    "health": { "current": 45, "base": 45 },
+    "magicka": { "current": 100, "base": 100 },
+    "fatigue": { "current": 170, "base": 170 },
+    "attributes": {
+      "willpower": 30,
+      "luck": 40,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 40,
+      "strength": 50,
+      "intelligence": 40,
+      "personality": 30
+    },
+    "skills": {
+      "block": 35,
+      "Lightarmor": 10,
+      "Shortblade": 15,
+      "Longblade": 25,
+      "athletics": 25,
+      "Handtohand": 5,
+      "speechcraft": 5
+    },
+    "equipped_gear": [
+      { "name": "Common Shoes", "id": "common_shoes_01" },
+      { "name": "Common Shirt", "id": "common_shirt_01" }
+    ],
+    "inventory": [
+      { "name": "Flin", "count": 1, "id": "potion_cyro_whiskey_01" },
+      { "name": "Gold", "count": 108, "id": "gold_001" }
+    ],
+    "known_spells": [
+      { "name": "Fireball", "description": "Fire Damage 10 pts", "id": "fireball" }
+    ],
+    "powers": [],
+    "passive_abilities": []
+  },
+  "nearby_actors": [
+    {
+      "id": "fargoth",
+      "name": "Fargoth",
+      "type": "NPC",
+      "x": -10120,
+      "y": -71366,
+      "z": 153,
+      "distance": 1088,
+      "proximity": "perimeter",
+      "stats": {
+        "health": { "current": 41, "max": 41 },
+        "magicka": { "current": 82, "max": 82 },
+        "fatigue": { "current": 154, "max": 154 },
+        "race": "wood elf",
+        "gender": "male",
+        "class": "Commoner",
+        "level": 1
+      }
+    },
+    {
+      "id": "mudcrab",
+      "name": "Mudcrab",
+      "type": "Creature",
+      "x": -15239,
+      "y": -67874,
+      "z": 175,
+      "distance": 5073,
+      "stats": {
+        "health": { "current": 15, "max": 15 },
+        "magicka": { "current": 5, "max": 5 },
+        "fatigue": { "current": 400, "max": 400 }
+      }
+    }
+  ],
+  "target": {
+    "id": "fargoth",
+    "name": "Fargoth",
+    "entity_type": "NPC",
+    "race": "wood elf",
+    "gender": "male",
+    "class": "Commoner",
+    "level": 1,
+    "inventory": [
+      { "name": "Gold", "count": 1, "id": "gold_001" }
+    ],
+    "known_spells": [],
+    "powers": [],
+    "passive_abilities": []
+  },
+  "cell_objects": [
+    {
+      "id": "ex_nord_door_01",
+      "name": "ex_nord_door_01",
+      "type": "Door",
+      "x": -11655,
+      "y": -70979,
+      "z": 345,
+      "distance": 595,
+      "proximity": "vicinity"
+    }
+  ]
+}

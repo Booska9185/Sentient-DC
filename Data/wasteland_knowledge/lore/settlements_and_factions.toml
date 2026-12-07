@@ -1,0 +1,36 @@
+# Outlying Capital Wasteland settlements and factions (2277).
+
+[[entry]]
+id = "settlement-lamplight-bigtown"
+text = "Little Lamplight is a cavern community run strictly by kids beneath Mayor MacCready; when 'mungos' turn sixteen they are exiled out into Big Town, which constantly struggles against slaver and Super Mutant raids."
+keywords = ["little lamplight", "lamplight", "mungo", "big town", "red", "sticky", "maccready", "kids"]
+known_by = "everyone"
+depth = "common"
+
+[[entry]]
+id = "settlement-paradise-falls"
+text = "Paradise Falls is a heavily fortified slaver camp north of Big Town run by Eulogy Jones, where captured wastelanders are fitted with explosive slave collars and sold."
+keywords = ["paradise falls", "slaver", "slavers", "eulogy", "collar", "slave", "clover"]
+known_by = "everyone"
+depth = "common"
+
+[[entry]]
+id = "settlement-canterbury-arefu"
+text = "Canterbury Commons is Uncle Roe's caravan hub where Crazy Wolfgang, Doc Hoff, Lucky Harith, and Crow resupply while the AntAgonizer and the Mechanist clash in the street. Nearby Arefu sits perched on a broken overpass watched over by Evan King."
+keywords = ["canterbury", "commons", "caravan", "antagonizer", "mechanist", "arefu", "evan king", "family", "vampires"]
+known_by = "everyone"
+depth = "common"
+
+[[entry]]
+id = "settlement-oasis-dave-andale"
+text = "To the far north lie three strange corners of the map: Oasis, a hidden green grove tended by Tree Father Birch around Harold; the tiny Republic of Dave; and Andale, a suspiciously neat pre-war neighborhood hiding a dark family secret."
+keywords = ["oasis", "harold", "treeminder", "republic of dave", "dave", "andale", "temple of the union"]
+known_by = "everyone"
+depth = "common"
+
+[[entry]]
+id = "faction-mercs-regulators"
+text = "Talon Company mercenaries take dirty contracts across D.C. to hunt down do-gooders, while the Regulators patrol from Regulator HQ to collect fingers off wasteland killers and wicked scavs."
+keywords = ["talon", "company", "regulators", "bounty", "karma", "mercenary", "raider", "raiders"]
+known_by = "everyone"
+depth = "common"
