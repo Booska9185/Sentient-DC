@@ -41,6 +41,23 @@ def set_stream_sink(sink: Callable | None) -> None:
     _stream_tls.sink = sink
 
 
+def set_progress_sink(sink: Callable | None) -> None:
+    """Register a per-thread sink for progress frames (what the AI is doing right now)."""
+    _stream_tls.progress = sink
+
+
+def emit_stream_progress(stage: str, detail: str = "") -> None:
+    """Tell the game which step of a request is running ("hearing", "transcribing", "voicing", ...), so its
+    HUD can say so and the player never has to guess. A no-op outside a streaming game request."""
+    sink = getattr(_stream_tls, "progress", None)
+    if sink is None:
+        return
+    try:
+        sink(str(stage), str(detail or ""))
+    except Exception as exc:
+        debug(f"[MW IPC] Progress sink error: {exc}")
+
+
 def emit_stream_sentence(
     index: int,
     speaker: str,
@@ -224,11 +241,19 @@ def handle_socket_connection(conn: socket.socket, addr: tuple, api_key: str, mod
                         frame["sentence"]["audio_duration"] = audio_duration
                     with send_lock:
                         send_response_to_socket(conn, json.dumps(frame))
+
+                def _fose_progress(stage: str, detail: str) -> None:
+                    frame = {"done": False, "progress": {"stage": stage, "detail": detail}}
+                    with send_lock:
+                        send_response_to_socket(conn, json.dumps(frame))
+
                 set_stream_sink(_fose_sink)
+                set_progress_sink(_fose_progress)
             try:
                 response_json = _request_handler(api_key, model_name, payload)
             finally:
                 set_stream_sink(None)
+                set_progress_sink(None)
             if not is_fire_and_forget:
                 with send_lock:
                     send_response_to_socket(conn, _with_done_flag(response_json))

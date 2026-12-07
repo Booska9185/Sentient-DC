@@ -35,6 +35,9 @@ std::atomic<bool> g_running{false};
 std::atomic<std::uint32_t> g_nextId{1};
 std::atomic<std::uint32_t> g_cancelledBelow{0};  // frames of requests with id <= this are dropped
 std::atomic<SOCKET> g_activeSocket{INVALID_SOCKET};
+// The outcome of the newest connect attempt (the live-map pose connects every second), for the HUD's
+// "AI offline" indicator: 1 reached, 0 refused, -1 nothing tried yet.
+std::atomic<int> g_reachable{-1};
 
 void Push(IpcFrame frame) {
     std::lock_guard<std::mutex> lk(g_lock);
@@ -54,8 +57,10 @@ SOCKET Connect() {
     addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
     if (connect(s, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) != 0) {
         closesocket(s);
+        g_reachable = 0;
         return INVALID_SOCKET;
     }
+    g_reachable = 1;
     return s;
 }
 
@@ -235,6 +240,8 @@ bool IpcPoll(IpcFrame& out) {
     g_frames.pop_front();
     return true;
 }
+
+int IpcAiReachable() { return g_reachable.load(); }
 
 bool IpcPortListening() {
     SOCKET s = Connect();

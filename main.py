@@ -1582,6 +1582,17 @@ last_interactive_end = 0.0  # time.monotonic() when the last conversation reques
 # turns would make the player's next line re-read the whole conversation.
 CONVERSATION_QUIET_SECONDS = 45.0
 
+# Requests that never mean the player is talking: plumbing, reports, and the open mic waiting for speech.
+# 2026-12-07: the live map's once-a-second player_pose and the open mic's listen_for_speech counted as
+# conversation, so the quiet window never ended: every radiant scene and bark was refused ("player_busy")
+# after the NPCs had already been walked together and frozen for it.
+NON_INTERACTIVE_COMMANDS = frozenset({
+    "sync_environment", "record_event", "record_dialogue", "load_game", "quickload", "save_game",
+    "save_checkpoint", "quicksave", "fork", "background_vision", "vision_observation", "radiant_conversation",
+    "ambient_bark", "ping", "test", "shutdown", "cancel_microphone_listen", "play_host_audio", "scene_lines",
+    "scene_cancelled", "player_pose", "listen_for_speech", "record_microphone_start",
+})
+
 def begin_interactive_request():
     global active_interactive_count
     with active_interactive_lock:
@@ -1598,6 +1609,25 @@ def background_should_wait():
     CONVERSATION_QUIET_SECONDS, so background model calls never delay their reply."""
     with active_interactive_lock:
         return active_interactive_count > 0 or time.monotonic() - last_interactive_end < CONVERSATION_QUIET_SECONDS
+
+
+def background_wait_seconds():
+    """Seconds until background talk may run again (0 = now). While a conversation request is still open
+    the whole quiet window is reported; the game simply asks again after it."""
+    with active_interactive_lock:
+        if active_interactive_count > 0:
+            return CONVERSATION_QUIET_SECONDS
+        return max(0.0, CONVERSATION_QUIET_SECONDS - (time.monotonic() - last_interactive_end))
+
+
+def player_busy_skip():
+    """The refusal for a radiant scene or bark while the player is talking. retry_after tells the game when
+    to ask again, so it does not gather and freeze NPCs for a scene that would be refused."""
+    return json.dumps({
+        "status": "skipped",
+        "reason": "player_busy",
+        "retry_after": round(max(1.0, background_wait_seconds()), 1),
+    })
 
 _radiant_lock = threading.Lock()
 # A scene reaches the feed and memories only with the lines the game reports it played (2026-12-07):
@@ -2691,15 +2721,302 @@ def save_player_dialogue_memory(world_id, p_name, entry_role, text):
                 pass
         safe_pname = re.sub(r'[^a-zA-Z0-9_]', '_', p_name)
         player_id = f"player_{safe_pname}"
-        p_mem = load_memory(world_id, player_id)
-        recent_texts = [m.get("text", "") for m in p_mem.get("short_term", [])[-4:]]
-        if text not in recent_texts:
+        with _player_mem_lock:
+            p_mem = load_memory(world_id, player_id)
+            recent_texts = [m.get("text", "") for m in p_mem.get("short_term", [])[-4:]]
+            if text in recent_texts:
+                return
             p_mem["short_term"].append({"role": entry_role, "text": text})
-            if len(p_mem["short_term"]) > 35:
-                p_mem["short_term"] = p_mem["short_term"][-30:]
+            # Safety cap only: older entries are folded into chunks by the player-mind job, not dropped.
+            if len(p_mem["short_term"]) > PLAYER_MEM_HARD_CAP:
+                p_mem["short_term"] = p_mem["short_term"][-(PLAYER_MEM_HARD_CAP - 10):]
             save_memory(world_id, player_id, p_mem)
+            short_len = len(p_mem["short_term"])
+            chunk_len = len(p_mem.get("intermediate_chunks") or [])
+        # In player memory "model" is the player: their own spoken words feed their personality.
+        own_words = entry_role == "model"
+        if own_words:
+            _player_mind_note_words(world_id, player_id, text)
+        mind = _player_mind_state(world_id, player_id)
+        if (short_len >= PLAYER_MEM_COMPRESS_AT or chunk_len >= PLAYER_CHUNKS_FOLD_AT
+                or int(mind.get("lines_since_evolve") or 0) >= PLAYER_EVOLVE_EVERY):
+            schedule_player_mind_job(world_id, p_name, player_id)
     except Exception as pe:
         print(f"[AI CORE ERROR] Failed to update player memory: {pe}")
+
+
+# --- The player character's own evolving mind -------------------------------------------------
+# Memory: short_term -> first-person chunks -> a first-person chronicle (read by the player-line prompt).
+# Personality + goals: rewritten from the player's own spoken words and what happened around them.
+PLAYER_MEM_COMPRESS_AT = 16   # compress when short-term memory reaches this many entries
+PLAYER_MEM_KEEP_RAW = 6       # newest entries always stay word-for-word
+PLAYER_MEM_HARD_CAP = 60      # only if compression keeps failing
+PLAYER_CHUNKS_FOLD_AT = 6     # fold this many chunks into the chronicle
+PLAYER_EVOLVE_EVERY = 6       # personality/goals update after this many new player lines
+PLAYER_OWN_WORDS_KEEP = 16
+PLAYER_MIND_MAX_WAIT = 900.0  # give up waiting for a quiet moment after 15 min; the next line re-queues it
+
+_player_mem_lock = threading.RLock()
+_player_mind_running = set()
+_player_mind_running_lock = threading.Lock()
+_PLAYER_MIND_MODEL = {"api_key": None, "model": None}
+
+
+def _player_mind_path(world_id):
+    return os.path.join(get_world_dir(world_id), "player_mind.json")
+
+
+def _player_mind_load_all(world_id):
+    try:
+        with open(_player_mind_path(world_id), "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _player_mind_save_all(world_id, data):
+    path = _player_mind_path(world_id)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+
+
+def _player_mind_state(world_id, player_id):
+    with _player_mem_lock:
+        state = _player_mind_load_all(world_id).get(player_id)
+    return state if isinstance(state, dict) else {}
+
+
+def _player_mind_update(world_id, player_id, fn):
+    with _player_mem_lock:
+        data = _player_mind_load_all(world_id)
+        state = data.get(player_id) if isinstance(data.get(player_id), dict) else {}
+        fn(state)
+        data[player_id] = state
+        _player_mind_save_all(world_id, data)
+        return state
+
+
+def _player_mind_note_words(world_id, player_id, text):
+    def _add(state):
+        words = [w for w in (state.get("own_words") or []) if isinstance(w, str)]
+        words.append(str(text)[:400])
+        state["own_words"] = words[-PLAYER_OWN_WORDS_KEEP:]
+        state["lines_since_evolve"] = int(state.get("lines_since_evolve") or 0) + 1
+    try:
+        _player_mind_update(world_id, player_id, _add)
+    except Exception as exc:
+        print(f"[AI PLAYER MIND] Could not note the player's words: {exc}")
+
+
+def schedule_player_mind_job(world_id, p_name, player_id):
+    """One background job per player at a time; it waits for a quiet moment so the player's
+    own conversations are never slowed down."""
+    key = (str(world_id), player_id)
+    with _player_mind_running_lock:
+        if key in _player_mind_running:
+            return
+        _player_mind_running.add(key)
+
+    def _run():
+        try:
+            run_player_mind_job(world_id, p_name, player_id)
+        except Exception as exc:
+            print(f"[AI PLAYER MIND] Job failed: {exc}")
+        finally:
+            with _player_mind_running_lock:
+                _player_mind_running.discard(key)
+
+    threading.Thread(target=_run, name="AI-PlayerMind", daemon=True).start()
+
+
+def _player_mind_wait_for_quiet():
+    waited = 0.0
+    while background_should_wait():
+        if should_shutdown or waited >= PLAYER_MIND_MAX_WAIT:
+            return False
+        time.sleep(3.0)
+        waited += 3.0
+    return not should_shutdown
+
+
+def build_player_memory_compression_prompt(p_name, entries):
+    lines = []
+    for e in entries:
+        if not isinstance(e, dict):
+            continue
+        text = str(e.get("text") or "").strip()
+        if text:
+            lines.append(f"Me: {text}" if e.get("role") == "model" else text)
+    return (
+        f"These are memories of {p_name}, the player character in the Capital Wasteland, oldest first. "
+        f"Lines starting \"Me:\" are what {p_name} said or did; the others are what people said to {p_name} "
+        f"or what {p_name} saw and overheard.\n\n" + "\n".join(lines) + "\n\n"
+        f"Write a first-person summary of 3 to 5 sentences as {p_name} (\"I ...\"). Keep names, places, "
+        f"promises made by me or to me, what I learned, and how people treated me. "
+        f"Plain text only: no list, no heading, nothing that is not in the memories above."
+    )
+
+
+def build_player_chronicle_prompt(p_name, long_term, chunks):
+    chunk_lines = "\n".join(f"- {c}" for c in chunks if str(c or "").strip())
+    return (
+        f"This is the life story of {p_name}, the player character in the Capital Wasteland, in first person.\n\n"
+        f"STORY SO FAR:\n{long_term.strip() if long_term else '(nothing yet)'}\n\n"
+        f"NEWER CHAPTERS (oldest first):\n{chunk_lines}\n\n"
+        f"Rewrite it as one first-person chronicle of at most 8 sentences as {p_name}. Keep the people, places, "
+        f"promises and turning points that still matter; drop small talk. Plain text only, nothing invented."
+    )
+
+
+def build_player_evolution_prompt(p_name, personality, goals, own_words, memories, deeds):
+    words = "\n".join(f"- {w}" for w in own_words) or "- (nothing yet)"
+    mem_lines = "\n".join(f"- {m}" for m in memories) or "- (nothing yet)"
+    deed_lines = "\n".join(f"- {d}" for d in deeds) or "- (nothing recorded)"
+    return (
+        f"You keep the character sheet of {p_name}, the player character in Fallout 3's Capital Wasteland. "
+        f"It must grow from what {p_name} actually says and does, never from guesses.\n\n"
+        f"CURRENT PERSONALITY:\n{personality or '(not set)'}\n\n"
+        f"CURRENT GOALS:\n{goals or '(not set)'}\n\n"
+        f"WHAT {p_name.upper()} SAID OUT LOUD RECENTLY (their own words, oldest first):\n{words}\n\n"
+        f"WHAT HAPPENED AROUND THEM (oldest first):\n{mem_lines}\n\n"
+        f"RECENT DEEDS:\n{deed_lines}\n\n"
+        f"Update the sheet.\n"
+        f"- personality: 2 to 4 sentences, third person, present tense. Keep what still fits. Change or add only what "
+        f"their own words and deeds show: tone, values, humor, temper, how they treat people, good or evil leanings. "
+        f"If nothing new shows, keep it nearly the same.\n"
+        f"- goals: 1 to 3 concrete goals in one or two sentences, taken from what they said they want, promised, or "
+        f"keep pursuing. Drop goals they finished or gave up.\n"
+        f"- Never invent events, people or places that are not listed above.\n"
+        f"Reply with JSON only: {{\"personality\": \"...\", \"goals\": \"...\"}}"
+    )
+
+
+def _player_mind_call(prompt, max_tokens=400):
+    api_key = _PLAYER_MIND_MODEL.get("api_key")
+    model = _PLAYER_MIND_MODEL.get("model")
+    if not model:
+        return None
+    return call_gemini_single_prompt(api_key, model, prompt, max_tokens=max_tokens,
+                                     system_instruction="You keep a Fallout 3 player character's memory and character sheet. Be faithful to the record.",
+                                     should_stop=background_should_wait)
+
+
+def _player_compress_memory(world_id, p_name, player_id):
+    with _player_mem_lock:
+        mem = load_memory(world_id, player_id)
+        short = list(mem.get("short_term") or [])
+    if len(short) >= PLAYER_MEM_COMPRESS_AT:
+        batch = short[:-PLAYER_MEM_KEEP_RAW]
+        summary = _player_mind_call(build_player_memory_compression_prompt(p_name, batch))
+        summary = strip_memory_markdown(clean_utf8_to_ansi(summary or "")).strip()
+        if summary:
+            with _player_mem_lock:
+                mem = load_memory(world_id, player_id)
+                current = list(mem.get("short_term") or [])
+                # Entries are only ever appended, so the compressed batch is still the oldest part.
+                if current[:len(batch)] == batch:
+                    mem["short_term"] = current[len(batch):]
+                    mem.setdefault("intermediate_chunks", []).append(summary)
+                    save_memory(world_id, player_id, mem)
+                    print(f"[AI PLAYER MIND] Folded {len(batch)} memories of {p_name} into one chunk.")
+    with _player_mem_lock:
+        mem = load_memory(world_id, player_id)
+        chunks = list(mem.get("intermediate_chunks") or [])
+        long_term = mem.get("long_term_summary") or ""
+    if len(chunks) >= PLAYER_CHUNKS_FOLD_AT:
+        chronicle = _player_mind_call(build_player_chronicle_prompt(p_name, long_term, chunks), max_tokens=600)
+        chronicle = strip_memory_markdown(clean_utf8_to_ansi(chronicle or "")).strip()
+        if chronicle:
+            with _player_mem_lock:
+                mem = load_memory(world_id, player_id)
+                current = list(mem.get("intermediate_chunks") or [])
+                if current[:len(chunks)] == chunks:
+                    mem["intermediate_chunks"] = current[len(chunks):]
+                    mem["long_term_summary"] = chronicle
+                    save_memory(world_id, player_id, mem)
+                    print(f"[AI PLAYER MIND] Updated {p_name}'s life chronicle.")
+
+
+def _player_load_sheet(world_id, player_id):
+    db = open_db(world_id)
+    if not db:
+        return None
+    try:
+        row = db.execute("SELECT personality_summary, long_term_goals FROM character_personality WHERE world_id = ? AND npc_id = ?;",
+                         (world_id, player_id)).fetchone()
+        return (row[0] or "", row[1] or "") if row else ("", "")
+    finally:
+        db.close()
+
+
+def _player_save_sheet(world_id, player_id, personality, goals):
+    db = open_db(world_id)
+    if not db:
+        return False
+    try:
+        db.execute("""INSERT OR REPLACE INTO character_personality
+                      (world_id, npc_id, personality_summary, long_term_goals, initialized)
+                      VALUES (?, ?, ?, ?, 1)""", (world_id, player_id, personality, goals))
+        db.commit()
+        return True
+    finally:
+        db.close()
+
+
+def _player_evolve_sheet(world_id, p_name, player_id):
+    state = _player_mind_state(world_id, player_id)
+    taken = int(state.get("lines_since_evolve") or 0)
+    if taken < PLAYER_EVOLVE_EVERY:
+        return
+    sheet = _player_load_sheet(world_id, player_id)
+    if sheet is None:
+        return
+    personality, goals = sheet
+    if not personality:
+        return  # seeded the first time the player speaks; nothing to grow from yet
+    with _player_mem_lock:
+        mem = load_memory(world_id, player_id)
+    memories = [str(c) for c in (mem.get("intermediate_chunks") or [])[-2:]]
+    memories += [str(e.get("text") or "") for e in (mem.get("short_term") or [])[-10:]
+                 if isinstance(e, dict) and e.get("role") != "model"]
+    try:
+        action_log = load_action_log(world_id)
+        deeds = [str(a) for a in (action_log.get("short_term") or [])[-8:]] if isinstance(action_log, dict) else []
+    except Exception:
+        deeds = []
+    prompt = build_player_evolution_prompt(p_name, personality, goals, state.get("own_words") or [], memories, deeds)
+    reply = _player_mind_call(prompt, max_tokens=500)
+    data = extract_json_from_text(reply or "")
+    if not isinstance(data, dict):
+        print("[AI PLAYER MIND] Personality update skipped: the model's reply was not usable.")
+        return
+    new_p = strip_memory_markdown(clean_utf8_to_ansi(str(data.get("personality") or ""))).strip()
+    new_g = strip_memory_markdown(clean_utf8_to_ansi(str(data.get("goals") or ""))).strip()
+    if not (40 <= len(new_p) <= 900) or not (10 <= len(new_g) <= 600):
+        print("[AI PLAYER MIND] Personality update skipped: the model's reply was not usable.")
+        return
+    if _player_save_sheet(world_id, player_id, new_p, new_g):
+        def _done(s):
+            s["lines_since_evolve"] = max(0, int(s.get("lines_since_evolve") or 0) - taken)
+            s["evolutions"] = int(s.get("evolutions") or 0) + 1
+            s["last_evolved"] = int(time.time())
+        _player_mind_update(world_id, player_id, _done)
+        print(f"[AI PLAYER MIND] {p_name}'s personality and goals grew from their own words.")
+        post_ai_event(f"{p_name}'s personality grew from your words")
+
+
+def run_player_mind_job(world_id, p_name, player_id):
+    if not _player_mind_wait_for_quiet():
+        return
+    try:
+        _player_compress_memory(world_id, p_name, player_id)
+        _player_evolve_sheet(world_id, p_name, player_id)
+    except StreamStopped:
+        print("[AI PLAYER MIND] Yielded to the player's conversation; it runs again after the next line.")
 
 
 def trigger_scribe_auto_narration(api_key, model_name, world_id, custom_sys_prompt):
@@ -2951,7 +3268,8 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
     if is_radiant and len(participants) < 2 and not has_valid_candidate_group:
         return json.dumps({"status": "skipped", "reason": "need_at_least_two"})
     if is_radiant and background_should_wait():
-        return json.dumps({"status": "skipped", "reason": "player_busy"})
+        print(f"[AI CORE RADIANT] Scene held: the player is talking (next try in {background_wait_seconds():.0f}s).")
+        return player_busy_skip()
     acquired_radiant = False
     if is_radiant:
         acquired_radiant = _radiant_lock.acquire(blocking=False)
@@ -3266,7 +3584,7 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
         )
 
         if is_radiant and background_should_wait():
-            return json.dumps({"status": "skipped", "reason": "player_busy"})
+            return player_busy_skip()
 
         req_id_base = str(request_data.get("request_id", ""))
         # The game reports each line it plays or drops; the scene is recorded with the played lines only.
@@ -3548,11 +3866,11 @@ def handle_ambient_bark(api_key, model_name, world_id, request_data):
     from_interactive_listen = request_data.get("_from_interactive_listen") is True
     min_blocking_interactive = 2 if from_interactive_listen else 1
     if not force_immediate and background_should_wait():
-        return json.dumps({"status": "skipped", "reason": "player_busy"})
+        return player_busy_skip()
     if force_immediate:
         with active_interactive_lock:
             if active_interactive_count >= min_blocking_interactive:
-                return json.dumps({"status": "skipped", "reason": "player_busy"})
+                return player_busy_skip()
 
     if not _radiant_lock.acquire(blocking=False):
         return json.dumps({"status": "skipped", "reason": "already_running"})
@@ -3918,7 +4236,7 @@ def handle_ambient_bark(api_key, model_name, world_id, request_data):
             return background_should_wait()
 
         if _bark_should_stop():
-            return json.dumps({"status": "skipped", "reason": "player_busy"})
+            return player_busy_skip()
 
         try:
             reply = social_beat[1] if social_beat else call_gemini_api(
@@ -4263,10 +4581,13 @@ def handle_player_speak(api_key, model_name, world_id, request_data, custom_sys_
             "addressee": dict(listener, history=listener_history) if listener else None,
         }
 
+        game_ipc.emit_stream_progress("player_line")  # HUD: "Writing your line"
         prompt = prompt_generator.build_player_spoken_prompt(p_data, player_mem, cell_context, action_log, quest_log)
         prompt_generator.write_prompt_logic_info(world_id, "Player Spoken Dialogue", player_mem.get("short_term", []), prompt)
 
-        reply = call_gemini_api(api_key, model_name, prompt, player_mem.get("short_term", []), max_tokens=150)
+        # A fresh character has no memory yet: give the model a real turn, not the client's "Greet the player.".
+        speak_turns = player_mem.get("short_term") or [{"role": "user", "text": f"Write {p_name}'s line now."}]
+        reply = call_gemini_api(api_key, model_name, prompt, speak_turns, max_tokens=150)
         reply = clean_utf8_to_ansi(reply)
         if not reply:
             reply = "Got a minute?" if listener else "Quite a strange day out here in the wasteland..."
@@ -4280,6 +4601,7 @@ def handle_player_speak(api_key, model_name, world_id, request_data, custom_sys_
     audio_vfs = None
     try:
         if sentient_voice.VOICE_CONFIG.get("enabled", False) and speech_text:
+            game_ipc.emit_stream_progress("voicing_player")
             audio_vfs = sentient_voice.generate_player_speech(speech_text, p_name, p_race, p_gender, request_data.get("request_id", ""))
     except Exception as v_err:
         print(f"[AI VOICE WARNING] Player spoken voice synthesis failed: {v_err}")
@@ -4358,11 +4680,78 @@ def handle_player_speak(api_key, model_name, world_id, request_data, custom_sys_
 
         candidates_str = "\n".join(cand_profiles)
 
-        # The line was said TO the first listener, so that person is the one who answers.
-        addressed_rule = (
-            f"- {p_name} said this TO {listener.get('label') or listener['name']}, so {listener.get('label') or listener['name']} is the one who answers, unless that makes no sense.\n"
-            if listener and eval_candidates and eval_candidates[0] is listener else ""
+        # Who answers. A line written TO someone (the O key writes it to the listener) or aimed at the
+        # partner/target is answered by that person, never by a bystander. 2026-12-07: the line "You're right
+        # to be worried about the Brotherhood, Buck" was answered by Mother Maya with an unrelated welcome,
+        # because the model was only told the listener answers "unless that makes no sense".
+        answerer = (
+            listener
+            if listener and eval_candidates and eval_candidates[0] is listener
+            and (listener.get("aimed") or not is_custom_input)
+            else None
         )
+        if answerer:
+            a_label = answerer.get("label") or answerer["name"]
+            said_before = []
+            for m in load_memory(world_id, answerer["id"]).get("short_term", [])[-8:]:
+                if isinstance(m, dict) and m.get("role") == "model" and m.get("text"):
+                    said_before.append(re.sub(r"\s+", " ", str(m["text"])).strip()[:140])
+            addressed_rule = (
+                f"- {p_name} said this TO {a_label}. {a_label} is the one who answers; the others only listen.\n"
+                f"- {a_label} answers what {p_name} actually said: its question, its topic or its claim. "
+                f"Never just greet or welcome them.\n"
+            )
+            if said_before:
+                addressed_rule += (
+                    f"- {a_label} already said to {p_name}: "
+                    + " | ".join(f"\"{s}\"" for s in said_before[-3:])
+                    + ". Do not repeat or reword any of it; move the conversation on.\n"
+                )
+            who_answers = f"- Write {a_label}'s answer.\n"
+            none_rule = ""
+        else:
+            addressed_rule = ""
+            who_answers = f"- Determine if ANY of these nearby characters would react, chime in, answer, or acknowledge what {p_name} said aloud.\n"
+            none_rule = f"- If nobody would realistically respond (e.g. all nearby NPCs are completely preoccupied or distant), output strictly: NONE\n"
+
+        # What the people here know: the place's lore (who lives and works here, where) and who else is
+        # around. 2026-12-07: asked where Confessor Cromwell was, Jericho said "He ain't around here" in
+        # Megaton, because this prompt carried no lore and listed only the four nearest people.
+        from sentient_core import lore as _lore
+        try:
+            lore_lines = _lore.select_lore_snippets(
+                cell=str(active_cell or ""), prompt_text=speech_text, max_entries=4, max_chars=900,
+            )
+        except Exception as e_lore:
+            print(f"[AI CORE WARNING] Lore lookup for a spoken reply failed: {e_lore}")
+            lore_lines = []
+        listed = {str(c["id"]).lower() for c in eval_candidates}
+        also_here = []
+        for ent in nearby_entities or []:
+            if not isinstance(ent, dict) or _entity_is_dead(ent):
+                continue
+            e_id = str(ent.get("id") or "").strip()
+            e_name = str(ent.get("name") or "").strip()
+            if not e_id or not e_name or e_id.lower() in listed or e_id.lower() == "player" or e_name.lower() == p_name.lower():
+                continue
+            try:
+                e_dist = int(float(ent.get("distance", 0)))
+            except Exception:
+                e_dist = 0
+            also_here.append(f"{e_name} (~{e_dist} units away)")
+            if len(also_here) >= 12:
+                break
+        knowledge_block = ""
+        if lore_lines:
+            knowledge_block += "What people here know:\n" + "\n".join(f"- {line}" for line in lore_lines) + "\n\n"
+        if also_here:
+            knowledge_block += f"Also here in {active_cell} right now: " + ", ".join(also_here) + "\n\n"
+        knowledge_rule = (
+            f"- Use what people here know and who is here. If {p_name} asks about a person or place covered above, "
+            f"answer from it (where to find them, what they do). Never claim someone listed as here is not around.\n"
+            if knowledge_block else ""
+        )
+
         eval_prompt = (
             f"You are the Fallout 3 NPC Reaction System in the Capital Wasteland.\n"
             f"Location: {active_cell}\n"
@@ -4370,24 +4759,37 @@ def handle_player_speak(api_key, model_name, world_id, request_data, custom_sys_
             f"\"{speech_text}\"\n\n"
             f"The following characters are nearby within earshot, each with their own personality, goals, and history with {p_name}:\n"
             f"{candidates_str}\n\n"
+            f"{knowledge_block}"
             f"Instructions:\n"
-            f"- Determine if ANY of these nearby characters would react, chime in, answer, or acknowledge what {p_name} said aloud.\n"
+            f"{who_answers}"
             f"{addressed_rule}"
+            f"{knowledge_rule}"
             f"- CRITICAL PERSPECTIVE RULE: You are generating the dialogue of the RESPONDING NPC speaking TO the player '{p_name}'. The responding character is an established local resident speaking from THEIR own persona, trade, and life. They MUST NOT speak as '{p_name}', must NOT call themselves '{p_name}', must NOT act like a visiting explorer, and must speak directly to '{p_name}'!\n"
-            f"- LIVING, RELAXED & EVOLVING CHARACTERS: Characters are living, breathing beings allowed to relax, live, and respond naturally. If a character was treated kindly, given gold/gifts, bartered with, or spoken to respectfully by {p_name}, they MUST respond with warmth, hospitality, friendship, or welcoming camaraderie rather than hostility or paranoid suspicion!\n"
+            f"- LIVING, RELAXED & EVOLVING CHARACTERS: Characters are living, breathing beings allowed to relax, live, and respond naturally. If a character was treated kindly, given gold/gifts, bartered with, or spoken to respectfully by {p_name}, their tone MUST be warm, hospitable, friendly or welcoming rather than hostile or paranoid. Warmth is the tone of the answer, never a replacement for it.\n"
             f"- HUMAN LIMITS & CONVERSATIONAL CURIOSITY: Characters have personal agency and realistic limits. If they've already received plenty of coin or repeated gifts, they politely acknowledge it, suggest relaxing, or steer the conversation to their craft, local gossip, or the history of their establishment.\n"
             f"- GOALS & OCCUPATION: Incorporate their personal goals, trades, or crafts naturally into their responses (e.g. an artisan mentioning their work, a merchant offering friendly advice, a citizen enjoying a moment of rest).\n"
             f"- Only actively hostile enemies, aggressive creatures, or hardened criminals should give cold or aggressive rebukes.\n"
             f"- Tone and lore must follow the authentic Capital Wasteland of Fallout 3.\n"
             f"- Keep the dialogue concise (1-2 spoken sentences max).\n"
-            f"- If nobody would realistically respond (e.g. all nearby NPCs are completely preoccupied or distant), output strictly: NONE\n"
+            f"- MOST IMPORTANT: the reply responds directly to what {p_name} just said, \"{speech_text}\": it answers "
+            f"the question, takes up the topic or reacts to the claim. A greeting, welcome, counter-question or small "
+            f"talk that ignores it is wrong.\n"
+            f"{none_rule}"
             f"- If one character replies, output strictly in this format:\n"
             f"RESPONDING_NPC: <Exact Name of the NPC>\n"
             f"REPLY: <Their spoken dialogue>\n"
         )
 
         try:
-            eval_reply = call_gemini_api(api_key, model_name, eval_prompt, [], max_tokens=150)
+            # Its own user turn: with an empty history the client adds "Greet the player.", which is how
+            # "Welcome to our humble home, traveler" answered a question about the Brotherhood (2026-12-07),
+            # and why the model sometimes replied as an assistant ("Please provide a line of dialogue").
+            reaction_turn = [{
+                "role": "user",
+                "text": f"{p_name} says: \"{speech_text}\"\nWrite the reply now, in the required format.",
+            }]
+            game_ipc.emit_stream_progress("npc_answer", answerer["name"] if answerer else "")
+            eval_reply = call_gemini_api(api_key, model_name, eval_prompt, reaction_turn, max_tokens=150)
             eval_reply = clean_utf8_to_ansi(eval_reply or "").strip()
             
             resp_npc_match = re.search(r'RESPONDING_NPC\s*:\s*(.+)', eval_reply, re.IGNORECASE)
@@ -4412,7 +4814,11 @@ def handle_player_speak(api_key, model_name, world_id, request_data, custom_sys_
                         c["id"].lower() == cand_name.lower()):
                         matched_cand = c
                         break
-                
+                # The answer was written for the person spoken to; a bystander's name on it is a label slip.
+                if answerer and npc_text and matched_cand is not answerer:
+                    print(f"[AI CORE SPOKEN] Answer labelled '{cand_name}'; '{answerer['name']}' was spoken to and answers.")
+                    matched_cand = answerer
+
                 if matched_cand and npc_text:
                     # Save reply to the responding NPC's memory
                     try:
@@ -4454,6 +4860,7 @@ def handle_player_speak(api_key, model_name, world_id, request_data, custom_sys_
                                 "creature" in str(matched_cand.get("type") or "").lower()
                                 or str(matched_cand.get("gender") or "").lower() == "creature"
                             )
+                            game_ipc.emit_stream_progress("voicing_npc", matched_cand["name"])
                             npc_audio_vfs = sentient_voice.generate_npc_speech(
                                 text=npc_text,
                                 npc_name=matched_cand["name"],
@@ -5182,6 +5589,8 @@ def _companion_comment(api_key, model_name, world_id, request, companion, speake
 
 
 def process_request(api_key, model_name, payload):
+    if model_name:
+        _PLAYER_MIND_MODEL["api_key"], _PLAYER_MIND_MODEL["model"] = api_key, model_name
     if isinstance(payload, dict):
         payload = json.dumps(payload, ensure_ascii=False)
     is_interactive = False
@@ -5191,7 +5600,7 @@ def process_request(api_key, model_name, payload):
         req_obj = json.loads(payload) if isinstance(payload, str) else payload
         cmd = req_obj.get("command") if isinstance(req_obj, dict) else None
         is_vision_chat = str(cmd or "").lower() in {"dialogue", "listen_to_conversation", "player_speak", "player_thoughts"}
-        if cmd in ["sync_environment", "record_event", "record_dialogue", "load_game", "quickload", "save_game", "save_checkpoint", "quicksave", "fork", "background_vision", "vision_observation", "radiant_conversation", "ambient_bark", "ping", "test", "shutdown", "cancel_microphone_listen", "play_host_audio", "scene_lines", "scene_cancelled"]:
+        if cmd in NON_INTERACTIVE_COMMANDS:
             is_interactive = False
         else:
             is_interactive = True
@@ -5308,13 +5717,25 @@ def _process_request_impl(api_key, model_name, payload):
     if command == "listen_for_speech":
         try:
             console.feed("Listening...", "quiet", log=False)
+            # The game's HUD follows each step ("Hearing you", "Transcribing"), so a player never wonders
+            # whether the mic caught them.
             audio_path = sentient_voice.listen_for_speech_auto_vad(
                 str(request_data.get("request_id") or "vad"),
                 max_wait_for_speech_seconds=float(request_data.get("timeout") or 12.0),
+                on_speech_start=lambda: game_ipc.emit_stream_progress("hearing"),
             )
             if not audio_path:
-                return json.dumps({"status": "no_speech", "transcript": ""}, ensure_ascii=False)
-            transcript = sentient_voice.transcribe_audio(audio_path)
+                return json.dumps({"status": "no_speech", "reason": "silence", "transcript": ""}, ensure_ascii=False)
+            game_ipc.emit_stream_progress("transcribing")
+            try:
+                transcript = sentient_voice.transcribe_audio(audio_path)
+            except Exception as transcribe_error:
+                if "empty transcript" in str(transcribe_error).lower():
+                    # Speech was heard but no words came out of it: the game says "Didn't catch that".
+                    return json.dumps({"status": "no_speech", "reason": "unclear", "transcript": ""}, ensure_ascii=False)
+                raise
+            if not str(transcript or "").strip():
+                return json.dumps({"status": "no_speech", "reason": "unclear", "transcript": ""}, ensure_ascii=False)
             p_name_sub = str(request_data.get("player_name") or "").strip()
             if not p_name_sub:
                 p_name_sub = load_player_status_from_env_json(world_id)[0]
@@ -5712,7 +6133,11 @@ Immediate Surroundings: {surroundings_str}
 - DO NOT output internal thoughts, internal monologue, or thinking tags!
 - DO NOT output quotes, asterisks, sound effects, or speaker labels. Output ONLY the raw spoken words."""
 
-            player_spoken_reply = call_gemini_api(api_key, model_name, player_gen_prompt, [], max_tokens=75)
+            # A real turn: an empty history makes the client ask the model to "Greet the player." (2026-12-07).
+            player_spoken_reply = call_gemini_api(
+                api_key, model_name, player_gen_prompt,
+                [{"role": "user", "text": f"Write {p_name}'s line to {npc_name} now."}], max_tokens=75,
+            )
             player_spoken_reply = clean_player_speech_text(clean_utf8_to_ansi(player_spoken_reply))
             if not player_spoken_reply:
                 player_spoken_reply = f"What do you make of this place, {npc_name}?"
@@ -5979,6 +6404,8 @@ Immediate Surroundings: {surroundings_str}
             audio_duration = None
             if voice_is_enabled:
                 try:
+                    if idx == 0:  # HUD: "Voicing" while the first line's voice is made
+                        game_ipc.emit_stream_progress("voicing", speaker.name)
                     audio_file = sentient_voice.generate_npc_speech(
                         clean_s,
                         npc_name=speaker.name,
@@ -6442,9 +6869,10 @@ Immediate Surroundings: {surroundings_str}
                 )
 
                 # 2. Player character persistent memory
+                # In player memory the player is "model" (their own words) and everyone else is "user".
                 if is_valid_speech:
-                    save_player_dialogue_memory(world_id, p_name, "user", f"I spoke to {npc_name}: \"{clean_p}\"")
-                save_player_dialogue_memory(world_id, p_name, "model", f"{npc_name} said: \"{clean_r}\"")
+                    save_player_dialogue_memory(world_id, p_name, "model", f"I spoke to {npc_name}: \"{clean_p}\"")
+                save_player_dialogue_memory(world_id, p_name, "user", f"{npc_name} said: \"{clean_r}\"")
             except Exception as bg_err:
                 print(f"[AI CORE ERROR] Background post-process failed: {bg_err}")
                 
@@ -6883,6 +7311,105 @@ def wait_for_autostarted_local_llm(timeout: float = 25.0) -> bool:
     return False
 
 
+# What every part the player depends on is doing (2026-12-07: "an indicator at every part so players are never
+# guessing"). The game reads this file every 2 s for its HUD: "AI voice warming up", "AI model offline", ...
+AI_HEALTH_PATH = os.path.join("Data", "FOSE", "Plugins", "Sentient", "ai_health.json")
+_AI_HEALTH_STARTED = time.monotonic()
+_AI_HEALTH_STARTUP_GRACE = 180.0  # a service still loading in this window is "starting", after it "down"
+
+
+def _probe_local(url, timeout=1.5):
+    with urlopen_local(url, timeout=timeout) as response:
+        body = response.read().decode("utf-8", errors="replace")
+    try:
+        return json.loads(body)
+    except Exception:
+        return body
+
+
+def probe_ai_health():
+    """ready / starting / down / off for the model, NPC voices (XTTS) and speech recognition (Whisper)."""
+    starting_or_down = "starting" if time.monotonic() - _AI_HEALTH_STARTED < _AI_HEALTH_STARTUP_GRACE else "down"
+    health = {}
+    if LLM_CONFIG.get("provider", "gemini") != "local":
+        health["model"] = "ready"  # a cloud model has no cheap probe; a failed call shows on its own request
+    else:
+        base = (LLM_CONFIG.get("local_llm_url") or "").rstrip("/")
+        if base.endswith("/chat/completions"):
+            base = base[: -len("/chat/completions")]
+        try:
+            _probe_local(f"{base}/models", timeout=2.0)
+            health["model"] = "ready"
+        except Exception:
+            loading = _LOCAL_LLM_PROCESS is not None and _LOCAL_LLM_PROCESS.poll() is None
+            health["model"] = "starting" if loading else "down"
+    cfg = getattr(sentient_voice, "_config", None)
+    if cfg is None or not sentient_voice.VOICE_CONFIG.get("enabled", False):
+        health["voice"] = "off"
+    else:
+        try:
+            body = _probe_local(cfg.xtts.service_url.rstrip("/") + "/status")
+            state = str(body.get("status", "")).lower() if isinstance(body, dict) else ""
+            health["voice"] = "ready" if state == "ok" else ("down" if state == "error" else "starting")
+        except Exception:
+            health["voice"] = starting_or_down
+    if cfg is None or not sentient_voice.VOICE_CONFIG.get("mic_enabled", False):
+        health["mic"] = "off"
+    else:
+        try:
+            _probe_local(cfg.whisper.service_url.rstrip("/") + "/")
+            health["mic"] = "ready"
+        except urllib.error.HTTPError:
+            health["mic"] = "ready"  # the server answered; that path is just not a page
+        except Exception:
+            health["mic"] = starting_or_down
+    return health
+
+
+_AI_EVENT = {"id": 0, "text": "", "time": 0}
+_AI_EVENT_LOCK = threading.Lock()
+
+
+def post_ai_event(text):
+    """A one-off note for the game's HUD about background AI work (shown once, when fresh)."""
+    with _AI_EVENT_LOCK:
+        _AI_EVENT["id"] += 1
+        _AI_EVENT["text"] = str(text)[:90]
+        _AI_EVENT["time"] = int(time.time())
+
+
+def write_ai_health(health, path=None):
+    """Atomic write, so the game never reads half a file."""
+    path = path or AI_HEALTH_PATH
+    data = dict(health)
+    data["updated"] = int(time.time())
+    with _AI_EVENT_LOCK:
+        if _AI_EVENT["id"]:
+            data["event_id"] = _AI_EVENT["id"]
+            data["event"] = _AI_EVENT["text"]
+            data["event_time"] = _AI_EVENT["time"]
+    tmp = path + ".tmp"
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(data, fh)
+    os.replace(tmp, path)
+
+
+def ai_health_worker():
+    """Probe every 3 s (cheap local GETs, no model calls) and log each change once."""
+    last = None
+    while not should_shutdown:
+        try:
+            health = probe_ai_health()
+            write_ai_health(health)
+            if health != last:
+                print("[AI HEALTH] " + ", ".join(f"{k}={v}" for k, v in health.items()))
+                last = health
+        except Exception as exc:
+            print(f"[AI HEALTH] probe failed: {exc}")
+        time.sleep(3.0)
+
+
 def report_provider_status():
     """One startup line naming the active provider. For a local server it also checks,
     without generating anything, that the server answers."""
@@ -7018,6 +7545,7 @@ def main():
     except Exception:
         sys.exit(1)
     report_provider_status()
+    threading.Thread(target=ai_health_worker, name="AI-Health", daemon=True).start()
 
     # The provider self-test spends a real model call, so it only runs in verbose mode.
     if verbose:

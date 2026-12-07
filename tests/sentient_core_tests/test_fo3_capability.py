@@ -108,7 +108,8 @@ def test_microphone_ipc_error_returns_to_an_explicit_f7_retry() -> None:
 def test_malformed_ipc_frame_cannot_leave_the_hud_request_stuck() -> None:
     root = Path(__file__).resolve().parents[2]
     controller = (root / "src" / "Fallout3AIChat" / "controller.cpp").read_text(encoding="utf-8")
-    parse_start = controller.index("if (!ParseJson(f.json, v))")
+    # The main request path (HandleFrame); world talk alongside the open mic has its own handler above it.
+    parse_start = controller.index("if (!ParseJson(f.json, v))", controller.index("void HandleFrame("))
     parse_end = controller.index('if (v["status"].Str() == "skipped")', parse_start)
     parse_path = controller[parse_start:parse_end]
 
@@ -146,16 +147,22 @@ def test_player_speak_interrupts_ambient_presentation() -> None:
     assert on_player_speak.index("StopAllLines();") < on_player_speak.index("Begin(Pending::PlayerSpeak")
 
 
-def test_microphone_on_cancels_background_scene_requests_but_not_direct_chat() -> None:
+def test_microphone_on_never_cuts_off_a_scene_and_opens_after_it() -> None:
+    """2026-12-07: F7 while Buck was talking cancelled the overheard scene and threw his second line away.
+    Turning the mic on now lets a running scene finish; the mic opens right after it."""
     root = Path(__file__).resolve().parents[2]
     controller = (root / "src" / "Fallout3AIChat" / "controller.cpp").read_text(encoding="utf-8")
     start = controller.index("void OnMic()")
     end = controller.index("void OnListen()", start)
     on_mic = controller[start:end]
+    turning_on = on_mic[on_mic.index("    // Turning the mic on never cuts anyone off."):]
 
-    assert "Pending::Listen || g_pending == Pending::Radiant || g_pending == Pending::Bark" in on_mic
-    assert "CancelActive();" in on_mic  # IpcCancel, and the AI is told the scene was dropped (2026-12-07)
-    assert "g_pending = Pending::None;" in on_mic
-    assert "g_sceneGroup.clear();" in on_mic
+    scene_guard = turning_on[: turning_on.index("    ActorInfo front;")]
+    assert "IsSceneKind(g_pending) || (!g_targetRef && LinesPlaying())" in scene_guard
+    assert "g_listenAfterReply = true;" in scene_guard and "return;" in scene_guard
+    # Nothing in the turn-on path drops a scene, its lines or listen-in.
+    assert "CancelActive();" not in turning_on
+    assert "StopAllLines();" not in scene_guard
+    assert "g_listenMode = false;" not in scene_guard
     assert "Pending::Dialogue" not in on_mic
     assert "Pending::PlayerSpeak" not in on_mic

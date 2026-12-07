@@ -1,10 +1,28 @@
+Sentient DC 1.1.3
+Fallout 3 1.7.0.3 + FOSE 1.2.2 beta 2 or 1.3
+
+Install steps are in the README in this download.
+
+New
+- A status indicator in the top-right corner shows what the AI is doing at every step: listening, hearing you, understanding what you said, writing a line, voicing it, and who is about to talk. It also says when the AI model, the voices or speech recognition are starting up or not answering.
+- Your character has a memory and personality of their own. Older memories fold into a first-person story, and your character's personality and goals grow from the words you speak.
+- Turning the mic or listen-in on or off tells you what changed.
+
+Fixed
+- NPC conversations and passing remarks no longer stop after the first scene. The live map and the open mic no longer count as you talking.
+- Turning the mic on (F7) while NPCs are talking no longer cuts them off. The mic opens when they finish.
+- When you speak to someone (F10), the person you face answers what you said, instead of a bystander greeting you. They know their town and who else is around, and they don't repeat themselves.
+- Long sentences are voiced as one clip and split only at a natural pause.
+- You only hear NPCs you could really hear. Lines from someone in another location, too far away, or behind a wall or floor are not played or remembered, and only people near you start conversations you overhear. Walking through a door drops a line that hadn't played yet.
+- Each line is spoken by the right NPC, even after you walk away. NPCs held for a scene that the AI gave to other people are let go.
+- Lines never play flat through your speakers when the speaker can't be found.
+- Listen-in no longer switches itself off when you leave a place mid-conversation or when nobody is around.
+- The mic says "Didn't catch that" when it heard you but caught no words. Silence is no longer shown as an error.
+
 Sentient DC 1.1.2
 Fallout 3 1.7.0.3 + FOSE 1.2.2 beta 2 or 1.3
 
-Two downloads, the same mod:
-- One-Click (GitHub Releases): extract and run Install Sentient.cmd. Sentient brings its own official Python 3.12.10.
-- Nexus: no scripts or bundled runtime. Install Python 3.12 from python.org, then run sentient_fallout3_setup.pyw.
-For Mod Organizer 2, run setup once and restart MO2 to load Sentient Startup, then use your usual FOSE entry.
+Install steps are in the README in this download.
 
 New
 - F10 speaks to NPCs. Your character talks to the person you face, or the nearest one in earshot, and they answer. With nobody near, your character says it aloud.

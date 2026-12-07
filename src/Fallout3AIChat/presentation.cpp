@@ -46,6 +46,8 @@ std::deque<Line> g_lines;
 void (*g_lineReporter)(const std::string&, bool) = nullptr;
 std::uint64_t g_lineEndsAt = 0;
 bool g_lineActive = false;
+bool g_lineSilent = false;     // the line now playing has no voice file (subtitle only)
+std::string g_lineSpeaker;     // who is saying the line now playing
 std::uint32_t g_lastSpeaker = 0;
 std::string g_activeSubtitle;
 std::string g_activeStatus;
@@ -58,12 +60,31 @@ void* g_boundRect = nullptr;
 void* g_subTile = nullptr;
 void* g_statusTile = nullptr;
 void* g_iconTile = nullptr;
+void* g_iconLabelTile = nullptr;
+
+// Corner indicator: "icon:<name>" or "icon:<name>|<label>". The icon sits in the top-right corner and the
+// label is drawn right-aligned just left of it, so every AI stage is named, not only drawn.
+std::string StatusIconName(const std::string& status) {
+    if (status.rfind("icon:", 0) != 0) return std::string();
+    const std::size_t bar = status.find('|');
+    return status.substr(5, bar == std::string::npos ? std::string::npos : bar - 5);
+}
+
+std::string StatusIconLabel(const std::string& status) {
+    if (status.rfind("icon:", 0) != 0) return std::string();
+    const std::size_t bar = status.find('|');
+    return bar == std::string::npos ? std::string() : status.substr(bar + 1);
+}
 
 const char* StatusIconFile(const std::string& status) {
-    if (status == "icon:think") return "Interface\\Icons\\Message Icons\\glow_message_vaultboy_thinking.dds";
-    if (status == "icon:mic") return "Interface\\Icons\\Message Icons\\glow_message_vaultboy_surprised.dds";
-    if (status == "icon:listen") return "Interface\\Icons\\Message Icons\\glow_message_vaultboy_ninja.dds";
-    if (status == "icon:talk") return "Interface\\Icons\\Message Icons\\glow_message_vaultboy_very_happy.dds";
+    const std::string name = StatusIconName(status);
+    if (name == "think") return "Interface\\Icons\\Message Icons\\glow_message_vaultboy_thinking.dds";
+    if (name == "mic") return "Interface\\Icons\\Message Icons\\glow_message_vaultboy_surprised.dds";
+    if (name == "listen") return "Interface\\Icons\\Message Icons\\glow_message_vaultboy_ninja.dds";
+    if (name == "talk") return "Interface\\Icons\\Message Icons\\glow_message_vaultboy_very_happy.dds";
+    if (name == "hear") return "Interface\\Icons\\Message Icons\\glow_message_radio_tower.dds";
+    if (name == "error") return "Interface\\Icons\\Message Icons\\glow_message_vaultboy_in_pain.dds";
+    if (name == "wait") return "Interface\\Icons\\Message Icons\\glow_message_vaultboy_neutral.dds";
     return nullptr;
 }
 
@@ -125,7 +146,8 @@ void EnsureOverlayTiles(void* hud, void* rectTile) {
     if (hud == g_boundHud && rectTile == g_boundRect &&
         (!g_subTile || !IsBadReadPtr(g_subTile, 8)) &&
         (!g_statusTile || !IsBadReadPtr(g_statusTile, 8)) &&
-        (!g_iconTile || !IsBadReadPtr(g_iconTile, 8))) {
+        (!g_iconTile || !IsBadReadPtr(g_iconTile, 8)) &&
+        (!g_iconLabelTile || !IsBadReadPtr(g_iconLabelTile, 8))) {
         return;
     }
     g_boundHud = hud;
@@ -133,6 +155,7 @@ void EnsureOverlayTiles(void* hud, void* rectTile) {
     g_subTile = nullptr;
     g_statusTile = nullptr;
     g_iconTile = nullptr;
+    g_iconLabelTile = nullptr;
     if (!hud || !rectTile) return;
 
     float rectWidth = 750.0f;
@@ -180,13 +203,26 @@ void EnsureOverlayTiles(void* hud, void* rectTile) {
             setFloat(icon, nullptr, addr::kTileValueAlpha, 0.0f, true);
             setFloat(icon, nullptr, addr::kTileValueVisible, 0.0f, true);
             g_iconTile = icon;
+            // Right-justified: its X is the text's right edge, just left of the icon.
+            void* label = addTile(hud, nullptr, menuTile, "template_justify_right_text", 0);
+            if (label && !IsBadReadPtr(label, 8)) {
+                setFloat(label, nullptr, addr::kTileValueSystemColor, 1.0f, true);
+                setFloat(label, nullptr, addr::kTileValueX, iconX - 8.0f, true);
+                setFloat(label, nullptr, addr::kTileValueY, 26.0f, true);
+                setFloat(label, nullptr, addr::kTileValueWrapWidth, 520.0f, true);
+                setFloat(label, nullptr, addr::kTileValueBrightness, kHudFullAlpha, true);
+                setFloat(label, nullptr, addr::kTileValueAlpha, 0.0f, true);
+                setFloat(label, nullptr, addr::kTileValueVisible, 0.0f, true);
+                g_iconLabelTile = label;
+            }
         }
-        Log("HUD overlay bound: hud=%p rect=%p sub=%p status=%p icon=%p width=%.0f",
-            hud, rectTile, g_subTile, g_statusTile, g_iconTile, rectWidth);
+        Log("HUD overlay bound: hud=%p rect=%p sub=%p status=%p icon=%p label=%p width=%.0f",
+            hud, rectTile, g_subTile, g_statusTile, g_iconTile, g_iconLabelTile, rectWidth);
     } catch (...) {
         g_subTile = nullptr;
         g_statusTile = nullptr;
         g_iconTile = nullptr;
+        g_iconLabelTile = nullptr;
         Log("HUD overlay template attach failed; falling back to vanilla subtitle text tile");
     }
 }
@@ -265,6 +301,14 @@ void SyncHudOverlay(bool forceClear = false) {
                     setFloat(g_iconTile, nullptr, addr::kTileValueVisible, 0.0f, true);
                     setFloat(g_iconTile, nullptr, addr::kTileValueAlpha, 0.0f, true);
                 }
+                if (g_iconLabelTile && !IsBadReadPtr(g_iconLabelTile, 8)) {
+                    const std::string label = file ? StatusIconLabel(g_activeStatus) : std::string();
+                    const bool labelOn = !label.empty();
+                    setString(g_iconLabelTile, nullptr, addr::kTileValueString, label.c_str(), true);
+                    setFloat(g_iconLabelTile, nullptr, addr::kTileValueVisible, labelOn ? 1.0f : 0.0f, true);
+                    setFloat(g_iconLabelTile, nullptr, addr::kTileValueAlpha, labelOn ? kHudFullAlpha : 0.0f, true);
+                    setFloat(g_iconLabelTile, nullptr, addr::kTileValueBrightness, kHudFullAlpha, true);
+                }
             } else if (!subtitleShown && !iconStatus && textTile && !IsBadReadPtr(textTile, 8)) {
                 // If the second template could not be attached, use the vanilla
                 // subtitle text tile as a status-only fallback. It never replaces
@@ -296,6 +340,11 @@ void SyncHudOverlay(bool forceClear = false) {
             if (g_iconTile && !IsBadReadPtr(g_iconTile, 8)) {
                 setFloat(g_iconTile, nullptr, addr::kTileValueVisible, 0.0f, true);
                 setFloat(g_iconTile, nullptr, addr::kTileValueAlpha, 0.0f, true);
+            }
+            if (g_iconLabelTile && !IsBadReadPtr(g_iconLabelTile, 8)) {
+                setString(g_iconLabelTile, nullptr, addr::kTileValueString, "", true);
+                setFloat(g_iconLabelTile, nullptr, addr::kTileValueVisible, 0.0f, true);
+                setFloat(g_iconLabelTile, nullptr, addr::kTileValueAlpha, 0.0f, true);
             }
             g_lastOverlaySubtitle.clear();
             g_lastOverlayStatus.clear();
@@ -374,6 +423,8 @@ void Begin(const Line& line) {
     }
     if (s.speakerRefId) g_lastSpeaker = s.speakerRefId;
     g_lineEndsAt = NowMs() + static_cast<std::uint64_t>(secs * 1000.0) + 250;
+    g_lineSilent = s.audioFile.empty();
+    g_lineSpeaker = s.speaker;
     g_lineActive = true;
 }
 
@@ -444,6 +495,10 @@ double CurrentLineSecondsLeft() {
 }
 
 std::uint32_t LastSpeakerRefId() { return g_lastSpeaker; }
+
+bool CurrentLineSilent() { return g_lineActive && g_lineSilent; }
+
+std::string CurrentLineSpeaker() { return g_lineActive ? g_lineSpeaker : std::string(); }
 
 std::size_t QueuedLines() { return g_lines.size(); }
 

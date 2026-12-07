@@ -191,7 +191,12 @@ def _pop_sentence(buf: str, max_chars: int) -> tuple[str | None, str]:
 
     if len(ready_region) >= max_chars:
         window = ready_region[:max_chars]
-        cut = max(window.rfind("; "), window.rfind(", "), window.rfind(" "))
+        # A run-on sentence splits at a clause break so each voice clip still sounds whole; a bare space
+        # only when the window has none. 2026-12-07: max(...) with " " always won, so the last space cut
+        # "...share the word of Atom" / "with our flock one Sunday." into two clips.
+        cut = max(window.rfind("; "), window.rfind(", "), window.rfind(": "))
+        if cut < max_chars // 3:
+            cut = window.rfind(" ")
         if cut >= max_chars // 3:
             sentence = " ".join(ready_region[: cut + 1].split())
             rest = ready_region[cut + 1 :] + tail_hold
@@ -204,7 +209,7 @@ def stream_sentences(
     lines: Iterable[bytes],
     on_sentence: Callable[[str], None],
     should_stop: Callable[[], bool] = lambda: False,
-    max_chars: int = 130,
+    max_chars: int = 260,  # whole sentences; the XTTS server splits anything over 220 itself, in one clip
 ) -> str:
     """Stream SSE chunks, emitting clean spoken sentences to ``on_sentence`` as they finish."""
     raw_parts: list[str] = []

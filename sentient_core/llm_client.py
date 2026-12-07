@@ -155,7 +155,7 @@ def call_openai_compatible_api(
                         response,
                         on_sentence,
                         should_stop=should_stop or (lambda: False),
-                        max_chars=130,
+                        max_chars=260,
                     )
                     if not content:
                         print("[AI CORE WARNING] OpenAI/OpenRouter API: Message content is empty!")

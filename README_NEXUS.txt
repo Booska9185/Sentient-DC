@@ -1,20 +1,15 @@
-Sentient DC 1.1.2 - Fallout 3 - INSTALL
+Sentient DC 1.1.3 - Fallout 3 - INSTALL
 =======================================
 
 Talk to anyone in the Capital Wasteland with your voice. NPCs answer out loud in their own voices with lip sync,
 remember what you said, talk to each other, and react to your karma and quests.
-
-TWO DOWNLOADS, THE SAME MOD
----------------------------
-- Sentient DC-1.1.2-One-Click.zip (GitHub Releases): brings its own official Python 3.12.10. Easiest.
-- Sentient DC-1.1.2-Nexus.zip (Nexus Mods): no scripts and no bundled runtime. You install Python yourself.
 
 YOU NEED (install these first)
 ------------------------------
 1. Fallout 3 version 1.7.0.3. The GOG edition is 1.7.0.3. Steam's newer 1.7.0.4 build must be put back to
    1.7.0.3 before any FOSE plugin will load.
 2. FOSE 1.2 beta 2 or 1.3: https://fose.silverlock.org (fose_loader.exe next to Fallout3.exe).
-3. One-Click: nothing else. Nexus: Python 3.12 from https://www.python.org/downloads/ (tick "Add python.exe to PATH").
+3. Python 3.12 from https://www.python.org/downloads/ (tick "Add python.exe to PATH").
 4. A microphone for spoken chat (you can also type to NPCs in the Control Panel's Quick-Chat box).
 5. An AI model. Setup can install LM Studio and download google/gemma-4-12b-qat for you. Or set your own
    Gemini / OpenRouter key in .env or the Control Panel.
@@ -24,7 +19,7 @@ INSTALL
 1. Install this archive with your mod manager (Mod Organizer 2 or Vortex). The FOMOD has no choices: it puts
    Sentient.esp, FOSE\Plugins\Fallout3AIChat.dll and the Capital Wasteland lore files in Data.
    Enable Sentient.esp. No mod manager? Extract the archive into the folder that contains Fallout3.exe.
-2. One-Click: double-click "Install Sentient.cmd". Nexus: double-click "sentient_fallout3_setup.pyw".
+2. Double-click "sentient_fallout3_setup.pyw".
    In Mod Organizer 2, right-click the mod -> Open in Explorer to find it.
    Choose the Fallout 3 folder and press "Install everything". Setup copies Sentient's files into your game
    folder, downloads speech recognition, and opens the voice setup when selected. It can also install LM Studio

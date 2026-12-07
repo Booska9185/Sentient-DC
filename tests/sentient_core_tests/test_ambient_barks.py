@@ -180,7 +180,8 @@ def test_ambient_bark_disabled_busy_and_stream_yield(tmp_path: Path, monkeypatch
     monkeypatch.setattr(daemon, "read_setting", lambda k: "true" if k == "AMBIENT_BARKS_ENABLED" else "")
     monkeypatch.setattr(daemon, "background_should_wait", lambda: True)
     res_busy = json.loads(daemon.process_request("", "google/gemma-4-12b-qat", json.dumps(base_payload)))
-    assert res_busy == {"status": "skipped", "reason": "player_busy"}
+    assert res_busy["status"] == "skipped" and res_busy["reason"] == "player_busy"
+    assert res_busy["retry_after"] >= 1.0  # the game waits this long instead of asking again at once
 
     # 3. Yields immediately on StreamStopped
     monkeypatch.setattr(daemon, "background_should_wait", lambda: False)

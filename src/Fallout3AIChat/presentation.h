@@ -32,6 +32,8 @@ bool LinesPlaying();               // a line is showing/playing or waiting in th
 double CurrentLineSecondsLeft();   // seconds until the current line ends (0 when idle)
 std::size_t QueuedLines();         // lines waiting behind the current one
 std::uint32_t LastSpeakerRefId();
+bool CurrentLineSilent();          // the line now playing has no voice (subtitle only)
+std::string CurrentLineSpeaker();  // who says the line now playing ("" when idle)
 void PresentationTick();           // call every frame
 
 }  // namespace fo3ai

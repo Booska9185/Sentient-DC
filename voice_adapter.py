@@ -13,7 +13,7 @@ import urllib.request
 import uuid
 import wave
 from pathlib import Path
-from typing import Optional
+from typing import Callable, Optional
 
 from voice_core import (
     VoiceConfigurationError,
@@ -718,6 +718,7 @@ def listen_for_speech_auto_vad(
     max_wait_for_speech_seconds: float = 12.0,
     silence_after_speech_seconds: float = 1.15,
     max_utterance_seconds: float = 22.0,
+    on_speech_start: Optional[Callable[[], None]] = None,
 ) -> Optional[str]:
     """Hands-free microphone capture with automatic speech-start and silence-end detection.
 
@@ -847,6 +848,11 @@ def listen_for_speech_auto_vad(
                             recorded_chunks.extend(pre_roll)
                             speech_chunks = len(recorded_chunks)
                             silence_chunks = 0
+                            if on_speech_start is not None:  # the game shows "Hearing you" from here
+                                try:
+                                    on_speech_start()
+                                except Exception:
+                                    pass
                     else:
                         speech_trigger_count = 0
                         if rms < noise_floor * 1.3:

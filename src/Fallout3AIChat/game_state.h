@@ -91,6 +91,11 @@ bool Sneaking(TESObjectREFR* ref);
 bool Talking(TESObjectREFR* ref);
 bool Sleeping(TESObjectREFR* ref);
 bool SameInteriorCell(TESObjectREFR* a, TESObjectREFR* b);
+// Can the player hear someone speaking at a normal voice? Walls and floors block it (2026-12-07). Used both to pick
+// conversations the player can overhear and to decide whether each world-talk line is heard at all.
+enum class Hearing { Heard, TooFar, Blocked, OtherPlace };
+Hearing PlayerHears(TESObjectREFR* who, float range);
+const char* HearingText(Hearing h);
 double GameHour();
 std::string GameTimeText();
 const void* PlayerCellPtr();

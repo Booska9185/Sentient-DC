@@ -28,5 +28,7 @@ void IpcSendLatest(const std::string& tag, const std::string& payload);
 void IpcCancel();
 bool IpcPoll(IpcFrame& out);
 bool IpcPortListening();
+// 1 when the newest connection to the AI succeeded, 0 when it was refused, -1 before any attempt.
+int IpcAiReachable();
 
 }  // namespace fo3ai

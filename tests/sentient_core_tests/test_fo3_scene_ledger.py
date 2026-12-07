@@ -346,7 +346,7 @@ def test_the_plugin_reports_lines_and_dropped_scenes() -> None:
     assert '",\\"line_acks\\":true"' in controller
     assert controller.count("IpcCancel();") == 1  # every cancel goes through CancelActive, which tells the AI
     assert "if (IsSceneKind(g_pending)) SendSceneCancelled(g_requestKey);" in controller
-    assert re.search(r"void OnCellChanged\(\) \{\n    AbandonWorldTalk\(\);", controller)
+    assert re.search(r"void OnCellChanged\(\) \{\n    AbandonWorldTalk\(\"the player left\"\);", controller)
     assert "line.lineKey = s[\"line_key\"].Str();" in controller
     assert controller.count('one.fields["line_key"] = v["line_key"];') == 2
     frame = controller[controller.index("void ControllerFrame() {"):]

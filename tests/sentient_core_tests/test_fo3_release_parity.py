@@ -645,3 +645,18 @@ def test_corpse_and_silent_creature_exclusion_in_main(tmp_path: Path, monkeypatc
         with main.PREGEN_LOCK:
             main.PENDING_PREGEN_QUEUE.clear()
             main.PENDING_PREGEN_QUEUE.extend(saved_queue)
+
+
+def test_nexus_docs_never_point_to_the_one_click() -> None:
+    # 2026-12-07, the user: the Nexus side must not link or point players to the GitHub One-Click bundle.
+    # The One-Click steps live only in README_ONE_CLICK.txt, which ships in the One-Click zip alone.
+    import re
+
+    mention = re.compile(r"(?i)one[- ]click|Install Sentient\.cmd|Play Sentient\.cmd|GitHub Releases|github\.com/Booska9185")
+    for doc in (ROOT / "README_NEXUS.txt", ROOT / "RELEASE_NOTES.txt"):
+        for lineno, line in enumerate(doc.read_text(encoding="utf-8").splitlines(), 1):
+            assert not mention.search(line), f"{doc.name}:{lineno}: {line}"
+    page = ROOT / "release" / "Sentient DC" / "Sentient DC - Nexus page.txt"
+    if page.is_file():
+        text = page.read_text(encoding="utf-8")
+        assert "github.com/Booska9185" not in text and "Install Sentient.cmd" not in text

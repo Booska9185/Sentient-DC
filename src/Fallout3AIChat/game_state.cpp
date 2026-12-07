@@ -1089,6 +1089,50 @@ bool Detects(TESObjectREFR* who, TESObjectREFR* target) {
     if (DistanceTo(who, target) > 650.0f) return false;
     return HasLineOfSight(who, target);
 }
+// --- Hearing (2026-12-07, the user: "if I can't hear it, it shouldn't play" and "walls and floors must be considered").
+// Another cell (through a door) is never heard. Right next to each other, talk carries through a door or thin wall.
+// Indoors a wall or floor is a missing line of sight, checked both ways. Outdoors (no raycasts: they crashed in the
+// terrain code) someone mostly above or below the player, more than a storey away, has a floor between them.
+constexpr float kThroughWallUnits = 250.0f;
+constexpr float kStoryUnits = 200.0f;
+
+const char* HearingText(Hearing h) {
+    switch (h) {
+        case Hearing::Heard: return "heard";
+        case Hearing::TooFar: return "too far";
+        case Hearing::Blocked: return "behind a wall or floor";
+        default: return "in another place";
+    }
+}
+
+bool FloorBetween(float dx, float dy, float dz) {
+    const float up = std::fabs(dz);
+    const float across = std::sqrt(dx * dx + dy * dy);
+    return up > kStoryUnits && across < 2.0f * up;  // a ramp or slope (mostly across) stays open
+}
+
+Hearing PlayerHears(TESObjectREFR* who, float range) {
+    TESObjectREFR* player = Player();
+    if (!who || !player) return Hearing::OtherPlace;
+    try {
+        TESObjectCELL* cw = who->parentCell;
+        TESObjectCELL* cp = player->parentCell;
+        if (!cw || !cp) return Hearing::OtherPlace;
+        if (cw != cp && (!cw->worldSpace || !cp->worldSpace || cw->worldSpace != cp->worldSpace)) return Hearing::OtherPlace;
+        const float d = DistanceTo(who, player);
+        if (d > range) return Hearing::TooFar;
+        if (d <= kThroughWallUnits) return Hearing::Heard;
+        if (SameInteriorCell(who, player)) {
+            // Indoors only: the engine's own check is safe without landscape (see HasLineOfSight).
+            if (Eval(kEvalGetLineOfSight, who, player) != 0.0 || Eval(kEvalGetLineOfSight, player, who) != 0.0) return Hearing::Heard;
+            return Hearing::Blocked;
+        }
+        return FloorBetween(who->posX - player->posX, who->posY - player->posY, who->posZ - player->posZ) ? Hearing::Blocked
+                                                                                                          : Hearing::Heard;
+    } catch (...) {
+        return Hearing::OtherPlace;
+    }
+}
 bool InCombat(TESObjectREFR* ref) { return Eval(kEvalIsInCombat, ref, nullptr) != 0.0; }
 bool WeaponOut(TESObjectREFR* ref) { return Eval(kEvalIsWeaponOut, ref, nullptr) != 0.0; }
 bool Sneaking(TESObjectREFR* ref) { return Eval(kEvalIsSneaking, ref, nullptr) != 0.0; }
