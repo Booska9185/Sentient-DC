@@ -110,6 +110,7 @@ from sentient_core.conversation import (
 )
 from sentient_core.http_local import urlopen_local
 from sentient_core.model_stream import StreamStopped, parse_engine_action_tags, stream_lines, stream_sentences, stream_text
+from sentient_core.scene_ledger import SceneLedger
 from sentient_core.snapshot import gate_addressees, read_scene_authority
 from sentient_core.settings import debug_enabled, read_setting
 from sentient_core import fieldcraft, gameplay
@@ -133,7 +134,7 @@ def _payload_command(payload):
 def ingest_live_payload(payload, engine):
     """Record canonical telemetry while preserving the legacy response path."""
     command = _payload_command(payload)
-    if command == "player_pose":  # live-map telemetry, once a second: never stored as an event
+    if command in ("player_pose", "scene_lines", "scene_cancelled"):  # live-map pose and scene-line reports: plumbing, never stored as events
         return None
     chat_commands = {"dialogue", "listen_to_conversation", "player_speak", "player_thoughts"}
     if command in chat_commands:
@@ -822,6 +823,35 @@ def load_quest_log(world_id):
                 print(f"[AI CORE ERROR] Error reading quest files: {e}")
     return ql
 
+# The plugin sends the whole inventory (no cap). The prompt lists the first items in full, as it always did, and
+# names every remaining item on one compact line, so the NPC knows all of it without the prompt growing much.
+PROMPT_ITEMS_LISTED = {"player": 48, "target": 32}
+
+
+def _inventory_prompt_lines(items, listed):
+    items = [item for item in (items or []) if item]
+    if not items:
+        return ["- Empty"]
+    lines = []
+    for item in items[:listed]:
+        if isinstance(item, dict):
+            line = f"- {item.get('name', 'Unnamed')} x{item.get('count', 1)}"
+            if item.get("id"):
+                line += f" (ID: {item.get('id')})"
+            lines.append(line)
+        else:
+            lines.append(f"- {item}")
+    rest = []
+    for item in items[listed:]:
+        if isinstance(item, dict):
+            rest.append(f"{item.get('name', 'Unnamed')} x{item.get('count', 1)}")
+        else:
+            rest.append(str(item))
+    if rest:
+        lines.append("- Also carrying: " + ", ".join(rest))
+    return lines
+
+
 def _format_factions_list(factions):
     """Format faction entries (FOSE dicts or legacy strings) into clean display text."""
     if not factions:
@@ -1023,20 +1053,7 @@ def format_environment_context(world_id):
         ss.append("- None")
         
     ss.append("\n### Player Inventory")
-    if inv:
-        for item in inv:
-            if isinstance(item, dict):
-                item_name = item.get("name", "Unnamed")
-                item_id = item.get("id")
-                count = item.get("count", 1)
-                inv_str = f"- {item_name} x{count}"
-                if item_id:
-                    inv_str += f" (ID: {item_id})"
-                ss.append(inv_str)
-            else:
-                ss.append(f"- {item}")
-    else:
-        ss.append("- Empty")
+    ss.extend(_inventory_prompt_lines(inv, PROMPT_ITEMS_LISTED["player"]))
         
     target = data.get("target")
     if target and target != "null" and isinstance(target, dict):
@@ -1084,18 +1101,7 @@ def format_environment_context(world_id):
                 ss.append(f"- **Faction**: {t_faction}")
                 
             ss.append("\n### Target Inventory")
-            if t_inv:
-                for item in t_inv:
-                    if isinstance(item, dict):
-                        item_name = item.get("name", "Unnamed")
-                        item_id = item.get("id")
-                        count = item.get("count", 1)
-                        t_inv_str = f"- {item_name} x{count}"
-                        if item_id:
-                            t_inv_str += f" (ID: {item_id})"
-                        ss.append(t_inv_str)
-            else:
-                ss.append("- Empty")
+            ss.extend(_inventory_prompt_lines(t_inv, PROMPT_ITEMS_LISTED["target"]))
                 
     nearby = data.get("nearby_entities", [])
     corpses = [e for e in nearby if "Corpse" in e.get("type", "") or "Dead" in e.get("type", "")]
@@ -1594,6 +1600,11 @@ def background_should_wait():
         return active_interactive_count > 0 or time.monotonic() - last_interactive_end < CONVERSATION_QUIET_SECONDS
 
 _radiant_lock = threading.Lock()
+# A scene reaches the feed and memories only with the lines the game reports it played (2026-12-07):
+# a scene the game dropped (cell change, conversation ended, request replaced) is never recorded.
+SCENE_LEDGER = SceneLedger()
+_LISTEN_SESSION_LOCK = threading.Lock()
+_LISTEN_SESSION_OWNER = {}  # world_id -> token of the newest scene; an older scene must not overwrite its transcript
 _AMBIENT_BARK_COOLDOWN_SECONDS = 120.0
 _ambient_bark_last = {}  # (world_id, npc_id.lower()) -> time.monotonic()
 _ambient_bark_lock = threading.Lock()
@@ -1953,6 +1964,51 @@ PENDING_PREGEN_QUEUE = []      # List of candidate dicts
 PREGEN_IN_FLIGHT = set()       # (world_id, npc_id.lower()) of bios being written right now
 PREGEN_LOCK = threading.Lock()
 PREGEN_EVENT = threading.Event()
+PREGEN_BATCH_SIZE = 5          # bios per model call (each needs ~110 tokens of reply)
+PREGEN_RETRY_AFTER = {}        # (world_id, npc_id.lower()) -> monotonic time before which a failed bio is not asked again
+PREGEN_FAILURES = {}           # (world_id, npc_id.lower()) -> failed attempts in a row
+
+
+def _pregen_token_budget(count):
+    """Reply room for every bio in a batch. 700 tokens for 7 bios cut the JSON off and lost all 7 (2026-12-06)."""
+    return min(2000, 120 + 170 * max(1, int(count)))
+
+
+def _note_pregen_results(w_id, cand_list):
+    """A bio the model did not deliver waits 1, 2, 4 ... (at most 15) minutes before it is asked for again,
+    so a reply that keeps failing cannot hold the model in a loop."""
+    now = time.monotonic()
+    with PREGEN_LOCK:
+        for cand in cand_list:
+            key = (w_id, str(cand.get("id") or "").lower())
+            if key in KNOWN_INITIALIZED_NPCS:
+                PREGEN_FAILURES.pop(key, None)
+                PREGEN_RETRY_AFTER.pop(key, None)
+                continue
+            fails = PREGEN_FAILURES.get(key, 0) + 1
+            PREGEN_FAILURES[key] = fails
+            PREGEN_RETRY_AFTER[key] = now + min(900.0, 60.0 * (2 ** (fails - 1)))
+
+
+def _complete_json_objects(text):
+    """The whole objects at the start of a JSON array whose end was cut off (the reply ran out of tokens)."""
+    start = str(text or "").find("[")
+    if start == -1:
+        return []
+    decoder = json.JSONDecoder()
+    objects, pos, n = [], start + 1, len(text)
+    while pos < n:
+        while pos < n and text[pos] in " \t\r\n,":
+            pos += 1
+        if pos >= n or text[pos] != "{":
+            break
+        try:
+            obj, pos = decoder.raw_decode(text, pos)
+        except ValueError:
+            break
+        if isinstance(obj, dict):
+            objects.append(obj)
+    return objects
 
 def _pregen_key(candidate):
     return (candidate.get("world_id"), str(candidate.get("id", "")).lower())
@@ -2072,6 +2128,8 @@ def discover_and_queue_nearby_entities(world_id, nearby_entities, active_cell):
             if not ent_id or ent_id.lower() in queued_ids:
                 continue
             cache_key = (world_id, ent_id.lower())
+            if PREGEN_RETRY_AFTER.get(cache_key, 0.0) > time.monotonic():
+                continue  # its last bio attempt failed; the model is asked again after a pause
             base_ent_id = ent_id.split("#", 1)[0]
             bio_fingerprint = hashlib.sha256(json.dumps({
                 "name": raw_actor_name,
@@ -2192,6 +2250,9 @@ def _save_pregenerated_bios(w_id, cand_list, raw_json):
                 if dict_items:
                     parsed_array = dict_items
     if not isinstance(parsed_array, list):
+        # A reply cut off mid-array still holds whole bios before the cut.
+        parsed_array = _complete_json_objects(raw_json)
+    if not parsed_array:
         return 0
     db = open_db(w_id)
     if not db:
@@ -2264,7 +2325,7 @@ def batch_pregen_worker(api_key, default_model, lightweight_model):
 
             # Up to 10 candidates per call, grouped by world
             by_world = {}
-            for c in _take_pregen_batch(10):
+            for c in _take_pregen_batch(PREGEN_BATCH_SIZE):
                 by_world.setdefault(c["world_id"], []).append(c)
 
             for w_id, cand_list in by_world.items():
@@ -2278,7 +2339,7 @@ def batch_pregen_worker(api_key, default_model, lightweight_model):
                         api_key=api_key,
                         model=lightweight_model or default_model,
                         prompt=build_batch_personality_init_prompt(cand_list),
-                        max_tokens=700,
+                        max_tokens=_pregen_token_budget(len(cand_list)),
                         system_instruction="You are the Wasteland Master Mind personality engine. Output strictly a JSON array.",
                         response_mime_type="application/json",
                         should_stop=background_should_wait,
@@ -2288,6 +2349,8 @@ def batch_pregen_worker(api_key, default_model, lightweight_model):
                     stopped = True
                 finally:
                     _release_pregen_batch(cand_list, requeue=stopped)
+                if not stopped:
+                    _note_pregen_results(w_id, cand_list)
                 seconds = time.perf_counter() - started
                 if stopped:
                     print(f"[AI CORE PREGEN] Bios for {len(cand_list)} NPC(s): stopped after {seconds:.1f}s for a conversation; back in the queue.")
@@ -2933,6 +2996,9 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
         previous_participants = request_data.get("previous_participants")
 
         listen_mem = load_memory(world_id, "Listen_Session")
+        listen_owner = object()
+        with _LISTEN_SESSION_LOCK:
+            _LISTEN_SESSION_OWNER[world_id] = listen_owner
         initial_perception = _evaluate_listen_player_perception(participants, resolved_request_data, world_id)
         initial_perception = _presence_listen(initial_perception, participants, resolved_request_data)  # npc-engine: smart presence radius
 
@@ -3021,6 +3087,7 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
                 "target_data": dict(bark_actor),
                 "force_immediate": True,
                 "_from_interactive_listen": True,
+                "line_acks": request_data.get("line_acks") is True,
                 "los_to_player": bark_los,
                 "detected_player": bark_det,
                 "distance_to_player": bark_dist,
@@ -3202,6 +3269,12 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
             return json.dumps({"status": "skipped", "reason": "player_busy"})
 
         req_id_base = str(request_data.get("request_id", ""))
+        # The game reports each line it plays or drops; the scene is recorded with the played lines only.
+        scene_key = SCENE_LEDGER.open(req_id_base) if request_data.get("line_acks") is True else ""
+        if scene_key and SCENE_LEDGER.request_cancelled(req_id_base):
+            SCENE_LEDGER.discard(scene_key)
+            print(f"[AI CORE LISTEN] {req_id_base}: the game dropped this scene before it was written.")
+            return json.dumps({"status": "skipped", "reason": "dropped_by_game"})
         tts_on = bool(sentient_voice.VOICE_CONFIG.get("tts_enabled", False))
         streamed_out_lines = []
         last_stream_speaker = [participants[0] if participants else {}]
@@ -3236,6 +3309,8 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
                 "speaker_id": spk_id,
                 "text": line_item["text"],
             }
+            if scene_key:
+                entry["line_key"] = SceneLedger.line_key(scene_key, idx)
             if tts_on and line_item["text"]:
                 try:
                     audio_vfs = sentient_voice.generate_npc_speech(
@@ -3277,6 +3352,8 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
                 idx = len(streamed_out_lines)
                 entry = _synth_line_entry(item, idx)
                 streamed_out_lines.append(entry)
+                if scene_key:
+                    SCENE_LEDGER.emitted(scene_key, idx, entry)
                 game_ipc.emit_stream_sentence(
                     idx,
                     entry["speaker"],
@@ -3284,15 +3361,93 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
                     entry.get("audio_file"),
                     entry.get("audio_duration"),
                     speaker_id=entry.get("speaker_id") or None,
+                    line_key=entry.get("line_key"),
                 )
 
         on_line_cb = _on_listen_line if LLM_CONFIG.get("provider") == "local" else None
+        part_ids = [p.get("id") for p in participants if p.get("id")]
+        part_names = [p.get("name") or p.get("id") for p in participants if p.get("name") or p.get("id")]
+        elapsed_box = [0.0]
+
+        def _record_heard_scene(heard_lines):
+            """Feed, scene transcript and memories get the scene as the player heard it: the played lines only."""
+            heard_lines = [item for item in heard_lines or [] if isinstance(item, dict) and str(item.get("text") or "").strip()]
+            if not heard_lines:
+                return
+            heard = "\n".join(f"{item['speaker']}: {item['text']}" for item in heard_lines)
+            with _LISTEN_SESSION_LOCK:
+                owns_transcript = _LISTEN_SESSION_OWNER.get(world_id) is listen_owner
+            if owns_transcript:
+                listen_mem["short_term"].append({"role": "model", "text": heard})
+                if len(listen_mem["short_term"]) > 12:
+                    listen_mem["short_term"] = listen_mem["short_term"][-12:]
+                save_memory(world_id, "Listen_Session", listen_mem)
+
+            # Fast SQLite memory updates stay synchronous so joining immediately via K/V remembers everything;
+            # slow LLM memory compression runs in the background so playback never stalls.
+            compress_targets = []
+            for p_obj in participants:
+                p_id = p_obj.get("id")
+                p_name = p_obj.get("name") or p_id
+                if p_id:
+                    try:
+                        other_names = [name for name in part_names if name.lower() != str(p_name).lower()]
+                        with_whom = f" with {', '.join(other_names)}" if other_names else ""
+                        npc_mem = load_memory(world_id, p_id)
+                        npc_mem["short_term"].append({"role": "user", "text": f"Conversed{with_whom} in {active_cell} (Overheard discussion):\n{heard}"})
+                        save_memory(world_id, p_id, npc_mem)
+                        compress_targets.append((p_id, p_name, npc_mem))
+                    except Exception as e:
+                        print(f"[AI CORE ERROR] Failed to save conversation log to participant {p_id} memory: {e}")
+
+            if compress_targets:
+                def _bg_compress_participants(targets_copy):
+                    for cid, cname, cmem in targets_copy:
+                        try:
+                            if background_should_wait():
+                                break
+                            handle_compression(api_key, model_name, world_id, cname, cmem, False)
+                            save_memory(world_id, cid, cmem)
+                        except Exception as comp_err:
+                            print(f"[AI CORE WARNING] Background listen compression failed for {cid}: {comp_err}")
+                threading.Thread(target=_bg_compress_participants, args=(compress_targets,), daemon=True).start()
+
+            overhear_text = f"[Overheard {', '.join(part_names)} conversing nearby in {active_cell}]:\n{heard}"
+            distribute_proximity_overhearing(
+                world_id=world_id,
+                nearby_entities=request_data.get("nearby_entities") or [],
+                exclude_ids=part_ids + part_names,
+                dialogue_entry_text=overhear_text,
+                max_dist=1200.0,
+                event_desc=f"{', '.join(part_names)} conversing in {active_cell}"
+            )
+
+            try:
+                p_name_env, _, _, _, _ = load_player_status_from_env_json(world_id)
+            except Exception:
+                p_name_env = "You"
+            save_player_dialogue_memory(world_id, p_name_env, "user", f"[Eavesdropped on {', '.join(part_names)} in {active_cell}]:\n{heard}")
+
+            feed_heading = (
+                f"Nearby ({' & '.join(part_names)}) [{elapsed_box[0]:.1f}s]:"
+                if is_radiant
+                else f"Overheard {' and '.join(part_names)} [{elapsed_box[0]:.1f}s]:"
+            )
+            console.feed(feed_heading, "quiet")
+            for line_item in heard_lines:
+                console.feed(f"  {line_item['speaker']}: {line_item['text']}", "npc")
+
+        def _scene_should_stop():
+            if scene_key and SCENE_LEDGER.request_cancelled(req_id_base):
+                return True  # the game dropped the scene: stop writing it
+            return bool(is_radiant) and background_should_wait()
+
         listen_started = time.perf_counter()
 
         try:
             call_kwargs = {
                 "max_tokens": 550,
-                "should_stop": background_should_wait if is_radiant else None,
+                "should_stop": _scene_should_stop if (is_radiant or scene_key) else None,
             }
             if on_line_cb is not None:
                 call_kwargs["on_line"] = on_line_cb
@@ -3304,16 +3459,30 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
                 **call_kwargs,
             )
         except StreamStopped:
+            elapsed_box[0] = time.perf_counter() - listen_started
+            if scene_key:
+                # Lines already sent may still play; they are recorded once the game reports them.
+                SCENE_LEDGER.finish(scene_key, list(streamed_out_lines), _record_heard_scene)
+                if SCENE_LEDGER.request_cancelled(req_id_base):
+                    print(f"[AI CORE LISTEN] {req_id_base}: the game dropped this scene; stopped writing it.")
+                    return json.dumps({"status": "skipped", "reason": "dropped_by_game"})
             print("[AI CORE RADIANT] Yielded to player conversation.")
             return json.dumps({"status": "skipped", "reason": "yielded_to_player"})
 
         listen_elapsed = time.perf_counter() - listen_started
+        elapsed_box[0] = listen_elapsed
+        if scene_key and SCENE_LEDGER.request_cancelled(req_id_base):
+            SCENE_LEDGER.finish(scene_key, list(streamed_out_lines), _record_heard_scene)
+            print(f"[AI CORE LISTEN] {req_id_base}: the game dropped this scene while it was written.")
+            return json.dumps({"status": "skipped", "reason": "dropped_by_game"})
         reply = clean_utf8_to_ansi(reply)
         if streamed_out_lines:
             out_lines = streamed_out_lines
             reply = "\n".join(f"{item['speaker']}: {item['text']}" for item in out_lines)
         elif not reply:
             if is_radiant:
+                if scene_key:
+                    SCENE_LEDGER.discard(scene_key)
                 return json.dumps({"status": "skipped", "reason": "empty_reply"})
             reply = "*(The voices fade into whispers. You hear nothing.)*"
             out_lines = [{"speaker": (npc_names[0] if npc_names else "Resident"), "speaker_id": (npc_ids[0] if npc_ids else ""), "text": reply}]
@@ -3332,68 +3501,10 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
             reply = "\n".join(f"{item['speaker']}: {item['text']}" for item in lines)
             out_lines = [_synth_line_entry(line_item, idx) for idx, line_item in enumerate(lines)]
 
-        listen_mem["short_term"].append({"role": "model", "text": reply})
-        if len(listen_mem["short_term"]) > 12:
-            listen_mem["short_term"] = listen_mem["short_term"][-12:]
-        save_memory(world_id, "Listen_Session", listen_mem)
-
-        part_ids = [p.get("id") for p in participants if p.get("id")]
-        part_names = [p.get("name") or p.get("id") for p in participants if p.get("name") or p.get("id")]
-
-        # Fast SQLite memory updates stay synchronous so joining immediately via K/V remembers everything;
-        # slow LLM memory compression runs in the background so playback never stalls.
-        compress_targets = []
-        for p_obj in participants:
-            p_id = p_obj.get("id")
-            p_name = p_obj.get("name") or p_id
-            if p_id:
-                try:
-                    other_names = [name for name in part_names if name.lower() != str(p_name).lower()]
-                    with_whom = f" with {', '.join(other_names)}" if other_names else ""
-                    npc_mem = load_memory(world_id, p_id)
-                    npc_mem["short_term"].append({"role": "user", "text": f"Conversed{with_whom} in {active_cell} (Overheard discussion):\n{reply}"})
-                    save_memory(world_id, p_id, npc_mem)
-                    compress_targets.append((p_id, p_name, npc_mem))
-                except Exception as e:
-                    print(f"[AI CORE ERROR] Failed to save conversation log to participant {p_id} memory: {e}")
-
-        if compress_targets:
-            def _bg_compress_participants(targets_copy):
-                for cid, cname, cmem in targets_copy:
-                    try:
-                        if background_should_wait():
-                            break
-                        handle_compression(api_key, model_name, world_id, cname, cmem, False)
-                        save_memory(world_id, cid, cmem)
-                    except Exception as comp_err:
-                        print(f"[AI CORE WARNING] Background listen compression failed for {cid}: {comp_err}")
-            threading.Thread(target=_bg_compress_participants, args=(compress_targets,), daemon=True).start()
-
-        nearby_entities = request_data.get("nearby_entities") or []
-        overhear_text = f"[Overheard {', '.join(part_names)} conversing nearby in {active_cell}]:\n{reply}"
-        distribute_proximity_overhearing(
-            world_id=world_id,
-            nearby_entities=nearby_entities,
-            exclude_ids=part_ids + part_names,
-            dialogue_entry_text=overhear_text,
-            max_dist=1200.0,
-            event_desc=f"{', '.join(part_names)} conversing in {active_cell}"
-        )
-
-        try:
-            p_name_env, _, _, _, _ = load_player_status_from_env_json(world_id)
-        except Exception:
-            p_name_env = "You"
-        save_player_dialogue_memory(world_id, p_name_env, "user", f"[Eavesdropped on {', '.join(part_names)} in {active_cell}]:\n{reply}")
-
-        feed_heading = (
-            f"Nearby ({' & '.join(part_names)}) [{listen_elapsed:.1f}s]:"
-            if is_radiant
-            else f"Overheard {' and '.join(part_names)} [{listen_elapsed:.1f}s]:"
-        )
-        console.feed(feed_heading, "quiet")
-        for line_item in out_lines:
-            console.feed(f"  {line_item['speaker']}: {line_item['text']}", "npc")
+        if scene_key:
+            SCENE_LEDGER.finish(scene_key, out_lines, _record_heard_scene)
+        else:
+            _record_heard_scene(out_lines)
 
         # Each streamed line was already sent to the game. The final payload
         # used to include them again, and the open-mic side channel played
@@ -3795,7 +3906,12 @@ def handle_ambient_bark(api_key, model_name, world_id, request_data):
         )
         sys_prompt = "\n".join(ctx_lines)
 
+        bark_request_id = str(request_data.get("request_id") or "")
+        bark_acks = request_data.get("line_acks") is True
+
         def _bark_should_stop():
+            if bark_acks and SCENE_LEDGER.request_cancelled(bark_request_id):
+                return True  # the game dropped this request
             if force_immediate:
                 with active_interactive_lock:
                     return active_interactive_count >= min_blocking_interactive
@@ -3851,6 +3967,12 @@ def handle_ambient_bark(api_key, model_name, world_id, request_data):
         with _ambient_bark_lock:
             _ambient_bark_last[cooldown_key] = time.monotonic()
 
+        bark_scene = ""
+        if bark_acks:
+            if SCENE_LEDGER.request_cancelled(bark_request_id):
+                return json.dumps({"status": "skipped", "reason": "dropped_by_game"})
+            bark_scene = SCENE_LEDGER.open(bark_request_id)
+
         # Optional cloned voice synthesis
         audio_vfs = None
         audio_duration = None
@@ -3876,26 +3998,33 @@ def handle_ambient_bark(api_key, model_name, world_id, request_data):
             except Exception as v_err:
                 print(f"[AI VOICE WARNING] Ambient bark TTS failed for '{display_name}': {v_err}")
 
-        # Lightweight memory note (capped, deduplicated; no LLM compression or DM pulse)
-        try:
-            note_text = f"[Ambient remark in {active_cell}]: {clean_text}"
-            st_list = npc_mem.setdefault("short_term", [])
-            recent_texts = [
-                (m.get("text", "") if isinstance(m, dict) else str(m)).strip()
-                for m in st_list[-3:]
-            ]
-            if note_text not in recent_texts:
-                st_list.append({"role": "model", "text": note_text})
-                if len(st_list) > 30:
-                    npc_mem["short_term"] = st_list[-30:]
-                save_memory(world_id, npc_id, npc_mem)
-        except Exception as mem_err:
-            print(f"[AI CORE WARNING] Failed to save ambient bark memory note for '{npc_id}': {mem_err}")
+        def _record_heard_bark(heard_lines):
+            """Memory note, delivered social beat and feed line: only once the game has played the remark."""
+            if not heard_lines:
+                return
+            # Lightweight memory note (capped, deduplicated; no LLM compression or DM pulse).
+            # Read the memory again: the player may have talked to this NPC since the remark was written.
+            try:
+                note_mem = load_memory(world_id, npc_id)
+                note_text = f"[Ambient remark in {active_cell}]: {clean_text}"
+                st_list = note_mem.setdefault("short_term", [])
+                recent_texts = [
+                    (m.get("text", "") if isinstance(m, dict) else str(m)).strip()
+                    for m in st_list[-3:]
+                ]
+                if note_text not in recent_texts:
+                    st_list.append({"role": "model", "text": note_text})
+                    if len(st_list) > 30:
+                        note_mem["short_term"] = st_list[-30:]
+                    save_memory(world_id, npc_id, note_mem)
+            except Exception as mem_err:
+                print(f"[AI CORE WARNING] Failed to save ambient bark memory note for '{npc_id}': {mem_err}")
 
-        if social_beat:
-            _npc_mind.safe(mind.delivered_bark, social_id, social_beat[0])
+            if social_beat:
+                _npc_mind.safe(mind.delivered_bark, social_id, social_beat[0])
+            console.feed(f"{display_name}: {clean_text}", "npc", log=False)
+
         print(f"[AI CORE BARK] ({effective_mode}) {display_name} in {active_cell}: {clean_text}")
-        console.feed(f"{display_name}: {clean_text}", "npc", log=False)
 
         res_dict = {
             "done": True,
@@ -3912,6 +4041,12 @@ def handle_ambient_bark(api_key, model_name, world_id, request_data):
             res_dict["audio_file"] = audio_vfs
         if audio_duration:
             res_dict["audio_duration"] = audio_duration
+        heard_bark = [{"speaker": display_name, "text": clean_text}]
+        if bark_scene:
+            res_dict["line_key"] = SceneLedger.line_key(bark_scene, 0)
+            SCENE_LEDGER.finish(bark_scene, heard_bark, _record_heard_bark)
+        else:
+            _record_heard_bark(heard_bark)
         return json.dumps(res_dict, ensure_ascii=False)
     finally:
         _radiant_lock.release()
@@ -5056,7 +5191,7 @@ def process_request(api_key, model_name, payload):
         req_obj = json.loads(payload) if isinstance(payload, str) else payload
         cmd = req_obj.get("command") if isinstance(req_obj, dict) else None
         is_vision_chat = str(cmd or "").lower() in {"dialogue", "listen_to_conversation", "player_speak", "player_thoughts"}
-        if cmd in ["sync_environment", "record_event", "record_dialogue", "load_game", "quickload", "save_game", "save_checkpoint", "quicksave", "fork", "background_vision", "vision_observation", "radiant_conversation", "ambient_bark", "ping", "test", "shutdown", "cancel_microphone_listen", "play_host_audio"]:
+        if cmd in ["sync_environment", "record_event", "record_dialogue", "load_game", "quickload", "save_game", "save_checkpoint", "quicksave", "fork", "background_vision", "vision_observation", "radiant_conversation", "ambient_bark", "ping", "test", "shutdown", "cancel_microphone_listen", "play_host_audio", "scene_lines", "scene_cancelled"]:
             is_interactive = False
         else:
             is_interactive = True
@@ -5136,6 +5271,14 @@ def _process_request_impl(api_key, model_name, payload):
                                       Path(_pose_root) / ".map_seen.json")
         except Exception as pose_err:
             print(f"[AI CORE WARNING] Live map pose not stored: {pose_err}")
+        return json.dumps({"status": "ok"})
+
+    if command == "scene_lines":  # the game played (started) or dropped these scene lines (fire-and-forget)
+        SCENE_LEDGER.report(played=request_data.get("played") or [], dropped=request_data.get("dropped") or [])
+        return json.dumps({"status": "ok"})
+
+    if command == "scene_cancelled":  # the game dropped this scene request: stop writing it, record only what played
+        SCENE_LEDGER.cancel(str(request_data.get("cancel_request_id") or ""))
         return json.dumps({"status": "ok"})
 
     _pd_live = request_data.get("player_data") if isinstance(request_data.get("player_data"), dict) else {}

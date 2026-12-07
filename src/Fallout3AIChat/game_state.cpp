@@ -160,6 +160,22 @@ bool IsCarryableItemType(UInt8 t) {
            t == kFormType_Ammo || t == kFormType_AlchemyItem || t == kFormType_Key || t == kFormType_Note || t == kFormType_Ingredient;
 }
 
+// The item's real category, taken from its form type (the panel shelves by this, never by guessing from the name).
+const char* ItemCategory(UInt8 t) {
+    if (t == kFormType_Weapon) return "weapon";
+    if (t == kFormType_Armor || t == kFormType_Clothing) return "apparel";
+    if (t == kFormType_AlchemyItem || t == kFormType_Ingredient) return "aid";
+    if (t == kFormType_Ammo) return "ammo";
+    if (t == kFormType_Book) return "book";
+    if (t == kFormType_Note) return "note";
+    if (t == kFormType_Key) return "key";
+    return "misc";
+}
+
+// Walk guards only: they stop a corrupt (looping) engine list from hanging the game. They are far above any real
+// inventory, so every item the actor carries is read. They are not a limit on what is sent.
+constexpr int kListWalkGuard = 1 << 20;
+
 std::string BipedSlotName(TESForm* form) {
     if (!form) return "";
     try {
@@ -339,16 +355,17 @@ std::string ActorValuesJson(TESObjectREFR* ref, const ActorValueField* fields, s
     return json + "}";
 }
 
-std::string InventoryJson(const std::vector<InvItem>& items, std::size_t cap) {
+// Every item the actor carries. No cap: the panel shows the whole inventory, and the prompt builders choose
+// how much of it they put in front of the model.
+std::string InventoryJson(const std::vector<InvItem>& items) {
     std::string j = "[";
-    std::size_t written = 0;
+    bool first = true;
     for (const InvItem& it : items) {
-        if (written >= cap) break;
-        if (written) j += ",";
-        ++written;
+        if (!first) j += ",";
+        first = false;
         j += "{\"id\":" + JsonStr(it.id) + ",\"recordId\":" + JsonStr(it.id) + ",\"formId\":" + JsonStr("0x" + FormIdHex(it.formId)) +
-             ",\"name\":" + JsonStr(it.name) + ",\"count\":" + std::to_string(it.count) + ",\"quantity\":" + std::to_string(it.count) +
-             ",\"equipped\":" + (it.equipped ? "true" : "false") + "}";
+             ",\"name\":" + JsonStr(it.name) + ",\"type\":" + JsonStr(it.type) + ",\"count\":" + std::to_string(it.count) +
+             ",\"quantity\":" + std::to_string(it.count) + ",\"equipped\":" + (it.equipped ? "true" : "false") + "}";
     }
     return j + "]";
 }
@@ -607,7 +624,7 @@ std::vector<InvItem> ActorItems(TESObjectREFR* ref) {
         if (base && (base->typeID == kFormType_NPC || base->typeID == kFormType_Creature)) {
             auto* ab = static_cast<TESActorBase*>(base);
             int n = 0;
-            for (auto it = ab->container.formCountList.Begin(); !it.End() && n < 256; ++it, ++n) {
+            for (auto it = ab->container.formCountList.Begin(); !it.End() && n < kListWalkGuard; ++it, ++n) {
                 TESContainer::FormCount* fc = it.Get();
                 if (fc && fc->form && fc->count > 0 && IsCarryableItemType(fc->form->typeID)) baseCounts[fc->form] += fc->count;
             }
@@ -623,6 +640,7 @@ std::vector<InvItem> ActorItems(TESObjectREFR* ref) {
             item.name = name;
             item.count = count;
             item.equipped = equipped;
+            item.type = ItemCategory(form->typeID);
             if (equipped) item.slot = BipedSlotName(form);
             out.push_back(std::move(item));
         };
@@ -630,7 +648,7 @@ std::vector<InvItem> ActorItems(TESObjectREFR* ref) {
             auto* ecc = static_cast<ExtraContainerChanges*>(ex);
             if (ecc->data && ecc->data->objList) {
                 int n = 0;
-                for (auto it = ecc->data->objList->Begin(); !it.End() && n < 512; ++it, ++n) {
+                for (auto it = ecc->data->objList->Begin(); !it.End() && n < kListWalkGuard; ++it, ++n) {
                     ExtraContainerChanges::EntryData* entry = it.Get();
                     if (!entry || !entry->type) continue;
                     visited.insert(entry->type);
@@ -639,7 +657,7 @@ std::vector<InvItem> ActorItems(TESObjectREFR* ref) {
                     bool worn = false;
                     if (entry->extendData) {
                         int k = 0;
-                        for (auto eit = entry->extendData->Begin(); !eit.End() && k < 32; ++eit, ++k) {
+                        for (auto eit = entry->extendData->Begin(); !eit.End() && k < kListWalkGuard; ++eit, ++k) {
                             if (ExtraListHasWorn(eit.Get())) {
                                 worn = true;
                                 break;
@@ -1017,7 +1035,7 @@ std::string PlayerDataJson() {
                 ",\"active_quests\":" + activeQuestsJson;
     }
     return json + ",\"cell\":" + JsonStr(CellName()) + ",\"pose\":" + PlayerPoseJson() + ",\"factions\":" + factionsJson +
-           ",\"equipment\":" + EquipmentJson(items) + ",\"inventory\":" + InventoryJson(items, 48) + "}";
+           ",\"equipment\":" + EquipmentJson(items) + ",\"inventory\":" + InventoryJson(items) + "}";
 }
 
 std::string TargetDataJson(const ActorInfo& actor) {
@@ -1033,7 +1051,7 @@ std::string TargetDataJson(const ActorInfo& actor) {
                     ",\"voice_type\":" + JsonStr(actor.voiceTypeId ? FormIdHex(actor.voiceTypeId) : "") +
                     ",\"stats\":{\"health\":{\"current\":" + Num(actor.health) + "}}" +
                     ",\"isDead\":" + (actor.dead ? "true" : "false") +
-                    ",\"equipment\":" + EquipmentJson(items) + ",\"inventory\":" + InventoryJson(items, 32);
+                    ",\"equipment\":" + EquipmentJson(items) + ",\"inventory\":" + InventoryJson(items);
     if (actor.disposition >= 0) j += ",\"disposition\":" + Num(actor.disposition);
     return j + "}";
 }

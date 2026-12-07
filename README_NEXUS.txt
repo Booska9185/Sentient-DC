@@ -44,7 +44,7 @@ HOTKEYS (change them in the Control Panel; V, E, R, Q, Tab and WASD are never us
 F6   Talk: the NPC you look at (or the nearest one) answers; press again to stop
 F7   Microphone on/off, hands-free
 F8   Listen in on nearby NPC conversations
-F10  Speak your mind: your character says something aloud; nearby NPCs may answer
+F10  Speak to NPCs: your character talks to the NPC you face (or the nearest one), who answers
 Y/N  Accept / decline an NPC's offer or quest
 
 CONTROL PANEL (http://127.0.0.1:50008)

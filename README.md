@@ -60,7 +60,7 @@ See [`README_NEXUS.txt`](README_NEXUS.txt) for complete details and [`RELEASE_NO
 | **`F6`** | Talk: the NPC you look at (or the nearest one) answers; press again to stop |
 | **`F7`** | Microphone on/off, hands-free (never turns itself off) |
 | **`F8`** | Listen in on nearby NPC conversations |
-| **`F10`** | Your character says something aloud; nearby NPCs may answer |
+| **`F10`** | Speak to NPCs: your character talks to the NPC you face (or the nearest one), who answers |
 | **`Y` / `N`** | Accept or decline an NPC's offer or quest |
 
 Change hotkeys, models, creature speech and more in the Control Panel. `V` stays VATS.

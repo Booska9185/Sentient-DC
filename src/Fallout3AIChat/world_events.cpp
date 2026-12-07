@@ -338,6 +338,15 @@ void WorldEventsReset() {
     g_poseActors = "[]";
 }
 
+void WorldEventsPollCell(bool menuMode) {
+    if (menuMode || !Player()) return;
+    try {
+        PollCell();
+    } catch (...) {
+        Log("World event poll faulted");
+    }
+}
+
 void WorldEventsTick(bool menuMode, bool gameFocused) {
     if (!Player()) return;
     std::uint64_t now = NowMs();

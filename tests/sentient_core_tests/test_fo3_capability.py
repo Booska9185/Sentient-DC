@@ -127,7 +127,7 @@ def test_stopping_f8_listen_cancels_late_scene_output() -> None:
     stop_branch = on_listen[on_listen.index("if (g_listenMode)"):on_listen.index("g_listenMode = true;")]
 
     assert "if (g_pending == Pending::Listen)" in stop_branch
-    assert "IpcCancel();" in stop_branch
+    assert "CancelActive();" in stop_branch  # IpcCancel, and the AI is told the scene was dropped (2026-12-07)
     assert "g_pending = Pending::None;" in stop_branch
     assert "g_sceneGroup.clear();" in stop_branch
     assert "StopAllLines();" in stop_branch
@@ -154,7 +154,7 @@ def test_microphone_on_cancels_background_scene_requests_but_not_direct_chat() -
     on_mic = controller[start:end]
 
     assert "Pending::Listen || g_pending == Pending::Radiant || g_pending == Pending::Bark" in on_mic
-    assert "IpcCancel();" in on_mic
+    assert "CancelActive();" in on_mic  # IpcCancel, and the AI is told the scene was dropped (2026-12-07)
     assert "g_pending = Pending::None;" in on_mic
     assert "g_sceneGroup.clear();" in on_mic
     assert "Pending::Dialogue" not in on_mic

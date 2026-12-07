@@ -21,5 +21,6 @@ struct WorldEventSink {
 void WorldEventsInit(const WorldEventSink& sink);
 void WorldEventsReset();   // after a load or new game, so the first poll doesn't report stale changes
 void WorldEventsTick(bool menuMode, bool gameFocused);
+void WorldEventsPollCell(bool menuMode);  // the cell check alone, so a cell change is handled before anything else
 
 }  // namespace fo3ai

@@ -43,6 +43,7 @@ constexpr float kHudStatusAlpha = 235.0f;
 constexpr float kHudStatusYOffset = 80.0f;
 
 std::deque<Line> g_lines;
+void (*g_lineReporter)(const std::string&, bool) = nullptr;
 std::uint64_t g_lineEndsAt = 0;
 bool g_lineActive = false;
 std::uint32_t g_lastSpeaker = 0;
@@ -335,9 +336,14 @@ void PlayFromSpeakers(const std::string& audio) {
         Log("Voice playback: verified WAV accepted by host audio path=%s", path.c_str());
 }
 
+void ReportLine(const LineSpec& s, bool played) {
+    if (g_lineReporter && !s.lineKey.empty()) g_lineReporter(s.lineKey, played);
+}
+
 void Begin(const Line& line) {
     const LineSpec& s = line.spec;
     double secs = s.seconds > 0.2 ? s.seconds : EstimateSeconds(s.text);
+    ReportLine(s, true);
     Log("Begin line: speaker=%s text=%.120s audio=%s ticket=%u state=%d", s.speaker.c_str(), s.text.c_str(),
         s.audioFile.empty() ? "-" : s.audioFile.c_str(), static_cast<unsigned>(line.ticket),
         line.ticket ? static_cast<int>(NpcVoiceState(line.ticket)) : -1);
@@ -393,9 +399,12 @@ void SetHudStatus(const std::string& text) {
     SyncHudOverlay(g_activeSubtitle.empty());
 }
 
+void SetLineReporter(void (*report)(const std::string& lineKey, bool played)) { g_lineReporter = report; }
+
 void QueueLine(const LineSpec& spec) {
     if (spec.text.empty()) {
         Log("Queue line skipped: empty text audio=%s", spec.audioFile.empty() ? "-" : spec.audioFile.c_str());
+        ReportLine(spec, false);
         return;
     }
     Line line;
@@ -418,6 +427,7 @@ void QueueLine(const std::string& speaker, const std::string& text, const std::s
 }
 
 void StopAllLines() {
+    for (const Line& queued : g_lines) ReportLine(queued.spec, false);
     g_lines.clear();
     g_lineActive = false;
     g_activeSubtitle.clear();

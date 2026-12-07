@@ -90,7 +90,11 @@ Pending g_pending = Pending::None;
 std::uint32_t g_sideId = 0;
 Pending g_sideKind = Pending::None;
 bool g_sideStreamed = false;
+bool g_sideAbandoned = false;   // the player left: the world talk still coming in is not played
+std::string g_sideKey;          // the AI's request_id for the world talk request
 std::uint32_t g_requestId = 0;
+std::string g_requestKey;       // the AI's request_id ("fose_N") for the request in flight
+std::vector<std::string> g_playedLineKeys, g_droppedLineKeys;  // reported to the AI once per frame
 bool g_streamedSentences = false;
 bool g_micMode = false;
 bool g_listenAfterReply = false;
@@ -438,13 +442,80 @@ std::string BasePayload(const char* command) {
     static std::uint32_t s_payloadSeq = 0;
     return std::string("{\"command\":") + JsonStr(command) + ",\"request_id\":\"fose_" + std::to_string(++s_payloadSeq) +
            "\",\"engine\":\"fose\",\"world_id\":" + JsonStr(g_worldId) + ",\"player_name\":" + JsonStr(PlayerName()) +
-           ",\"active_cell\":" + JsonStr(CellName()) + ",\"weather\":" + JsonStr(WeatherText()) + ",\"game_time\":" + JsonStr(GameTimeText());
+           ",\"active_cell\":" + JsonStr(CellName()) + ",\"weather\":" + JsonStr(WeatherText()) + ",\"game_time\":" + JsonStr(GameTimeText()) +
+           ",\"line_acks\":true";  // this plugin reports which scene lines it played (scene_lines)
+}
+
+std::string RequestKeyOf(const std::string& payload) {
+    const std::string tag = "\"request_id\":\"";
+    const size_t at = payload.find(tag);
+    if (at == std::string::npos) return {};
+    const size_t from = at + tag.size();
+    const size_t to = payload.find('"', from);
+    return to == std::string::npos ? std::string() : payload.substr(from, to - from);
+}
+
+void ReportLine(const std::string& lineKey, bool played) {
+    if (lineKey.empty()) return;
+    (played ? g_playedLineKeys : g_droppedLineKeys).push_back(lineKey);
+}
+
+std::string KeyList(const std::vector<std::string>& keys) {
+    std::string out = "[";
+    for (size_t i = 0; i < keys.size(); ++i) out += (i ? "," : "") + JsonStr(keys[i]);
+    return out + "]";
+}
+
+// The AI records a scene (feed, memories) only with the lines reported played here.
+void FlushLineReports() {
+    if (g_playedLineKeys.empty() && g_droppedLineKeys.empty()) return;
+    IpcSend("{\"command\":\"scene_lines\",\"engine\":\"fose\",\"world_id\":" + JsonStr(g_worldId) +
+            ",\"played\":" + KeyList(g_playedLineKeys) + ",\"dropped\":" + KeyList(g_droppedLineKeys) + "}");
+    g_playedLineKeys.clear();
+    g_droppedLineKeys.clear();
+}
+
+// A frame the game will not play: its scene lines count as dropped.
+void DropFrameLines(const std::string& json) {
+    if (json.find("line_key") == std::string::npos) return;
+    JsonValue v;
+    if (!ParseJson(json, v)) return;
+    ReportLine(v["line_key"].Str(), false);
+    ReportLine(v["sentence"]["line_key"].Str(), false);
+    for (const JsonValue& s : v["sentences"].items) ReportLine(s["line_key"].Str(), false);
+    for (const JsonValue& s : v["lines"].items) ReportLine(s["line_key"].Str(), false);
+}
+
+void SendSceneCancelled(const std::string& requestKey) {
+    FlushLineReports();
+    if (requestKey.empty()) return;
+    IpcSend("{\"command\":\"scene_cancelled\",\"engine\":\"fose\",\"world_id\":" + JsonStr(g_worldId) +
+            ",\"cancel_request_id\":" + JsonStr(requestKey) + "}");
+}
+
+bool IsSceneKind(Pending kind) { return kind == Pending::Listen || kind == Pending::Radiant || kind == Pending::Bark; }
+
+// Drop the request in flight. The AI is told when it was a scene, so it stops writing it and never records it
+// as heard (2026-12-07: a Megaton scene dropped at a door was still saved to six memories).
+void CancelActive() {
+    if (IsSceneKind(g_pending)) SendSceneCancelled(g_requestKey);
+    else FlushLineReports();
+    IpcCancel();
+}
+
+// The player left (cell change, load): world talk still being written alongside the open mic is not for here.
+void AbandonWorldTalk() {
+    if (!g_sideId || g_sideAbandoned) return;
+    g_sideAbandoned = true;
+    SendSceneCancelled(g_sideKey);
+    Log("World talk req=%u dropped: the player left", g_sideId);
 }
 
 void Begin(Pending kind, const std::string& payload) {
-    IpcCancel();
+    CancelActive();
     g_pending = kind;
     g_streamedSentences = false;
+    g_requestKey = RequestKeyOf(payload);
     g_requestId = IpcRequest(payload);
 }
 
@@ -453,6 +524,8 @@ bool DispatchWorld(Pending kind, const std::string& payload) {
         if (g_sideId) return false;
         g_sideKind = kind;
         g_sideStreamed = false;
+        g_sideAbandoned = false;
+        g_sideKey = RequestKeyOf(payload);
         g_sideId = IpcRequestParallel(payload);
         Log("World talk alongside open mic kind=%d req=%u", static_cast<int>(kind), g_sideId);
         return true;
@@ -654,7 +727,7 @@ void EndConversation(bool quiet, bool touchWorld = true) {
         g_gather = GatherState{};
     }
     if (g_pending == Pending::Mic) IpcSend(BasePayload("cancel_microphone_listen") + "}");
-    IpcCancel();
+    CancelActive();
     StopAllLines();
     g_pending = Pending::None;
     g_targetRef = 0;
@@ -864,7 +937,7 @@ void OnMic() {
         g_micMode = false;
         if (g_pending == Pending::Mic) {
             IpcSend(BasePayload("cancel_microphone_listen") + "}");
-            IpcCancel();
+            CancelActive();
             g_pending = Pending::None;
         }
         return;
@@ -873,7 +946,7 @@ void OnMic() {
     // a direct F6/F10 request intact, but cancel an in-flight overhear,
     // radiant, or bark request before entering hands-free mode.
     if (g_pending == Pending::Listen || g_pending == Pending::Radiant || g_pending == Pending::Bark) {
-        IpcCancel();
+        CancelActive();
         g_pending = Pending::None;
         g_listenMode = false;
         g_streamedSentences = false;
@@ -918,7 +991,7 @@ void OnListen() {
         g_listenWanted = false;
         g_listenMode = false;
         if (g_pending == Pending::Listen) {
-            IpcCancel();
+            CancelActive();
             g_pending = Pending::None;
         }
         g_streamedSentences = false;
@@ -1168,17 +1241,22 @@ void QueueSentence(const JsonValue& s, const std::string& fallbackSpeaker, const
     line.audioFile = s["audio_file"].Str();
     line.seconds = s["audio_duration"].Num();
     line.toPlayer = toPlayer;
+    line.lineKey = s["line_key"].Str();
     if (!line.speaker.empty()) {
         const ActorInfo* who = SpeakerFor(line.speaker, s["speaker_id"].Str(), pool);
         ActorInfo current;
         if (s["invited_companion"].Truthy()) {
             const std::string expected = Lower(s["speaker_id"].Str());
-            if (!who || Lower(FormIdHex(who->refId)) != expected || who->dead || InCombat(who->ref)) return;
+            if (!who || Lower(FormIdHex(who->refId)) != expected || who->dead || InCombat(who->ref)) {
+                ReportLine(line.lineKey, false);
+                return;
+            }
         }
         if (!who && toPlayer && CurrentTarget(current)) who = &current;
         if (who) {
             if (!CanActorSpeak(*who)) {
                 Log("Voice: %s skipped; creature speech is off", who->name.c_str());
+                ReportLine(line.lineKey, false);
                 return;
             }
             line.speakerRefId = who->refId;
@@ -1225,6 +1303,15 @@ void ApplyListenDirectorResult(const JsonValue& v, const std::vector<ActorInfo>&
 }
 
 void HandleWorldFrame(const IpcFrame& f) {
+    if (g_sideAbandoned) {
+        DropFrameLines(f.json);
+        if (f.last) {
+            g_sideId = 0;
+            g_sideStreamed = false;
+            g_sideAbandoned = false;
+        }
+        return;
+    }
     if (!f.error.empty() || f.json.empty()) {
         if (f.last) {
             g_sideId = 0;
@@ -1260,6 +1347,7 @@ void HandleWorldFrame(const IpcFrame& f) {
             one.fields["text"] = v["reply"];
             one.fields["audio_file"] = v["audio_file"];
             one.fields["audio_duration"] = v["audio_duration"];
+            one.fields["line_key"] = v["line_key"];
             QueueSentence(one, speaker, pool, false);
         }
     }
@@ -1277,11 +1365,13 @@ void HandleFrame(const IpcFrame& f) {
     if (f.requestId != g_requestId) {
         Log("IPC diagnostic: stale frame request=%u active=%u; solution=discard stale response and wait for the active request",
             f.requestId, g_requestId);
+        DropFrameLines(f.json);
         return;
     }
     if (g_pending == Pending::None) {
         Log("IPC diagnostic: late frame request=%u arrived after cancellation; solution=discard the frame and keep presentation stopped",
             f.requestId);
+        DropFrameLines(f.json);
         return;
     }
     Pending kind = g_pending;
@@ -1434,6 +1524,7 @@ void HandleFrame(const IpcFrame& f) {
             one.fields["text"] = v["reply"];
             one.fields["audio_file"] = v["audio_file"];
             one.fields["audio_duration"] = v["audio_duration"];
+            one.fields["line_key"] = v["line_key"];
             QueueSentence(one, speaker, pool, conversation);
         }
     }
@@ -1534,7 +1625,7 @@ void PollPendingWebChat() {
     if (text.empty()) return;
     if (g_pending != Pending::None) {
         if (g_pending == Pending::Mic) IpcSend(BasePayload("cancel_microphone_listen") + "}");
-        IpcCancel();
+        CancelActive();
         g_pending = Pending::None;
         g_listenMode = false;
         g_streamedSentences = false;
@@ -1669,6 +1760,7 @@ void SyncEnvironment() {
 }
 
 void OnCellChanged() {
+    AbandonWorldTalk();
     bool keepListen = g_listenMode && !g_targetRef;
     if (g_targetRef || g_listenMode || !g_sceneGroup.empty()) EndConversation(true);
     g_sceneRound = 0;
@@ -1716,6 +1808,7 @@ void ControllerInit(ConsoleRunner runner) {
     LoadConfig();
     AutoLaunchDaemonIfMissing();
     NpcVoiceInit(runner);
+    SetLineReporter(ReportLine);
     WorldEventSink sink;
     sink.record = [](const std::string& text) {
         IpcSend("{\"command\":\"record_event\",\"world_id\":" + JsonStr(g_worldId) + ",\"event\":" + JsonStr(text) + "}");
@@ -1767,6 +1860,7 @@ void SendLoadSnapshot() {
 }
 
 void ControllerFrame() {
+    FlushLineReports();
     const bool micEdge = MicRisingEdge();
     std::uint64_t now = NowMs();
     if (now >= g_nextHeartbeat) {
@@ -1790,9 +1884,11 @@ void ControllerFrame() {
         return;
     }
     RefreshGameplayConfig();
+    bool menu = IsMenuMode();
+    // A new cell ends the scene before a frame or line of the old cell is handled this frame.
+    WorldEventsPollCell(menu);
     IpcFrame f;
     while (IpcPoll(f)) HandleFrame(f);
-    bool menu = IsMenuMode();
     bool focus = GameHasFocus();
     RefreshHudStatus(menu);
     PresentationTick();
@@ -1845,6 +1941,7 @@ std::string ControllerOnSave() {
 void ControllerOnLoad(const std::string& savedCheckpointId) {
     // Called at the START of loading a save: reset our own state only; the snapshot waits for the loading gate.
     Log("Save loading: plugin paused until the world is ready");
+    AbandonWorldTalk();
     EndConversation(true, false);
     WorldEventsReset();
     g_worldReady = false;
@@ -1855,6 +1952,7 @@ void ControllerOnLoad(const std::string& savedCheckpointId) {
 
 void ControllerOnNewGame() {
     Log("New game or save without plugin data: plugin paused until the world is ready");
+    AbandonWorldTalk();
     EndConversation(true, false);
     WorldEventsReset();
     g_worldReady = false;

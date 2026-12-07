@@ -19,8 +19,12 @@ struct LineSpec {
     std::uint32_t speakerRefId = 0;
     std::uint32_t voiceTypeId = 0;
     bool toPlayer = true;          // SayTo the player (conversation) or Say (overheard scenes)
+    std::string lineKey;           // the AI's key for a scene line; reported back when it plays or is dropped
 };
 
+// A scene line is recorded by the AI only once the game says it played: report each key when its line
+// starts (played) or is thrown away unplayed (dropped).
+void SetLineReporter(void (*report)(const std::string& lineKey, bool played));
 void QueueLine(const LineSpec& line);
 void QueueLine(const std::string& speaker, const std::string& text, const std::string& audioFile, double seconds);
 void StopAllLines();

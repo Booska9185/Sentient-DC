@@ -7,6 +7,7 @@ Two downloads, the same mod:
 For Mod Organizer 2, run setup once and restart MO2 to load Sentient Startup, then use your usual FOSE entry.
 
 New
+- F10 speaks to NPCs. Your character talks to the person you face, or the nearest one in earshot, and they answer. With nobody near, your character says it aloud.
 - Interrupt a line with a new player turn or by ending the conversation.
 - Public news can travel when a recorded NPC carries it to another town. Locals can mention it or follow up on their own unfinished tasks.
 - NPCs remember how you speak to them. Familiarity and trust affect how readily they help or share news.
@@ -17,6 +18,11 @@ New
 - Try "I surrender", "I have permission to pass", or "I will pay 10 caps to pass". An eligible opponent can stand down. The game checks your caps before a toll is paid.
 
 Fixed
+- Quitting Fallout 3 no longer crashes the game. Sentient's background threads made every quit end in an error.
+- A conversation the game cuts off, for example when you walk through a door, is no longer saved to memories or the feed. NPCs remember only the lines they actually spoke.
+- NPC bios no longer fail when many people are nearby. Bios are written five at a time, and a reply that gets cut off keeps every bio it finished.
+- The Control Panel's inventory lists every item you carry (it stopped at 48), on the same shelves as your Pip-Boy. Ammo such as .44 rounds no longer shows under Weapons.
+- The Control Panel's Books & Holotapes shelf shows its icon.
 - One person, one memory: an NPC you speak to aloud (F10) now answers under the same name and memory as in group scenes. Generic NPCs such as a Child of Atom no longer show as two different people. Existing saves are merged automatically the first time they load.
 - NPC bios use the NPC's real race, class and location instead of a default "citizen in Megaton".
 - The Children of Atom worship Atom, not "the Lord". Scenes no longer invent factions that are not in Fallout 3.

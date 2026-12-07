@@ -31,8 +31,6 @@ std::deque<Job> g_jobs;
 std::deque<Job> g_sideJobs;
 std::set<std::uint32_t> g_parallelIds;
 std::deque<IpcFrame> g_frames;
-std::thread g_worker;
-std::thread g_sideWorker;
 std::atomic<bool> g_running{false};
 std::atomic<std::uint32_t> g_nextId{1};
 std::atomic<std::uint32_t> g_cancelledBelow{0};  // frames of requests with id <= this are dropped
@@ -159,18 +157,20 @@ void IpcStart() {
     if (g_running.exchange(true)) return;
     WSADATA wsa{};
     WSAStartup(MAKEWORD(2, 2), &wsa);
-    g_worker = std::thread(WorkerMain);
-    g_sideWorker = std::thread(SideMain);
+    // Detached: the workers live as long as the game. They used to sit in global std::thread objects that nothing
+    // joined, so when the game quit, the DLL's global destructors destroyed running threads, and that calls
+    // std::terminate: every quit ended in abort() in this plugin (0xC0000409, subcode 7).
+    std::thread(WorkerMain).detach();
+    std::thread(SideMain).detach();
 }
 
+// Asks the workers to stop. They are detached, so this does not wait for them, and the socket library stays up
+// for a worker still finishing a request.
 void IpcStop() {
     if (!g_running.exchange(false)) return;
     g_wake.notify_all();
     SOCKET s = g_activeSocket.exchange(INVALID_SOCKET);
     if (s != INVALID_SOCKET) closesocket(s);
-    if (g_worker.joinable()) g_worker.join();
-    if (g_sideWorker.joinable()) g_sideWorker.join();
-    WSACleanup();
 }
 
 std::uint32_t IpcRequest(const std::string& payload) {

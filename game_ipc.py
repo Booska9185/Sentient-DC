@@ -48,12 +48,17 @@ def emit_stream_sentence(
     audio_file: str | None = None,
     audio_duration: float | None = None,
     speaker_id: str | None = None,
+    line_key: str | None = None,
 ) -> None:
-    """Forward one completed sentence to the active IPC transport, if streaming."""
+    """Forward one completed sentence to the active IPC transport, if streaming.
+    ``line_key`` is reported back by the game when it plays or drops the line."""
     sink = getattr(_stream_tls, "sink", None)
     if sink is not None:
         try:
-            sink(index, speaker, text, audio_file, audio_duration, speaker_id)
+            if line_key:
+                sink(index, speaker, text, audio_file, audio_duration, speaker_id, line_key=line_key)
+            else:
+                sink(index, speaker, text, audio_file, audio_duration, speaker_id)
         except TypeError:
             try:
                 sink(index, speaker, text, audio_file, audio_duration)
@@ -189,7 +194,7 @@ def handle_socket_connection(conn: socket.socket, addr: tuple, api_key: str, mod
                 is_fire_and_forget = json.loads(payload).get("command") in (
                     "fork", "record_event", "record_dialogue", "sync_environment", "player_pose",
                     "load_game", "quickload", "save_game", "save_checkpoint", "quicksave",
-                    "cancel_microphone_listen", "play_host_audio",
+                    "cancel_microphone_listen", "play_host_audio", "scene_lines", "scene_cancelled",
                 )
             except Exception:
                 pass
@@ -202,6 +207,7 @@ def handle_socket_connection(conn: socket.socket, addr: tuple, api_key: str, mod
                     audio_file: str | None,
                     audio_duration: float | None,
                     speaker_id: str | None = None,
+                    line_key: str | None = None,
                 ) -> None:
                     frame: dict = {
                         "done": False,
@@ -210,6 +216,8 @@ def handle_socket_connection(conn: socket.socket, addr: tuple, api_key: str, mod
                     }
                     if speaker_id:
                         frame["sentence"]["speaker_id"] = speaker_id
+                    if line_key:
+                        frame["sentence"]["line_key"] = line_key
                     if audio_file:
                         frame["sentence"]["audio_file"] = audio_file
                     if audio_duration and audio_duration > 0:
@@ -409,7 +417,7 @@ def _dispatch_openmw_payload(raw_payload: str, r_id: str, log_path: str, api_key
         is_fire_and_forget = cmd_name in (
             "fork", "record_event", "record_dialogue", "sync_environment", "player_pose",
             "load_game", "save_game", "save_checkpoint", "quicksave",
-            "cancel_microphone_listen", "play_host_audio",
+            "cancel_microphone_listen", "play_host_audio", "scene_lines", "scene_cancelled",
         )
     except Exception:
         pass
@@ -457,6 +465,7 @@ def _run_openmw_payload_sync(
         audio_file: str | None,
         audio_duration: float | None,
         speaker_id: str | None = None,
+        line_key: str | None = None,
     ) -> None:
         if not _is_active_openmw_req(r_id):
             return

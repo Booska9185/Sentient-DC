@@ -74,7 +74,6 @@ std::deque<Job> g_jobs;
 std::map<std::uint32_t, SlotState> g_states;
 std::map<std::uint32_t, std::uint32_t> g_ticketSlot;
 std::map<std::uint32_t, Job> g_ticketJobs;
-std::thread g_worker;
 std::atomic<bool> g_running{false};
 
 bool CopyOne(const std::string& from, const std::string& to) {
@@ -341,14 +340,14 @@ bool NativeSpeechLoad(const Job& job, std::uint32_t speakerRefId) {
 void NpcVoiceInit(void (*runLine)(const char*)) {
     g_run = runLine;
     LoadVoiceTypes();
-    if (!g_running.exchange(true)) g_worker = std::thread(WorkerMain);
+    // Detached, like the IPC workers: a running thread left in a global std::thread aborts the game when it quits.
+    if (!g_running.exchange(true)) std::thread(WorkerMain).detach();
     Log("NPC voice: %u voice types known, console %s", static_cast<unsigned>(g_voiceTypeEdid.size()), g_run ? "ok" : "missing");
 }
 
 void NpcVoiceStop() {
     if (!g_running.exchange(false)) return;
     g_wake.notify_all();
-    if (g_worker.joinable()) g_worker.join();
 }
 
 bool NpcVoiceAvailable() {

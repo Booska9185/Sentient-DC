@@ -357,6 +357,26 @@ def test_fo3_page_art_routes_serve_decoded_pngs() -> None:
         server.close()
 
 
+def test_every_game_art_path_in_the_panel_exists() -> None:
+    """The panel hides an image that fails to load, which leaves a blank gap: the Books & holotapes shelf asked for
+    items/books_medicine, a file Fallout 3 does not have (the real one is "items_skill books_medicine"), 2026-12-07."""
+    if not (ROOT / "Data" / "Fallout - Textures.bsa").is_file():
+        pytest.skip("Fallout 3 texture archive is not installed")
+    import re
+    from urllib.parse import unquote
+
+    from sentient_core import game_assets
+
+    html = (ROOT / "sentient_core" / "panel.html").read_text(encoding="utf-8")
+    literal = re.findall(r"UI\(\s*'([^'$`]+)'\s*\)", html) + re.findall(r"'(icons/[^'$`]+)'", html)
+    paths = {"textures\\interface\\" + p.replace("/", "\\") + ".dds" for p in literal if not p.endswith("_")}  # skills_<slug> is built at runtime
+    paths |= {unquote(p).replace("/", "\\") for p in re.findall(r"/asset/raw/(textures/interface/[^'\")\s$`]+\.dds)", html)}
+    assets = game_assets.GameAssets(ROOT)
+    assert len(paths) >= 30
+    missing = sorted(p for p in paths if assets._read_raw(p) is None)
+    assert not missing, missing
+
+
 def test_pipboy_panel_mic_only_surface_keeps_chat_api_and_gameplay_settings(tmp_path: Path) -> None:
     worlds = tmp_path / "Data" / "FOSE" / "Plugins" / "Sentient" / "worlds" / "world_1"
     worlds.mkdir(parents=True)

@@ -724,11 +724,23 @@ const SHELVES = [
   ['Apparel', 'icons/pipboyimages/apparel/appearal_leather_armor', /armor|outfit|suit|helmet|\bhat\b|glasses|goggles|jumpsuit|clothes|dress|robe|fatigues|mask|duster|wear|uniform|gloves|fedora|bonnet|beret|cowl|boots|pip-boy/i],
   ['Aid', 'icons/pipboyimages/items/items_stimpack', /stimpak|med-x|rad-x|radaway|buffout|jet|psycho|mentats|cola|water|beer|whiskey|scotch|vodka|wine|cram|apple|steak|squirrel|sugar bombs|fancy lads|potato|salisbury|pork|dandy|mole rat|brahmin|iguana|blamco|gum drop|quantum|cheese|mirelurk|morphine|fruit|meat|blood pack|ultrajet|antidote|fungus|nuka-cola|food/i],
   ['Ammo', 'icons/pipboyimages/items/items_10mm_rounds', /round|ammo|\bcell\b|microfusion|shell|\bmm\b|caliber|calibur|mini nuke|missile|bb\b|cartridge|\.44|\.32|5\.56|10mm|5mm|railway spike|alien power/i],
-  ['Books & holotapes', 'icons/pipboyimages/items/books_medicine', /book|holotape|note|journal|magazine|manual|guide|letter|tumblers|grognak|duck and cover|nikola|recording|schematic|log/i],
+  ['Books & holotapes', 'icons/pipboyimages/items/items_skill_books', /book|holotape|note|journal|magazine|manual|guide|letter|tumblers|grognak|duck and cover|nikola|recording|schematic|log/i],
   ['Keys', 'icons/pipboyimages/items/item_key', /\bkey\b|password|passcard|keycard|bobby pin/i],
 ];
 let invData = null;
-function shelfOf(it) { const n = String(it.name || it.id || ''); for (const [name, , re] of SHELVES) { if (re.test(n)) return name; } return 'Misc'; }
+// The game sends each item's real category (its form type). Shelve by that; the name rules are only for misc items
+// (bobby pins, pre-war books) and for data from older plugins that sent no type.
+const SHELF_OF_TYPE = { weapon: 'Weapons', apparel: 'Apparel', aid: 'Aid', ammo: 'Ammo', book: 'Books & holotapes', note: 'Books & holotapes', key: 'Keys' };
+const AMMO_NAME = /\brounds?\b|\bshells?\b|\bcells?\b|caliber|mini nukes?|railway spikes?|flamer fuel|charge pack|\bammo\b|power module|^(missile|bb|dart)s?$/i;
+function shelfOf(it) {
+  const n = String(it.name || it.id || '');
+  const t = String(it.type || '').toLowerCase();
+  if (SHELF_OF_TYPE[t]) return SHELF_OF_TYPE[t];
+  if (t === 'misc') { for (const [name, , re] of SHELVES) { if ((name === 'Keys' || name === 'Books & holotapes') && re.test(n)) return name; } return 'Misc'; }
+  if (AMMO_NAME.test(n)) return 'Ammo';  /* ".44 Round, Magnum" must not land on Weapons because of "Magnum" */
+  for (const [name, , re] of SHELVES) { if (re.test(n)) return name; }
+  return 'Misc';
+}
 async function loadInventory() {
   invData = await apiJson('/api/inventory');
   renderInventory();

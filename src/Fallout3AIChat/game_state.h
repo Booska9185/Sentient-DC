@@ -36,6 +36,7 @@ struct InvItem {
     int count = 0;
     bool equipped = false;
     std::string slot;
+    std::string type;  // Pip-Boy category from the form type: weapon, apparel, aid, ammo, book, note, key, misc
 };
 
 struct DialogMenuLine {
