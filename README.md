@@ -15,7 +15,8 @@ to your karma and quests, and can trade, follow, heal, train and stand down. A P
 ## Downloads & Installation
 
 You need **Fallout 3 1.7.0.3** (the GOG edition; Steam's 1.7.0.4 must be put back to 1.7.0.3) and
-**FOSE 1.2 beta 2 or 1.3** (`fose_loader.exe` next to `Fallout3.exe`).
+**FOSE 1.2 beta 2 or 1.3** (`fose_loader.exe` next to `Fallout3.exe`). No DLC is required; all five DLCs are
+supported if you have them.
 
 ### Option 1: Windows One-Click Bundle (Easiest, Python Included)
 1. Download **`Sentient DC-1.1.3-One-Click.zip`** from [**GitHub Releases**](../../releases).

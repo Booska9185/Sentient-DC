@@ -8,6 +8,7 @@ YOU NEED (install these first)
 ------------------------------
 1. Fallout 3 version 1.7.0.3. The GOG edition is 1.7.0.3. Steam's newer 1.7.0.4 build must be put back to
    1.7.0.3 before any FOSE plugin will load.
+   No DLC is required. All five DLCs are supported if you have them.
 2. FOSE 1.2 beta 2 or 1.3: https://fose.silverlock.org (fose_loader.exe next to Fallout3.exe).
 3. Python 3.12 from https://www.python.org/downloads/ (tick "Add python.exe to PATH").
 4. A microphone for spoken chat (you can also type to NPCs in the Control Panel's Quick-Chat box).
