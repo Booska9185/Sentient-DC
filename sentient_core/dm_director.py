@@ -525,6 +525,13 @@ def _merge_actor_telemetry(base: Mapping[str, Any], extra: Mapping[str, Any]) ->
     return merged
 
 
+# NPCs standing together talk to each other; a solo bark is for when nobody is in a group. With a group in earshot
+# a bark is only a rare breather, from a bystander outside every group (the user, 2026-12-07: "it should almost
+# never do ambient barks when NPCs are in groups"). A bark speaker must be in earshot (the plugin's overhear range).
+BARK_BREATHER_CONVERSATIONS = 6
+BARK_MAX_UNITS = 1200.0
+
+
 def _collect_bark_candidates(
     primary_group: Sequence[Mapping[str, Any]],
     valid_groups: Sequence[Sequence[Mapping[str, Any]]],
@@ -533,6 +540,9 @@ def _collect_bark_candidates(
     recent_bark_ids: Sequence[str],
 ) -> list[dict[str, Any]]:
     by_id: dict[str, dict[str, Any]] = {}
+    grouped = {_npc_id_key(p) for g in valid_groups if len(g) >= 2 for p in g}
+    if len(primary_group) >= 2:
+        grouped.update(_npc_id_key(p) for p in primary_group)
 
     def _add_actor(raw: Any) -> None:
         if not _is_valid_listen_actor(raw):
@@ -541,6 +551,10 @@ def _collect_bark_candidates(
         if etype in ("door", "container", "activator", "static", "item", "weapon", "armor", "book"):
             return
         eid = _npc_id_key(raw)
+        if eid in grouped:
+            return  # standing in a group: they talk with the group, not to themselves
+        if BARK_MAX_UNITS < _actor_distance(raw) < 99990.0:
+            return  # out of earshot
         if eid in by_id:
             by_id[eid] = _merge_actor_telemetry(by_id[eid], raw)
         else:
@@ -1043,6 +1057,8 @@ def direct_listen_scene(
     bark_candidates = _collect_bark_candidates(
         primary_group, valid_groups, nearby_entities, current_key, recent_bark_ids
     )
+    if valid_groups and conversations_since_last_bark < BARK_BREATHER_CONVERSATIONS:
+        bark_candidates = []  # a group is in earshot: it talks, nobody barks
     if not valid_groups and not bark_candidates:
         return choose_listen_scene(
             world_id,
@@ -1120,22 +1136,13 @@ def direct_listen_scene(
     elif is_continue:
         briefing.append(f"Scene State: Continuing active [L] listen (Group 0 just completed round {max(1, prior_rounds)}).")
     else:
-        briefing.append("Scene State: Fresh listen start (choose either an engaging group conversation OR a crisp passing remark/private self-mutter depending on what fits the room right now).")
+        briefing.append("Scene State: Fresh listen start (a group in earshot has a conversation; with no group, one NPC makes a crisp passing remark or private self-mutter).")
 
-    if not is_radiant and bark_candidates:
-        has_close_fresh_bark = any(
-            _actor_distance(b) <= 350.0 and _npc_id_key(b) not in recent_bark_ids
-            for b in bark_candidates
+    if not is_radiant and bark_candidates and valid_groups:
+        briefing.append(
+            f"Pacing Signal: {conversations_since_last_bark} group conversations in a row. A bystander outside the groups may make ONE brief "
+            "passing remark ('bark') now if it really fits, but a group conversation is still the default."
         )
-        if conversations_since_last_bark >= 2:
-            briefing.append(
-                f"Pacing Signal: {conversations_since_last_bark} full multi-NPC conversations have played in a row without a solo bark. "
-                "Prefer choosing 'bark' for a sharp passing remark or private self-mutter to keep the room's rhythm varied—unless the current group exchange is mid-climax."
-            )
-        elif conversations_since_last_bark >= 1 and has_close_fresh_bark:
-            briefing.append(
-                "Pacing Signal: A fresh solo NPC is close by (~<=350u). Feel free to pick 'bark' for a brief passing remark or private mutter if that gives better rhythm than another full conversation."
-            )
 
     if transcript_lines and (is_continue or (current_key and current_key == last_group_key)):
         briefing.append("Recent Spoken Transcript (judge momentum vs staleness):\n" + "\n".join(f"  {ln}" for ln in transcript_lines))
@@ -1190,7 +1197,7 @@ def direct_listen_scene(
             bark_lines.append(f"  - npc_id=\"{bid}\" | {bnm} ({bcls}, {bdist_s}, {vis_s}, {fresh_s})" + (f" [{hook}]" if hook else ""))
         briefing.append("\n".join(bark_lines))
 
-    allowed_actions = "continue|switch_group" if is_radiant else "continue|switch_group|bark"
+    allowed_actions = "continue|switch_group|bark" if (not is_radiant and bark_candidates) else "continue|switch_group"
     dm_system = (
         "You are the live AI Dungeon Master directing overheard Fallout 3 scenes for MAXIMUM dialogue quality. "
         "There is NO rigid round limit: if the current conversation still has genuine tension, conflict, secrets, humor, or emotional payoff, "
@@ -1198,10 +1205,11 @@ def direct_listen_scene(
         "If the exchange reached a natural landing/punchline, starts feeling repetitive, or another group has a sharper canon/quest/social spark right now, "
         "choose 'switch_group' with that group_index and give a vivid, specific opening situation grounded in their real lives in the Capital Wasteland. "
         + (
-            "Balance the room's rhythm naturally instead of forcing nonstop full conversations: mix multi-NPC exchanges ('continue' or 'switch_group') with brief solo passing remarks or private self-mutters ('bark' with an exact npc_id). "
-            "Choose 'bark' freely whenever a solo passing remark, guard patrol mutter, or private aside gives better pacing, breaks up consecutive conversations, or no 2+ group exists. "
-            if not is_radiant
-            else "Do NOT choose 'bark' for radiant group scenes. "
+            "NPCs standing together in a group talk to each other: whenever a Candidate NPC Group exists, choose 'continue' or 'switch_group'. "
+            "A solo 'bark' (a brief passing remark or private self-mutter, with an exact npc_id from the eligible list) is for when no 2+ group exists, "
+            "or, rarely, for a bystander outside every group when the Pacing Signal allows it. "
+            if (not is_radiant and bark_candidates)
+            else "Do NOT choose 'bark': play a group conversation. "
         )
         + "Forbid generic weather small talk and filler. "
         f'Return ONLY valid JSON: {{"action":"{allowed_actions}","group_index":0,"npc_id":"","direction":"<1-2 concise sentences under 35 words>"}}'
@@ -1264,6 +1272,10 @@ def direct_listen_scene(
 
     direction = _clip(parsed.get("direction") or parsed.get("dm_beat") or "", 320)
     beat_tag = f"llm:{hashlib.sha1(direction.lower().encode('utf-8')).hexdigest()[:10]}" if direction else ""
+
+    if raw_action == "bark" and valid_groups and (is_radiant or not bark_candidates):
+        print("[AI CORE DM SCENE] bark refused: a group is in earshot, so the group talks")
+        raw_action, direction, beat_tag = "new_scene", "", ""
 
     # Bark decision (never allowed for is_radiant)
     if raw_action == "bark" and not is_radiant and bark_candidates:

@@ -1,10 +1,12 @@
-"""Record a scene only after the game has played it.
+"""Record a scene once the game has said what became of each of its lines.
 
-The AI writes a scene before the game plays it, and the game can still drop it: the player walks
-into another cell, ends the conversation, or a newer request replaces it. A dropped scene must
-never reach the feed or anyone's memory. So every scene line carries a key, the game reports each
-key it played or dropped, and the scene is recorded with the played lines only, once all of its
-lines are accounted for (or after a timeout, for a line the game never reported).
+The AI writes a scene before the game plays it, and the game can still drop it: the player goes
+through a door, ends the conversation, the people in it break up, or a newer request replaces it.
+A line never said must never reach the feed or anyone's memory. So every scene line carries a key,
+and the game reports each key as played (the player heard it), unheard (its NPC said it out of the
+player's earshot: a conversation goes on when the player walks away) or dropped (never said). The
+scene is recorded with the lines said, once all of them are accounted for (or after a timeout, for
+a line the game never reported); a line said out of earshot carries "unheard": True.
 """
 from __future__ import annotations
 
@@ -24,6 +26,7 @@ class _Scene:
     last_activity: float
     lines: dict = field(default_factory=dict)  # index -> line dict
     played: set = field(default_factory=set)
+    unheard: set = field(default_factory=set)
     dropped: set = field(default_factory=set)
     total: int | None = None
     commit: Commit | None = None
@@ -100,7 +103,8 @@ class SceneLedger:
 
     def finish(self, scene_key: str, lines: Iterable[dict], commit: Commit) -> None:
         """The AI is done with the scene: ``lines`` (in order) is everything the game was sent.
-        ``commit(played_lines)`` runs once, with the lines the game played; never when it played none."""
+        ``commit(said_lines)`` runs once, with the lines the game said (in order; one said out of the
+        player's earshot carries ``"unheard": True``); never when it said none."""
         ready = []
         with self._lock:
             scene = self._scenes.get(scene_key)
@@ -119,12 +123,13 @@ class SceneLedger:
             self._scenes.pop(scene_key, None)
 
     # -- the game side --------------------------------------------------------
-    def report(self, played: Iterable[Any] = (), dropped: Iterable[Any] = ()) -> None:
-        """The game played (started) or dropped these line keys."""
+    def report(self, played: Iterable[Any] = (), dropped: Iterable[Any] = (), unheard: Iterable[Any] = ()) -> None:
+        """The game played these line keys where the player heard them, said them out of the player's
+        earshot (unheard), or dropped them unsaid."""
         ready = []
         now = self._clock()
         with self._lock:
-            for keys, bucket in ((played, "played"), (dropped, "dropped")):
+            for keys, bucket in ((played, "played"), (unheard, "unheard"), (dropped, "dropped")):
                 for raw in keys or ():
                     parsed = self._split(raw)
                     if parsed is None:
@@ -132,11 +137,17 @@ class SceneLedger:
                     scene = self._scenes.get(parsed[0])
                     if scene is None:
                         continue
+                    index = parsed[1]
                     if bucket == "played":
-                        scene.played.add(parsed[1])
-                        scene.dropped.discard(parsed[1])
-                    elif parsed[1] not in scene.played:
-                        scene.dropped.add(parsed[1])
+                        scene.played.add(index)
+                        scene.unheard.discard(index)
+                        scene.dropped.discard(index)
+                    elif bucket == "unheard":
+                        if index not in scene.played:
+                            scene.unheard.add(index)
+                            scene.dropped.discard(index)
+                    elif index not in scene.played and index not in scene.unheard:
+                        scene.dropped.add(index)
                     scene.last_activity = now
             ready = self._collect_ready_locked()
         self._run(ready)
@@ -179,26 +190,32 @@ class SceneLedger:
         for key, scene in list(self._scenes.items()):
             if scene.total is None or scene.commit is None:
                 continue
-            accounted = all(i in scene.played or i in scene.dropped for i in range(scene.total))
+            accounted = all(i in scene.played or i in scene.unheard or i in scene.dropped for i in range(scene.total))
             cancelled_out = scene.cancelled_at is not None and now - max(scene.cancelled_at, scene.last_activity) >= self._grace
             timed_out = now - scene.last_activity >= self._settle
             if not (accounted or cancelled_out or timed_out):
                 continue
             self._scenes.pop(key, None)
-            heard = [scene.lines[i] for i in sorted(scene.played) if i in scene.lines]
+            said = [
+                dict(scene.lines[i], unheard=True) if i in scene.unheard else scene.lines[i]
+                for i in sorted(scene.played | scene.unheard)
+                if i in scene.lines
+            ]
             why = "all lines accounted for" if accounted else ("dropped by the game" if cancelled_out else "timed out")
-            ready.append((scene, heard, why))
+            ready.append((scene, said, why))
         return ready
 
     def _run(self, ready: list) -> None:
-        for scene, heard, why in ready:
+        for scene, said, why in ready:
             label = scene.request_id or "scene"
-            if not heard:
-                self._log(f"[SCENE LEDGER] {label}: 0 of {scene.total} line(s) played ({why}); not recorded.")
+            if not said:
+                self._log(f"[SCENE LEDGER] {label}: 0 of {scene.total} line(s) said ({why}); not recorded.")
                 continue
-            self._log(f"[SCENE LEDGER] {label}: {len(heard)} of {scene.total} line(s) played ({why}); recorded.")
+            unheard = sum(1 for line in said if line.get("unheard"))
+            self._log(f"[SCENE LEDGER] {label}: {len(said)} of {scene.total} line(s) said, {len(said) - unheard} heard by "
+                      f"the player ({why}); recorded.")
             try:
-                scene.commit(heard)
+                scene.commit(said)
             except Exception as exc:  # one bad commit must not stop the others
                 self._log(f"[SCENE LEDGER] {label}: recording failed: {exc}")
 

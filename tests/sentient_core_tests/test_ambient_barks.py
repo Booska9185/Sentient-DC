@@ -239,7 +239,7 @@ def test_dm_directed_listen_scene_continue_switch_and_bark(tmp_path: Path, monke
     # 2) Round 2 -> continue downstairs
     # 3) Round 3 -> continue downstairs AGAIN (verifies NO rigid 2-round cap!)
     # 4) Round 4 -> switch_group to upstairs (group_index=1)
-    # 5) Round 5 -> cut to ambient bark on Elone with custom dm_cue
+    # 5) Round 5 -> the model asks for a bark from Elone, who stands in a group: refused, the group talks (2026-12-07)
     dm_replies = iter([
         json.dumps({"action": "continue", "group_index": 0, "npc_id": "", "direction": "Tolvise questions Arrille about unpaid tavern tabs."}),
         json.dumps({"action": "continue", "group_index": 0, "npc_id": "", "direction": "Arrille lowers his voice about Hrisskar's debt."}),
@@ -286,11 +286,10 @@ def test_dm_directed_listen_scene_continue_switch_and_bark(tmp_path: Path, monke
 
     # Round 5 (DM cuts to ambient bark with custom dm_cue!)
     r5 = json.loads(daemon.process_request("", "google/gemma-4-12b-qat", json.dumps({**base_req, "participants": upstairs, "is_continue": "true", "scene_round": 2})))
-    assert r5["bark"] is True
-    assert r5["scene_action"] == "bark"
-    assert r5["scene_round"] == 0
-    assert r5["speaker_id"].lower() == "elone"
-    assert "keeping watch over the stairs" in seen_prompts[-1]
+    assert r5.get("bark") is not True
+    assert r5["scene_action"] in ("new_scene", "continue", "switch_group")
+    assert "elone" in {s.lower() for s in r5["active_speaker_ids"]}
+    assert "keeping watch over the stairs" not in seen_prompts[-1]
 
 
 def test_three_tier_eavesdrop_memory_remembers_recent_sighting_and_clears_on_load(tmp_path: Path, monkeypatch) -> None:
@@ -392,7 +391,8 @@ def test_three_tier_eavesdrop_memory_remembers_recent_sighting_and_clears_on_loa
     assert "STRICT PRIVACY" in dialogue_prompts[-1]
 
 
-def test_dm_pacing_signal_encourages_varied_barks_after_consecutive_conversations(tmp_path: Path, monkeypatch) -> None:
+def test_dm_pacing_allows_only_a_rare_bystander_bark_after_many_group_conversations(tmp_path: Path, monkeypatch) -> None:
+    # The user, 2026-12-07: "it should almost never do ambient barks when NPCs are in groups".
     _isolate_worlds(tmp_path, monkeypatch)
     daemon.dm_director.reset_listen_scene_history()
     world_id = "world_dm_pacing"
@@ -407,41 +407,33 @@ def test_dm_pacing_signal_encourages_varied_barks_after_consecutive_conversation
     }
     captured_briefings: list[str] = []
     captured_systems: list[str] = []
-    decisions = iter([
-        json.dumps({"action": "continue", "group_index": 0, "npc_id": "", "direction": "Discuss ledger totals."}),
-        json.dumps({"action": "continue", "group_index": 0, "npc_id": "", "direction": "Dispute shipping tariffs."}),
-        json.dumps({"action": "bark", "group_index": 0, "npc_id": "fargoth", "direction": "Fargoth grumbles about the guards."}),
-    ])
 
-    def _capture_dm(dm_sys: str, dm_prompt: str) -> str:
+    def _always_bark(dm_sys: str, dm_prompt: str) -> str:
         captured_systems.append(dm_sys)
         captured_briefings.append(dm_prompt)
-        return next(decisions)
+        return json.dumps({"action": "bark", "group_index": 0, "npc_id": "fargoth", "direction": "Fargoth grumbles about the guards."})
 
-    # Conversation 1 -> conversations_since_last_bark becomes 1
-    d1 = daemon.dm_director.direct_listen_scene(
-        world_id, group, llm_call=_capture_dm, candidate_groups=[group], nearby_entities=group + [solo_close],
-        active_cell="Seyda Neen", is_continue=False, scene_round=1, player_can_be_included=True,
-    )
-    assert d1["mode"] == "conversation"
-    assert "ONLY when" not in captured_systems[0]
+    breather = daemon.dm_director.BARK_BREATHER_CONVERSATIONS
+    for turn in range(breather):
+        d = daemon.dm_director.direct_listen_scene(
+            world_id, group, llm_call=_always_bark, candidate_groups=[group], nearby_entities=group + [solo_close],
+            active_cell="Seyda Neen", is_continue=turn > 0, scene_round=turn + 1, player_can_be_included=True,
+        )
+        assert d["mode"] == "conversation", turn
+        assert "Pacing Signal:" not in captured_briefings[-1]
+        assert "Fargoth grumbles" not in d["dm_beat"]
+        assert '"action":"continue|switch_group"' in captured_systems[-1]
+    assert daemon.dm_director._read_listen_state_snapshot(world_id)["conversations_since_last_bark"] == breather
 
-    # Conversation 2 -> sees close-range pacing signal; streak becomes 2
-    d2 = daemon.dm_director.direct_listen_scene(
-        world_id, group, llm_call=_capture_dm, candidate_groups=[group], nearby_entities=group + [solo_close],
-        active_cell="Seyda Neen", is_continue=True, scene_round=2, player_can_be_included=True,
+    # After that many group conversations a bystander outside the group may make one remark; the streak resets.
+    d = daemon.dm_director.direct_listen_scene(
+        world_id, group, llm_call=_always_bark, candidate_groups=[group], nearby_entities=group + [solo_close],
+        active_cell="Seyda Neen", is_continue=True, scene_round=breather + 1, player_can_be_included=True,
     )
-    assert d2["mode"] == "conversation"
-    assert "Pacing Signal:" in captured_briefings[1]
-
-    # Turn 3 -> sees explicit 2-conversation streak pacing signal and cuts to bark, resetting streak to 0
-    d3 = daemon.dm_director.direct_listen_scene(
-        world_id, group, llm_call=_capture_dm, candidate_groups=[group], nearby_entities=group + [solo_close],
-        active_cell="Seyda Neen", is_continue=True, scene_round=3, player_can_be_included=True,
-    )
-    assert d3["mode"] == "bark"
-    assert d3["bark_actor"]["id"] == "fargoth"
-    assert "2 full multi-NPC conversations have played in a row" in captured_briefings[2]
+    assert d["mode"] == "bark"
+    assert d["bark_actor"]["id"] == "fargoth"
+    assert f"{breather} group conversations in a row" in captured_briefings[-1]
+    assert 'npc_id="arrille"' not in captured_briefings[-1]  # people in the group never bark solo
     assert daemon.dm_director._read_listen_state_snapshot(world_id)["conversations_since_last_bark"] == 0
 
 

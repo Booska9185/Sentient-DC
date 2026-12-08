@@ -112,6 +112,25 @@ def test_a_cancel_before_the_scene_opens_is_kept_and_bad_reports_are_ignored() -
     assert ledger.pending() == 0
 
 
+# --- "If I walk away a conversation shouldn't stop" (2026-12-07): a line said out of the player's earshot ---------------
+
+def test_a_line_said_out_of_earshot_is_recorded_as_unheard() -> None:
+    ledger, recorded = _ledger(), []
+    key = ledger.open("scene_50")
+    ledger.finish(key, LINES, recorded.append)
+    ledger.report(played=_keys(key, 0), unheard=_keys(key, 1, 2))  # the player walked away after the first line
+    assert recorded == [[LINES[0], dict(LINES[1], unheard=True), dict(LINES[2], unheard=True)]]
+
+
+def test_a_scene_said_wholly_out_of_earshot_is_still_recorded_and_a_heard_report_wins() -> None:
+    ledger, recorded = _ledger(), []
+    key = ledger.open("scene_51")
+    ledger.finish(key, LINES, recorded.append)
+    ledger.report(unheard=_keys(key, 0))
+    ledger.report(played=_keys(key, 0), dropped=_keys(key, 2), unheard=_keys(key, 1))
+    assert recorded == [[LINES[0], dict(LINES[1], unheard=True)]]
+
+
 # ---------------------------------------------------------------- the daemon
 
 def _isolate(tmp_path: Path, monkeypatch) -> list[str]:
@@ -346,10 +365,37 @@ def test_the_plugin_reports_lines_and_dropped_scenes() -> None:
     assert '",\\"line_acks\\":true"' in controller
     assert controller.count("IpcCancel();") == 1  # every cancel goes through CancelActive, which tells the AI
     assert "if (IsSceneKind(g_pending)) SendSceneCancelled(g_requestKey);" in controller
-    assert re.search(r"void OnCellChanged\(\) \{\n    AbandonWorldTalk\(\"the player left\"\);", controller)
+    cell = controller[controller.index("void OnCellChanged() {"):]
+    assert 'AbandonWorldTalk("the player left");' in cell[: cell.index("\n}\n")]  # a door still leaves the scene
     assert "line.lineKey = s[\"line_key\"].Str();" in controller
     assert controller.count('one.fields["line_key"] = v["line_key"];') == 2
     frame = controller[controller.index("void ControllerFrame() {"):]
     assert frame.index("WorldEventsPollCell(menu);") < frame.index("while (IpcPoll(f)) HandleFrame(f);") < frame.index("PresentationTick();")
-    assert "ReportLine(s, true);" in presentation
-    assert "for (const Line& queued : g_lines) ReportLine(queued.spec, false);" in presentation
+    assert "ReportLine(s, fate);" in presentation
+    assert "for (const Line& queued : g_lines) ReportLine(queued.spec, LineFate::Dropped);" in presentation
+
+
+def test_the_people_in_a_scene_remember_all_of_it_the_player_only_what_they_heard(tmp_path: Path, monkeypatch) -> None:
+    feed = _isolate(tmp_path, monkeypatch)
+    player_memory: list[str] = []
+    monkeypatch.setattr(daemon, "save_player_dialogue_memory", lambda _w, _n, _r, text: player_memory.append(text))
+    world_id = "world_scene"
+    cast = _resolved_cast(world_id)
+    monkeypatch.setattr(daemon, "call_gemini_api", _fake_model(_script(cast)))
+    sent = _streamed(monkeypatch)
+    try:
+        response = json.loads(daemon.handle_listen_to_conversation("", "model", world_id, _scene_request("fose_62")))
+    finally:
+        game_ipc.set_stream_sink(None)
+    assert response["status"] == "ok"
+    keys = [item["line_key"] for item in sent]
+    daemon.SCENE_LEDGER.report(played=keys[:1], unheard=keys[1:])  # the player walked away after the first line
+
+    for person in cast:
+        remembered = json.dumps(daemon.load_memory(world_id, person["id"]))
+        assert "gate-scum" in remembered and "scraps forever" in remembered and "selling out" in remembered
+    assert "selling out" in json.dumps(daemon.load_memory(world_id, "Listen_Session"))  # the next round goes on from it
+    assert len(player_memory) == 1 and "gate-scum" in player_memory[0]
+    assert "scraps forever" not in player_memory[0] and "selling out" not in player_memory[0]
+    assert any("gate-scum" in f for f in feed)
+    assert not any("scraps forever" in f or "selling out" in f for f in feed)

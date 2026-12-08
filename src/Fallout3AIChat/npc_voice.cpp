@@ -264,7 +264,7 @@ bool NativeSpeechLoad(const Job& job, std::uint32_t speakerRefId) {
         Log("NPC voice ERROR: native speech target has no active FO3 high process ref=%08X", speakerRefId);
         return false;
     }
-    NpcVoiceCutDialogue(speakerRefId);
+    if (!UsingFurniture(actor)) NpcVoiceCutDialogue(speakerRefId);
 
     char local[16], runtime[16];
     std::snprintf(local, sizeof(local), "%08X", kLocalInfoBase + job.slot);

@@ -5,7 +5,7 @@ Exact binary format verified against Oblivion's vanilla BSA ``.lip`` archives
 - 12-byte outer header: ``<3I`` = ``(version=1, unpacked_struct_size=24 + 132*N, rle=1)``
 - Zero-RLE payload encoding ``<Ii`` ``(N, offset)`` + ``N x 33 float32``
   (channels ``0..15`` = 16 FaceGen mouth shapes, ``16..32`` = blinks, brows,
-  eye glances, and subtle head motion; trailing zeros stripped per vanilla convention).
+  eye glances, and subtle head motion; every frame written, as in vanilla).
 
 At runtime, ``NeuralLipSync`` automatically loads the locally trained 29,681-track
 PyTorch 1D-CNN (``lip_model.pt``) and 2,000-track vanilla facial gesture bank
@@ -150,9 +150,11 @@ def encode_lip(frames: Sequence[Sequence[float]], *, start_offset: int = 0) -> b
             v = float(row[idx])
             vals[idx] = max(0.0, min(NEURAL_MAX_WEIGHT, v)) if abs(v) >= 0.015 else 0.0
         body.extend(pack_frame(*vals))
-    # Vanilla Oblivion .lip files strip trailing zero bytes prior to zero-RLE.
-    trimmed = bytes(body).rstrip(b"\x00")
-    rle = rle_encode_zeros(trimmed)
+    # Every frame the header counts is written. Trailing zero bytes used to be stripped ("vanilla convention"),
+    # which cut whole silent frames off the end of a line: the engine sizes its buffer from the header and played
+    # leftover memory for them, head pitch/roll/yaw included. Heads jittered and flipped from the moment a line
+    # went quiet until its track ended (head monitor, the user, 2026-12-07). The zero-RLE still packs them small.
+    rle = rle_encode_zeros(bytes(body))
     header = struct.pack("<3I", LIP_VERSION, 24 + 132 * frame_count, 1)
     return header + rle
 

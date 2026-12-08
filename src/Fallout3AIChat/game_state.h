@@ -64,6 +64,8 @@ std::vector<ActorInfo> NearbyActors(float radius, std::size_t limit);
 std::vector<ActorInfo> NearbyCorpses(float radius, std::size_t limit);
 std::vector<InvItem> ActorItems(TESObjectREFR* ref);
 float ActorDistance(TESObjectREFR* a, TESObjectREFR* b);
+bool RefPosition(TESObjectREFR* ref, float& x, float& y, float& z);  // world position; false when unreadable
+bool RefHeadingDegrees(TESObjectREFR* ref, float& degrees);         // rotZ in degrees, as SetAngle Z takes it
 TESObjectREFR* NearestActor(float radius);
 std::string CellName();
 std::string PlayerPoseJson();  // live map: {x,y,z,heading,cell_id,cell_name,interior,world_id,world_name} or null
@@ -81,6 +83,7 @@ std::string WeatherText();
 std::string PlayerDataJson();
 std::string TargetDataJson(const ActorInfo& actor);
 std::string NearbyJson(float radius);
+std::string HeardNearbyJson(float range);
 
 // Engine condition evaluators (the same ones the game's scripts and dialogue conditions use).
 bool HasLineOfSight(TESObjectREFR* from, TESObjectREFR* to);
@@ -90,7 +93,16 @@ bool WeaponOut(TESObjectREFR* ref);
 bool Sneaking(TESObjectREFR* ref);
 bool Talking(TESObjectREFR* ref);
 bool Sleeping(TESObjectREFR* ref);
+bool UsingFurniture(TESObjectREFR* ref);
+bool Restrained(TESObjectREFR* ref);
+bool IsPlayerTeammate(TESObjectREFR* ref);  // GetPlayerTeammate
+bool WithinHeadTurn(TESObjectREFR* from, TESObjectREFR* to);
+bool FacePointAngleDegrees(TESObjectREFR* from, float tx, float ty, float deadzoneCos, float& degOut);
+bool FaceTargetAngleDegrees(TESObjectREFR* from, TESObjectREFR* to, float deadzoneCos, float& degOut);
+bool ClampActorHeadTrack(TESObjectREFR* ref, bool letGo = false);  // letGo: clear every head-track target
+TESObjectREFR* LoadedActorRef(std::uint32_t refId);
 bool SameInteriorCell(TESObjectREFR* a, TESObjectREFR* b);
+bool SamePlace(TESObjectREFR* a, TESObjectREFR* b);  // same interior cell, or outdoors in the same worldspace
 // Can the player hear someone speaking at a normal voice? Walls and floors block it (2026-12-07). Used both to pick
 // conversations the player can overhear and to decide whether each world-talk line is heard at all.
 enum class Hearing { Heard, TooFar, Blocked, OtherPlace };
@@ -99,6 +111,7 @@ const char* HearingText(Hearing h);
 double GameHour();
 std::string GameTimeText();
 const void* PlayerCellPtr();
+const void* PlayerPlacePtr();  // interior cell, or the open world's worldspace (a door changes it); null while loading
 
 // What the crosshair points at, for activation events: "container", "book", "note", "item", "corpse", "actor", "door", "terminal", or "".
 std::string RefKind(TESObjectREFR* ref, std::string& displayName);

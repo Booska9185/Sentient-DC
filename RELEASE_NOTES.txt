@@ -1,3 +1,11 @@
+Sentient DC 1.1.4
+Fallout 3 1.7.0.3 + FOSE 1.2.2 beta 2 or 1.3 (no DLC required; all DLCs supported)
+
+Fixed
+- Nearby NPC conversations now start from real groups. If no group is already together, eligible NPCs walk to one anchor before the AI writes the scene, with a maximum of five participants.
+- A walker who cannot arrive is released cleanly, while furniture users and followers are left alone.
+- The scene is cancelled when its gathered participants split up, so far-away NPCs do not keep talking as if they were together.
+
 Sentient DC 1.1.3
 Fallout 3 1.7.0.3 + FOSE 1.2.2 beta 2 or 1.3 (no DLC required; all DLCs supported)
 

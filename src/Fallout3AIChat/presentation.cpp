@@ -6,6 +6,7 @@
 #include <deque>
 
 #include "common.h"
+#include "controller.h"
 #include "npc_voice.h"
 
 #pragma comment(lib, "winmm.lib")
@@ -25,6 +26,8 @@ struct Line {
     std::uint32_t ticket = 0;
     std::uint64_t queuedAt = 0;
     bool subtitleShown = false;
+    LineFate fate = LineFate::Heard;  // world talk: looked at again every 300 ms while the line waits its turn
+    std::uint64_t fateAt = 0;
 };
 
 // The voice worker waits up to 100s for the daemon's .ogg and .lip. Leaving at 2.2s played the line
@@ -43,7 +46,7 @@ constexpr float kHudStatusAlpha = 235.0f;
 constexpr float kHudStatusYOffset = 80.0f;
 
 std::deque<Line> g_lines;
-void (*g_lineReporter)(const std::string&, bool) = nullptr;
+void (*g_lineReporter)(const std::string&, LineFate) = nullptr;
 std::uint64_t g_lineEndsAt = 0;
 bool g_lineActive = false;
 bool g_lineSilent = false;     // the line now playing has no voice file (subtitle only)
@@ -385,27 +388,30 @@ void PlayFromSpeakers(const std::string& audio) {
         Log("Voice playback: verified WAV accepted by host audio path=%s", path.c_str());
 }
 
-void ReportLine(const LineSpec& s, bool played) {
-    if (g_lineReporter && !s.lineKey.empty()) g_lineReporter(s.lineKey, played);
+void ReportLine(const LineSpec& s, LineFate fate) {
+    if (g_lineReporter && !s.lineKey.empty()) g_lineReporter(s.lineKey, fate);
 }
 
-void Begin(const Line& line) {
+void Begin(const Line& line, LineFate fate) {
     const LineSpec& s = line.spec;
+    const bool heard = fate == LineFate::Heard;
     double secs = s.seconds > 0.2 ? s.seconds : EstimateSeconds(s.text);
-    ReportLine(s, true);
-    Log("Begin line: speaker=%s text=%.120s audio=%s ticket=%u state=%d", s.speaker.c_str(), s.text.c_str(),
+    ReportLine(s, fate);
+    Log("Begin line: speaker=%s text=%.120s audio=%s ticket=%u state=%d%s", s.speaker.c_str(), s.text.c_str(),
         s.audioFile.empty() ? "-" : s.audioFile.c_str(), static_cast<unsigned>(line.ticket),
-        line.ticket ? static_cast<int>(NpcVoiceState(line.ticket)) : -1);
-    if (!line.subtitleShown) ShowSubtitle(s.speaker, s.text);
+        line.ticket ? static_cast<int>(NpcVoiceState(line.ticket)) : -1, heard ? "" : " (out of the player's earshot)");
+    if (!heard) SetHudSubtitle("");  // said where the player cannot hear: the game's 3D sound fades it, no words on screen
+    else if (!line.subtitleShown) ShowSubtitle(s.speaker, s.text);
     if (!s.audioFile.empty()) {
         const int voiceState = line.ticket ? static_cast<int>(NpcVoiceState(line.ticket)) : -1;
         if (kUseVerifiedSpeakerFallback) {
             Log("Playback diagnostic: native FO3 dispatch explicitly bypassed; ticket=%u state=%d; using verified WAV fallback",
                 static_cast<unsigned>(line.ticket), voiceState);
-            PlayFromSpeakers(s.audioFile);
+            if (!s.worldTalk) PlayFromSpeakers(s.audioFile);
         } else {
             bool fromNpc = line.ticket && voiceState == static_cast<int>(SlotState::Ready) &&
                            NpcVoiceSpeak(line.ticket, s.speakerRefId, s.toPlayer);
+            if (fromNpc) BeginLineLook(s.speakerRefId, s.toPlayer, s.sceneRequest);
             Log("Begin line audio route=%s", fromNpc && !kBridgeNativeLipWithVerifiedWav ? "native-only" : "host-wav");
             if (fromNpc && kBridgeNativeLipWithVerifiedWav) {
                 Log("Playback diagnostic: native FO3 lip calls returned; using verified WAV audio bridge ticket=%u",
@@ -418,7 +424,9 @@ void Begin(const Line& line) {
             if (!fromNpc && line.ticket)
                 Log("Playback diagnostic: NPC voice ticket=%u not ready (state=%d); using verified WAV audio bridge",
                     static_cast<unsigned>(line.ticket), voiceState);
-            if (!fromNpc) PlayFromSpeakers(s.audioFile);
+            // World talk is said by its NPC or not at all: a flat desktop WAV would not fade with distance.
+            if (!fromNpc && s.worldTalk) Log("World talk line has no NPC voice; not played through the speakers: %s", s.speaker.c_str());
+            else if (!fromNpc) PlayFromSpeakers(s.audioFile);
         }
     }
     if (s.speakerRefId) g_lastSpeaker = s.speakerRefId;
@@ -450,12 +458,12 @@ void SetHudStatus(const std::string& text) {
     SyncHudOverlay(g_activeSubtitle.empty());
 }
 
-void SetLineReporter(void (*report)(const std::string& lineKey, bool played)) { g_lineReporter = report; }
+void SetLineReporter(void (*report)(const std::string& lineKey, LineFate fate)) { g_lineReporter = report; }
 
 void QueueLine(const LineSpec& spec) {
     if (spec.text.empty()) {
         Log("Queue line skipped: empty text audio=%s", spec.audioFile.empty() ? "-" : spec.audioFile.c_str());
-        ReportLine(spec, false);
+        ReportLine(spec, LineFate::Dropped);
         return;
     }
     Line line;
@@ -477,8 +485,9 @@ void QueueLine(const std::string& speaker, const std::string& text, const std::s
     QueueLine(s);
 }
 
-void StopAllLines() {
-    for (const Line& queued : g_lines) ReportLine(queued.spec, false);
+void StopAllLines(bool touchWorld) {
+    EndLineLook(touchWorld);
+    for (const Line& queued : g_lines) ReportLine(queued.spec, LineFate::Dropped);
     g_lines.clear();
     g_lineActive = false;
     g_activeSubtitle.clear();
@@ -487,6 +496,26 @@ void StopAllLines() {
 }
 
 bool LinesPlaying() { return g_lineActive || !g_lines.empty(); }
+
+// The scene ended (its people broke up, or the player went through a door): its lines still waiting are not said.
+void DropSceneLines(std::uint32_t sceneRequest) {
+    if (!sceneRequest) return;
+    bool shownWaiting = false;
+    for (auto it = g_lines.begin(); it != g_lines.end();) {
+        if (it->spec.sceneRequest != sceneRequest) {
+            ++it;
+            continue;
+        }
+        shownWaiting = shownWaiting || it->subtitleShown;
+        ReportLine(it->spec, LineFate::Dropped);
+        Log("Scene line dropped (the scene ended): %s", it->spec.speaker.c_str());
+        it = g_lines.erase(it);
+    }
+    if (shownWaiting && !g_lineActive) {
+        g_activeSubtitle.clear();
+        SetHudSubtitle("");
+    }
+}
 
 double CurrentLineSecondsLeft() {
     if (!g_lineActive) return 0.0;
@@ -504,11 +533,13 @@ std::size_t QueuedLines() { return g_lines.size(); }
 
 void PresentationTick() {
     if (g_lineActive && NowMs() < g_lineEndsAt) {
+        TickLineLook();
         SyncHudOverlay();
         return;
     }
     const bool ended = g_lineActive;
     g_lineActive = false;
+    if (ended) EndLineLook(true);
     if (g_lines.empty()) {
         if (ended) {
             SetHudSubtitle("");
@@ -518,9 +549,28 @@ void PresentationTick() {
         return;
     }
     Line& next = g_lines.front();
+    const std::uint64_t now = NowMs();
+    // World talk is heard, said out of the player's earshot (a conversation goes on when the player walks away), or
+    // dropped. Once its words are on screen the line is said as heard.
+    if (next.spec.worldTalk && next.spec.speakerRefId && !next.subtitleShown) {
+        if (now >= next.fateAt) {
+            next.fate = WorldLineFate(next.spec.speakerRefId, next.spec.sceneRequest);
+            next.fateAt = now + 300;
+        }
+        if (next.fate == LineFate::Dropped) {
+            ReportLine(next.spec, LineFate::Dropped);
+            g_lines.pop_front();
+            SetHudSubtitle("");
+            return;
+        }
+        if (next.fate == LineFate::Waiting) {  // its NPC is still walking over to the others
+            SyncHudOverlay();
+            return;
+        }
+    }
     // The mouth file can still be encoding. Show the words now; start Say only after the pair is stable.
-    if (next.ticket && NpcVoiceState(next.ticket) == SlotState::Pending && NowMs() - next.queuedAt < kMaxVoiceWaitMs) {
-        if (!next.subtitleShown) {
+    if (next.ticket && NpcVoiceState(next.ticket) == SlotState::Pending && now - next.queuedAt < kMaxVoiceWaitMs) {
+        if (!next.subtitleShown && next.fate == LineFate::Heard) {
             Log("Presentation waiting for voice ticket=%u; showing subtitle while pending", static_cast<unsigned>(next.ticket));
             ShowSubtitle(next.spec.speaker, next.spec.text);
             next.subtitleShown = true;
@@ -534,7 +584,7 @@ void PresentationTick() {
             static_cast<unsigned>(next.ticket));
     Line line = next;
     g_lines.pop_front();
-    Begin(line);
+    Begin(line, line.subtitleShown ? LineFate::Heard : line.fate);
 }
 
 }  // namespace fo3ai

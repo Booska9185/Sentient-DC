@@ -1142,7 +1142,10 @@ LISTEN_MULTI_RULES: Tuple[str, ...] = (
     "or someone who is listed. Do not invent gangs, heists, shipments, tunnels, or conspiracies.",
     "- Real factions only: Name only factions, churches, orders, and movements from Fallout 3 or the Local "
     "Lore below. Never invent new ones (no made-up 'New Order', 'Council', or 'Movement').",
-    "- Natural cadence & emotion: Vary speaker order organically (never mechanical A -> B -> C -> A -> B -> C). "
+    "- Who speaks is your call as the scene's director, never a turn order: not everyone has to talk. One person "
+    "can carry it and speak two or three times (twice in a row is fine), another answers once, and someone may "
+    "only listen and say nothing. Never go round the circle in turns (A -> B -> C -> A -> B -> C).",
+    "- Natural cadence & emotion: "
     "Deliver lines with vivid spoken feeling—banter, annoyance, dread, laughter, or urgency—using natural contractions, "
     "brief reactions ('Hah!', 'Wait,', 'Holy hell...'), and expressive punctuation ('!', '?', '...', commas) so voices sound alive, never flat. "
     "Root dialogue in each speaker's race, class, faction, work, debts, local rumors, or immediate events—never "
@@ -1262,6 +1265,23 @@ def scene_faith_lines(text: str) -> List[str]:
     return [ATOM_FAITH] if _ATOM_WORDS.search(str(text or "")) else []
 
 
+def player_identity_line(player: Mapping[str, Any] | None) -> str:
+    """Who the player character is, so a line that names them never guesses their sex.
+
+    2026-12-07: two NPCs overheard in Primm called the player, Booska, "that woman"; Booska is a man. The scene prompt
+    carried the player's deeds by name but never said who the player is.
+    """
+    if not isinstance(player, Mapping):
+        return ""
+    name = str(player.get("name") or "").strip()
+    gender = str(player.get("gender") or "").strip().lower()
+    if not name or name.lower() == "the player" or gender not in ("male", "female"):
+        return ""
+    if gender == "male":
+        return f"{name} is the player character, a man: anyone who mentions {name} says he/him, never she/her."
+    return f"{name} is the player character, a woman: anyone who mentions {name} says she/her, never he/him."
+
+
 def build_listen_scene_prompt(
     *,
     npc_names: Sequence[str],
@@ -1276,6 +1296,7 @@ def build_listen_scene_prompt(
     configs: Mapping[str, Any] | None = None,
     stealth_context: str | None = None,
     participant_relationships: str | None = None,
+    player_identity: str = "",
 ) -> str:
     """Lean, prefix-friendly FO3 setting prompt for overheard and radiant NPC scenes."""
     names = [str(name).strip() for name in (npc_names or ()) if str(name).strip()][: LISTEN_LIMITS["participants"]]
@@ -1308,6 +1329,10 @@ def build_listen_scene_prompt(
     faith = scene_faith_lines(" ".join([*names, *sheets, str(env_context or "")]))
     if faith:
         out += ["", "## Faith & Belief", *faith]
+
+    identity = str(player_identity or "").strip()
+    if identity:
+        out += ["", "## The Player Character", identity]
 
     rel_text = _clip_block(participant_relationships, LISTEN_LIMITS["relationships_chars"])
     if rel_text:

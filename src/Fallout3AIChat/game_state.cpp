@@ -37,6 +37,9 @@ constexpr std::uintptr_t kEvalIsSneaking = 0x00515270;
 constexpr std::uintptr_t kEvalIsTalking = 0x00511490;
 // Cmd_GetSleeping_Eval, Fallout3.exe 1.7.0.3, high confidence, reviewed (knowledge query 0x0050F930).
 constexpr std::uintptr_t kEvalGetSleeping = 0x0050F930;
+// Fallout3.exe 1.7.0.3 command table evaluator slots (GetSitting 0x109F, GetRestrained 0x10F4).
+constexpr std::uintptr_t kEvalGetSitting = 0x0050F9D0;
+constexpr std::uintptr_t kEvalGetRestrained = 0x00514CA0;
 constexpr std::uintptr_t kEvalGetLevel = 0x00510AB0;
 constexpr std::uintptr_t kEvalGetCurrentTime = 0x0050F250;
 constexpr std::uintptr_t kEvalGetStage = 0x0050FC80;
@@ -108,13 +111,13 @@ const char* FullNameRaw(TESForm* form) {
 
 std::string FullName(TESForm* form) { return SafeString(FullNameRaw(form)); }
 
-double Eval(std::uintptr_t fn, TESObjectREFR* ref, void* arg) {
-    double out = 0.0;
-    if (!ref) return 0.0;
+double Eval(std::uintptr_t fn, TESObjectREFR* ref, void* arg, double fallback = 0.0) {
+    double out = fallback;
+    if (!ref) return fallback;
     try {
         reinterpret_cast<Eval4Fn>(fn)(ref, arg, &out, &out);
     } catch (...) {
-        out = 0.0;
+        out = fallback;
     }
     return out;
 }
@@ -853,6 +856,28 @@ float ActorDistance(TESObjectREFR* a, TESObjectREFR* b) {
     }
 }
 
+bool RefPosition(TESObjectREFR* ref, float& x, float& y, float& z) {
+    if (!ref) return false;
+    try {
+        x = ref->posX;
+        y = ref->posY;
+        z = ref->posZ;
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+
+bool RefHeadingDegrees(TESObjectREFR* ref, float& degrees) {
+    if (!ref) return false;
+    try {
+        degrees = ref->rotZ * 57.2957795f;
+        return std::isfinite(degrees);
+    } catch (...) {
+        return false;
+    }
+}
+
 std::string CellName() {
     TESObjectREFR* player = Player();
     if (!player) return "the Capital Wasteland";
@@ -1077,6 +1102,18 @@ bool SameInteriorCell(TESObjectREFR* a, TESObjectREFR* b) {
     }
 }
 
+// The same interior cell, or both outdoors in the same worldspace: somewhere one can walk over to the other.
+bool SamePlace(TESObjectREFR* a, TESObjectREFR* b) {
+    if (!a || !b) return false;
+    try {
+        TESObjectCELL* ca = a->parentCell;
+        TESObjectCELL* cb = b->parentCell;
+        return ca && cb && (ca == cb || (ca->worldSpace && ca->worldSpace == cb->worldSpace));
+    } catch (...) {
+        return false;
+    }
+}
+
 bool HasLineOfSight(TESObjectREFR* from, TESObjectREFR* to) {
     if (!from || !to) return false;
     const float d = DistanceTo(from, to);
@@ -1111,6 +1148,12 @@ bool FloorBetween(float dx, float dy, float dz) {
     return up > kStoryUnits && across < 2.0f * up;  // a ramp or slope (mostly across) stays open
 }
 
+// Facing the other: within 60 degrees of straight ahead (headings turn clockwise from +Y, as in WithinHeadTurn).
+bool Faces(TESObjectREFR* from, TESObjectREFR* to) {
+    const float dx = to->posX - from->posX, dy = to->posY - from->posY;
+    return std::cos(std::atan2(dx, dy) - from->rotZ) >= 0.5f;
+}
+
 Hearing PlayerHears(TESObjectREFR* who, float range) {
     TESObjectREFR* player = Player();
     if (!who || !player) return Hearing::OtherPlace;
@@ -1123,9 +1166,12 @@ Hearing PlayerHears(TESObjectREFR* who, float range) {
         if (d > range) return Hearing::TooFar;
         if (d <= kThroughWallUnits) return Hearing::Heard;
         if (SameInteriorCell(who, player)) {
-            // Indoors only: the engine's own check is safe without landscape (see HasLineOfSight).
+            // Indoors only: the engine's own check is safe without landscape (see HasLineOfSight). It answers within the
+            // looker's view, so someone with their back turned "sees" nothing with nothing in between (New Vegas
+            // 2026-12-07: everyone on an open casino floor was "behind a wall or floor"). No line of sight either way is
+            // a wall only when one of them faces the other; otherwise the floor rule below decides.
             if (Eval(kEvalGetLineOfSight, who, player) != 0.0 || Eval(kEvalGetLineOfSight, player, who) != 0.0) return Hearing::Heard;
-            return Hearing::Blocked;
+            if (Faces(who, player) || Faces(player, who)) return Hearing::Blocked;
         }
         return FloorBetween(who->posX - player->posX, who->posY - player->posY, who->posZ - player->posZ) ? Hearing::Blocked
                                                                                                           : Hearing::Heard;
@@ -1138,6 +1184,106 @@ bool WeaponOut(TESObjectREFR* ref) { return Eval(kEvalIsWeaponOut, ref, nullptr)
 bool Sneaking(TESObjectREFR* ref) { return Eval(kEvalIsSneaking, ref, nullptr) != 0.0; }
 bool Talking(TESObjectREFR* ref) { return ref && Eval(kEvalIsTalking, ref, nullptr) != 0.0; }
 bool Sleeping(TESObjectREFR* ref) { return ref && Eval(kEvalGetSleeping, ref, nullptr) > 0.0; }
+bool UsingFurniture(TESObjectREFR* ref) {
+    // Nonzero sit states include getting in or out of the seat. Protect all of them.
+    return Eval(kEvalGetSitting, ref, nullptr, -1.0) != 0.0 || Sleeping(ref);
+}
+bool Restrained(TESObjectREFR* ref) { return Eval(kEvalGetRestrained, ref, nullptr, -1.0) != 0.0; }
+bool IsPlayerTeammate(TESObjectREFR* ref) { return ref && Eval(kEvalGetPlayerTeammate, ref, nullptr, -1.0) != 0.0; }
+bool WithinHeadTurn(TESObjectREFR* from, TESObjectREFR* to) {
+    if (!from || !to) return false;
+    try {
+        const float dx = to->posX - from->posX, dy = to->posY - from->posY;
+        const float dz = to->posZ - from->posZ;
+        const float horizontal = std::hypot(dx, dy);
+        // Bethesda headings rotate clockwise from +Y. Bound side and vertical turns to 35 degrees.
+        return horizontal > 10.0f && std::abs(dz) <= horizontal * 0.7002f &&
+               std::cos(std::atan2(dx, dy) - from->rotZ) >= 0.8192f;
+    } catch (...) {
+        return false;
+    }
+}
+
+bool FacePointAngleDegrees(TESObjectREFR* from, float tx, float ty, float deadzoneCos, float& degOut) {
+    if (!from || !std::isfinite(tx) || !std::isfinite(ty)) return false;
+    try {
+        const float dx = tx - from->posX;
+        const float dy = ty - from->posY;
+        if (dx * dx + dy * dy < 100.0f) return false;
+        const float targetRad = std::atan2(dx, dy);
+        if (!std::isfinite(targetRad) || std::cos(targetRad - from->rotZ) >= deadzoneCos) return false;
+        float deg = targetRad * (180.0f / 3.14159265f);
+        if (deg < 0.0f) deg += 360.0f;
+        degOut = deg;
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+
+bool FaceTargetAngleDegrees(TESObjectREFR* from, TESObjectREFR* to, float deadzoneCos, float& degOut) {
+    if (!from || !to || from == to || !SamePlace(from, to)) return false;
+    try {
+        return FacePointAngleDegrees(from, to->posX, to->posY, deadzoneCos, degOut);
+    } catch (...) {
+        return false;
+    }
+}
+
+// Prevents Gamebryo's DEFAULT auto-headtracker from wrenching a talking or restrained/seated actor's
+// head up to 120-180 degrees sideways via Havok IK.
+// HighProcess vtable in Fallout3.exe 1.7.0.3 = 0x00E15224 (MobileObject::unk60):
+//   +0x264 SetDefaultHeadTrackHoldTimer (0x0073BB70)
+//   +0x658 ClearAllHeadTrackTargets     (0x00739A50)
+//   +0x670 GetActiveHeadTrackTarget     (0x00730940)
+bool ClampActorHeadTrack(TESObjectREFR* ref, bool letGo) {
+    if (!ref || !IsLivingActor(ref)) return false;
+    try {
+        const auto proc = *reinterpret_cast<const std::uintptr_t*>(reinterpret_cast<std::uintptr_t>(ref) + 0x60);
+        if (!proc || IsBadReadPtr(reinterpret_cast<const void*>(proc), 0x420)) return false;
+        if (*reinterpret_cast<const std::uintptr_t*>(proc) != 0x00E15224u) return false;
+
+        using GetTargetFn = TESObjectREFR* (__thiscall*)(void*);
+        using ClearAllFn = void (__thiscall*)(void*);
+        using SetHoldTimerFn = void (__thiscall*)(void*, float);
+
+        auto* procPtr = reinterpret_cast<void*>(proc);
+        const auto* vtable = *reinterpret_cast<const std::uintptr_t* const*>(proc);
+        reinterpret_cast<SetHoldTimerFn>(vtable[0x264 / sizeof(std::uintptr_t)])(procPtr, 2.0f);
+
+        TESObjectREFR* target =
+            reinterpret_cast<GetTargetFn>(vtable[0x670 / sizeof(std::uintptr_t)])(procPtr);
+        if (!target) return false;
+
+        const bool inCone = target != ref && SamePlace(ref, target) && WithinHeadTurn(ref, target);
+        if (letGo || !inCone) {
+            reinterpret_cast<ClearAllFn>(vtable[0x658 / sizeof(std::uintptr_t)])(procPtr);
+            return true;
+        }
+        return false;
+    } catch (...) {
+        return false;
+    }
+}
+
+// A loaded actor by reference ID, straight from the form table (LookupFormByID 0x00455190, FOSE GameAPI.cpp for
+// 1.7): cheap enough for every frame, where NearbyActors reads a whole cell. Null for the player, for anything that
+// is not an actor, and for an actor in no cell.
+TESObjectREFR* LoadedActorRef(std::uint32_t refId) {
+    if (!refId || refId == 0x14) return nullptr;
+    using LookupFormByIdFn = TESForm* (*)(std::uint32_t);
+    try {
+        TESForm* form = reinterpret_cast<LookupFormByIdFn>(0x00455190)(refId);
+        if (!form || IsBadReadPtr(form, sizeof(TESObjectREFR)) ||
+            (form->typeID != kFormType_ACHR && form->typeID != kFormType_ACRE))
+            return nullptr;
+        auto* ref = static_cast<TESObjectREFR*>(form);
+        return ref->parentCell ? ref : nullptr;
+    } catch (...) {
+        return nullptr;
+    }
+}
+
 double GameHour() { return Eval(kEvalGetCurrentTime, Player(), nullptr); }
 
 std::string GameTimeText() {
@@ -1154,6 +1300,20 @@ const void* PlayerCellPtr() {
     TESObjectREFR* p = Player();
     try {
         return p ? p->parentCell : nullptr;
+    } catch (...) {
+        return nullptr;
+    }
+}
+
+// The player's place: the interior cell they are in, or the worldspace of the open world. Walking across the open world
+// keeps the place; a door, or another worldspace, changes it. Null while a cell loads.
+const void* PlayerPlacePtr() {
+    TESObjectREFR* p = Player();
+    try {
+        TESObjectCELL* cell = p ? p->parentCell : nullptr;
+        if (!cell) return nullptr;
+        if (cell->worldSpace) return cell->worldSpace;
+        return cell;
     } catch (...) {
         return nullptr;
     }
@@ -1231,6 +1391,20 @@ float* FindGlobalValue(const char* editorName, std::uint32_t* formId) {
     } catch (...) {
     }
     return nullptr;
+}
+
+// Listen requests offer only people the player can hear (2026-12-07): a passing remark never goes to someone
+// across town or behind a wall, where the line would be dropped and nothing would play.
+std::string HeardNearbyJson(float range) {
+    std::string j = "[";
+    bool first = true;
+    for (const ActorInfo& a : NearbyActors(range, 24)) {
+        if (!a.ref || PlayerHears(a.ref, range) != Hearing::Heard) continue;
+        if (!first) j += ",";
+        first = false;
+        j += ActorJson(a, true);
+    }
+    return j + "]";
 }
 
 std::string NearbyJson(float radius) {

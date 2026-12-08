@@ -1,4 +1,4 @@
-# Sentient DC 1.1.3
+# Sentient DC 1.1.4
 
 **Living-world AI for Fallout 3 (1.7.0.3 + FOSE)**
 
@@ -19,7 +19,7 @@ You need **Fallout 3 1.7.0.3** (the GOG edition; Steam's 1.7.0.4 must be put bac
 supported if you have them.
 
 ### Option 1: Windows One-Click Bundle (Easiest, Python Included)
-1. Download **`Sentient DC-1.1.3-One-Click.zip`** from [**GitHub Releases**](../../releases).
+1. Download **`Sentient DC-1.1.4-One-Click.zip`** from [**GitHub Releases**](../../releases).
 2. Install it with Mod Organizer 2 or Vortex (the FOMOD has no choices), or extract it into the folder that
    contains `Fallout3.exe`. Enable `Sentient.esp`.
 3. Double-click **`Install Sentient.cmd`** (in MO2: right-click the mod -> Open in Explorer).
@@ -31,7 +31,7 @@ supported if you have them.
 4. Click **Play Sentient DC** (or restart MO2 once and launch FOSE as usual).
 
 ### Option 2: Nexus Mods Edition (No `.cmd`, No Bundled Runtime)
-1. Download **`Sentient DC-1.1.3-Nexus.zip`** from Nexus Mods (or GitHub Releases).
+1. Download **`Sentient DC-1.1.4-Nexus.zip`** from Nexus Mods (or GitHub Releases).
 2. Install **Python 3.12** from [python.org](https://www.python.org/downloads/) (tick **"Add python.exe to PATH"**).
 3. Double-click **`sentient_fallout3_setup.pyw`** and follow the same guided installer.
 

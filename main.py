@@ -882,6 +882,15 @@ def _format_factions_list(factions):
     return ", ".join(parts) if parts else "None"
 
 
+def scene_player_data(request_data, world_id):
+    """The player as the game sent them with the request, or as the world last saved them (name and sex)."""
+    player = request_data.get("player_data") if isinstance(request_data.get("player_data"), dict) else {}
+    if player.get("gender"):
+        return player
+    name, _race, gender, _class_name, _factions = load_player_status_from_env_json(world_id)
+    return {"name": player.get("name") or name, "gender": gender}
+
+
 def load_player_status_from_env_json(world_id):
     path = os.path.join(get_world_dir(world_id), "environment.json")
     if not os.path.exists(path):
@@ -3357,13 +3366,19 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
                 should_stop=background_should_wait if is_radiant else None,
             )
 
+        # The game's own scene starts skip the director's extra AI call (about 4.7 s on the local model; the user,
+        # 2026-12-07: the time to start a conversation "as low as possible"). The deterministic director casts them and
+        # the scene writer invents the moment. A cast the game gathered for a conversation (forced_cast) is never
+        # swapped for a bystander's remark.
+        quick_start = bool(request_data.get("quick_start"))
+        forced_cast = bool(request_data.get("forced_cast"))
         try:
             dm_scene = dm_director.direct_listen_scene(
                 world_id,
                 participants,
-                llm_call=_dm_llm_call if has_dm_casting_context else None,
+                llm_call=_dm_llm_call if (has_dm_casting_context and not quick_start) else None,
                 candidate_groups=raw_candidate_groups,
-                nearby_entities=nearby_entities,
+                nearby_entities=[] if forced_cast else nearby_entities,
                 previous_participants=previous_participants,
                 recent_transcript=listen_mem.get("short_term") or [],
                 active_cell=active_cell,
@@ -3581,6 +3596,7 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
             configs=configs,
             stealth_context=stealth_context,
             participant_relationships=participant_relationships,
+            player_identity=dialogue_context.player_identity_line(scene_player_data(request_data, world_id)),
         )
 
         if is_radiant and background_should_wait():
@@ -3687,16 +3703,21 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
         part_names = [p.get("name") or p.get("id") for p in participants if p.get("name") or p.get("id")]
         elapsed_box = [0.0]
 
-        def _record_heard_scene(heard_lines):
-            """Feed, scene transcript and memories get the scene as the player heard it: the played lines only."""
-            heard_lines = [item for item in heard_lines or [] if isinstance(item, dict) and str(item.get("text") or "").strip()]
-            if not heard_lines:
+        def _record_heard_scene(said_lines):
+            """The scene as it was said. The people in it, and anyone standing by, remember all of it: a conversation
+            goes on when the player walks away (2026-12-07). The player's memory and the feed get only what the player
+            heard; a line said out of the player's earshot carries "unheard"."""
+            said_lines = [item for item in said_lines or [] if isinstance(item, dict) and str(item.get("text") or "").strip()]
+            if not said_lines:
+                print(f"[AI CORE LISTEN] {req_id_base}: no line of this scene was said; nothing recorded.")
                 return
+            heard_lines = [item for item in said_lines if not item.get("unheard")]
+            said = "\n".join(f"{item['speaker']}: {item['text']}" for item in said_lines)
             heard = "\n".join(f"{item['speaker']}: {item['text']}" for item in heard_lines)
             with _LISTEN_SESSION_LOCK:
                 owns_transcript = _LISTEN_SESSION_OWNER.get(world_id) is listen_owner
             if owns_transcript:
-                listen_mem["short_term"].append({"role": "model", "text": heard})
+                listen_mem["short_term"].append({"role": "model", "text": said})
                 if len(listen_mem["short_term"]) > 12:
                     listen_mem["short_term"] = listen_mem["short_term"][-12:]
                 save_memory(world_id, "Listen_Session", listen_mem)
@@ -3712,7 +3733,7 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
                         other_names = [name for name in part_names if name.lower() != str(p_name).lower()]
                         with_whom = f" with {', '.join(other_names)}" if other_names else ""
                         npc_mem = load_memory(world_id, p_id)
-                        npc_mem["short_term"].append({"role": "user", "text": f"Conversed{with_whom} in {active_cell} (Overheard discussion):\n{heard}"})
+                        npc_mem["short_term"].append({"role": "user", "text": f"Conversed{with_whom} in {active_cell} (Overheard discussion):\n{said}"})
                         save_memory(world_id, p_id, npc_mem)
                         compress_targets.append((p_id, p_name, npc_mem))
                     except Exception as e:
@@ -3730,7 +3751,7 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
                             print(f"[AI CORE WARNING] Background listen compression failed for {cid}: {comp_err}")
                 threading.Thread(target=_bg_compress_participants, args=(compress_targets,), daemon=True).start()
 
-            overhear_text = f"[Overheard {', '.join(part_names)} conversing nearby in {active_cell}]:\n{heard}"
+            overhear_text = f"[Overheard {', '.join(part_names)} conversing nearby in {active_cell}]:\n{said}"
             distribute_proximity_overhearing(
                 world_id=world_id,
                 nearby_entities=request_data.get("nearby_entities") or [],
@@ -3740,6 +3761,9 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
                 event_desc=f"{', '.join(part_names)} conversing in {active_cell}"
             )
 
+            if not heard_lines:
+                print(f"[AI CORE LISTEN] {req_id_base}: said out of the player's earshot; the people in it remember it.")
+                return
             try:
                 p_name_env, _, _, _, _ = load_player_status_from_env_json(world_id)
             except Exception:
@@ -4184,6 +4208,9 @@ def handle_ambient_bark(api_key, model_name, world_id, request_data):
                         p_fac_names.append(fac.strip())
 
             traveler_bits = [p_name]
+            p_gender = str(player_data.get("gender") or "").strip().lower()
+            if p_gender in ("male", "female"):  # never guessed from the name (2026-12-07)
+                traveler_bits.append("a man (he/him)" if p_gender == "male" else "a woman (she/her)")
             if p_race:
                 traveler_bits.append(p_race)
             if p_fac_names:
@@ -4316,9 +4343,10 @@ def handle_ambient_bark(api_key, model_name, world_id, request_data):
             except Exception as v_err:
                 print(f"[AI VOICE WARNING] Ambient bark TTS failed for '{display_name}': {v_err}")
 
-        def _record_heard_bark(heard_lines):
-            """Memory note, delivered social beat and feed line: only once the game has played the remark."""
-            if not heard_lines:
+        def _record_heard_bark(said_lines):
+            """Memory note and delivered social beat once the NPC has said the remark; the feed line only if the player
+            heard it."""
+            if not said_lines:
                 return
             # Lightweight memory note (capped, deduplicated; no LLM compression or DM pulse).
             # Read the memory again: the player may have talked to this NPC since the remark was written.
@@ -4340,7 +4368,8 @@ def handle_ambient_bark(api_key, model_name, world_id, request_data):
 
             if social_beat:
                 _npc_mind.safe(mind.delivered_bark, social_id, social_beat[0])
-            console.feed(f"{display_name}: {clean_text}", "npc", log=False)
+            if any(isinstance(item, dict) and not item.get("unheard") for item in said_lines):
+                console.feed(f"{display_name}: {clean_text}", "npc", log=False)
 
         print(f"[AI CORE BARK] ({effective_mode}) {display_name} in {active_cell}: {clean_text}")
 
@@ -5683,7 +5712,8 @@ def _process_request_impl(api_key, model_name, payload):
         return json.dumps({"status": "ok"})
 
     if command == "scene_lines":  # the game played (started) or dropped these scene lines (fire-and-forget)
-        SCENE_LEDGER.report(played=request_data.get("played") or [], dropped=request_data.get("dropped") or [])
+        SCENE_LEDGER.report(played=request_data.get("played") or [], dropped=request_data.get("dropped") or [],
+                            unheard=request_data.get("unheard") or [])
         return json.dumps({"status": "ok"})
 
     if command == "scene_cancelled":  # the game dropped this scene request: stop writing it, record only what played
