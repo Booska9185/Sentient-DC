@@ -1,4 +1,4 @@
-Sentient DC 1.1.4 - Fallout 3 - INSTALL
+Sentient DC 2.1 - Fallout 3 - INSTALL
 =======================================
 
 Talk to anyone in the Capital Wasteland with your voice. NPCs answer out loud in their own voices with lip sync,

@@ -106,7 +106,7 @@ class XTTSConfig:
     language: str = "en"
     low_vram: bool = True
     enable_lip_sync: bool = True
-    timeout_seconds: float = 30.0
+    timeout_seconds: float = 120.0
 
     def diagnostics(self) -> tuple[Diagnostic, ...]:
         issues: list[Diagnostic] = []
@@ -129,7 +129,7 @@ class XTTSConfig:
             language=_text(values.get("XTTS_LANGUAGE", cls.language), default=cls.language),
             low_vram=_bool(values.get("XTTS_LOW_VRAM"), default=True),
             enable_lip_sync=_bool(values.get("XTTS_ENABLE_LIP_SYNC"), default=True),
-            timeout_seconds=float(values.get("XTTS_TIMEOUT_SECONDS", 30.0)),
+            timeout_seconds=float(values.get("XTTS_TIMEOUT_SECONDS", 120.0)),
         )
 
 

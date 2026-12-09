@@ -2,6 +2,6 @@
 <fomod>
   <Name>Sentient DC</Name>
   <Author>Sentient</Author>
-  <Version MachineVersion="1.1.2">1.1.2</Version>
+  <Version MachineVersion="2.1">2.1</Version>
   <Description>Living-world AI for Fallout 3 1.7.0.3. Requires FOSE 1.2.2 beta 2 or 1.3. One-click install places Fallout3AIChat.dll in Data\FOSE\Plugins.</Description>
 </fomod>

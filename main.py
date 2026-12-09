@@ -1584,12 +1584,6 @@ def get_or_create_personality(api_key, model_name, world_id, npc_id, npc_name, e
 # ==============================================================================
 active_interactive_lock = threading.Lock()
 active_interactive_count = 0
-last_interactive_end = 0.0  # time.monotonic() when the last conversation request finished
-
-# Background model calls wait this long after the player's last conversation request. The
-# local model server keeps one conversation in its cache, so a background call between
-# turns would make the player's next line re-read the whole conversation.
-CONVERSATION_QUIET_SECONDS = 45.0
 
 # Requests that never mean the player is talking: plumbing, reports, and the open mic waiting for speech.
 # 2026-12-07: the live map's once-a-second player_pose and the open mic's listen_for_speech counted as
@@ -1608,25 +1602,20 @@ def begin_interactive_request():
         active_interactive_count += 1
 
 def end_interactive_request():
-    global active_interactive_count, last_interactive_end
+    global active_interactive_count
     with active_interactive_lock:
         active_interactive_count = max(0, active_interactive_count - 1)
-        last_interactive_end = time.monotonic()
 
 def background_should_wait():
-    """True while the player is in a conversation or spoke in the last
-    CONVERSATION_QUIET_SECONDS, so background model calls never delay their reply."""
+    """Yield background model calls only while the player's request is active."""
     with active_interactive_lock:
-        return active_interactive_count > 0 or time.monotonic() - last_interactive_end < CONVERSATION_QUIET_SECONDS
+        return active_interactive_count > 0
 
 
 def background_wait_seconds():
-    """Seconds until background talk may run again (0 = now). While a conversation request is still open
-    the whole quiet window is reported; the game simply asks again after it."""
+    """Background talk can run as soon as the player's request finishes."""
     with active_interactive_lock:
-        if active_interactive_count > 0:
-            return CONVERSATION_QUIET_SECONDS
-        return max(0.0, CONVERSATION_QUIET_SECONDS - (time.monotonic() - last_interactive_end))
+        return 1.0 if active_interactive_count > 0 else 0.0
 
 
 def player_busy_skip():
@@ -3363,7 +3352,6 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
                 max_tokens=110,
                 system_instruction=dm_sys,
                 response_mime_type="application/json",
-                should_stop=background_should_wait if is_radiant else None,
             )
 
         # The game's own scene starts skip the director's extra AI call (about 4.7 s on the local model; the user,
@@ -3392,8 +3380,8 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
                 canon_lookup=lambda aid, aname: prompt_generator.get_canonical_npc_lore(str(aid or "").split("#", 1)[0], aname),
             )
         except StreamStopped:
-            print("[AI CORE RADIANT] Yielded DM scene casting to player conversation.")
-            return json.dumps({"status": "skipped", "reason": "yielded_to_player"})
+            print("[AI CORE LISTEN] Scene casting stopped by the stream provider before writing dialogue.")
+            return json.dumps({"status": "skipped", "reason": "stream_stopped"})
 
         if dm_scene.get("mode") == "bark" and not is_radiant:
             bark_actor = dm_scene.get("bark_actor") if isinstance(dm_scene.get("bark_actor"), dict) else {}
@@ -3599,9 +3587,6 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
             player_identity=dialogue_context.player_identity_line(scene_player_data(request_data, world_id)),
         )
 
-        if is_radiant and background_should_wait():
-            return player_busy_skip()
-
         req_id_base = str(request_data.get("request_id", ""))
         # The game reports each line it plays or drops; the scene is recorded with the played lines only.
         scene_key = SCENE_LEDGER.open(req_id_base) if request_data.get("line_acks") is True else ""
@@ -3782,7 +3767,7 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
         def _scene_should_stop():
             if scene_key and SCENE_LEDGER.request_cancelled(req_id_base):
                 return True  # the game dropped the scene: stop writing it
-            return bool(is_radiant) and background_should_wait()
+            return False
 
         listen_started = time.perf_counter()
 
@@ -3808,8 +3793,8 @@ def handle_listen_to_conversation(api_key, model_name, world_id, request_data, *
                 if SCENE_LEDGER.request_cancelled(req_id_base):
                     print(f"[AI CORE LISTEN] {req_id_base}: the game dropped this scene; stopped writing it.")
                     return json.dumps({"status": "skipped", "reason": "dropped_by_game"})
-            print("[AI CORE RADIANT] Yielded to player conversation.")
-            return json.dumps({"status": "skipped", "reason": "yielded_to_player"})
+            print(f"[AI CORE LISTEN] {req_id_base}: scene generation stopped by the stream provider.")
+            return json.dumps({"status": "skipped", "reason": "stream_stopped"})
 
         listen_elapsed = time.perf_counter() - listen_started
         elapsed_box[0] = listen_elapsed
@@ -4187,7 +4172,7 @@ def handle_ambient_bark(api_key, model_name, world_id, request_data):
                     "Mutter aloud ONLY to yourself about your work, tired legs, the weather, time of day, local rumors, or personal preoccupation. "
                     "NEVER mention, notice, greet, or refer to the player, any traveler, any 'stranger', or any 'newcomer'."
                 )
-            user_prompt = "Mutter one brief in-character line aloud to yourself."
+            user_prompt = "Mutter one complete in-character thought aloud to yourself in exactly two natural sentences, 18-35 words total, all on one line."
         else:
             p_name = str(player_data.get("name") or "Traveler").strip()
             p_race = str(player_data.get("race") or "").strip()
@@ -4239,12 +4224,12 @@ def handle_ambient_bark(api_key, model_name, world_id, request_data):
             ctx_lines.append(
                 "MODE: PASSING REMARK. Speak one brief, natural passing remark to or about the traveler walking by, "
                 "grounded in your role (guard, trader, villager, etc.), disposition, and current moment. "
-                "Keep it casual and complete in one short line."
+                "Keep it casual and complete in one spoken line made of exactly two natural sentences, 18-35 words total."
             )
-            user_prompt = "Speak one brief in-character passing remark as the traveler walks by."
+            user_prompt = "Speak one complete in-character passing remark as the traveler walks by: exactly two natural sentences, 18-35 words total, all on one line."
 
         ctx_lines.append(
-            "STRICT RULES: This is NOT a conversation. Emit ONLY ONE brief, emotionally vivid Capital Wasteland spoken line (4-16 words max). "
+            "STRICT RULES: This is NOT a conversation. Emit ONLY ONE complete, emotionally vivid Capital Wasteland spoken line made of exactly two natural sentences (18-35 words total). "
             "Put genuine feeling into phrasing, natural contractions, and expressive punctuation ('!', '?', '...', commas) so it sounds alive, never flat. "
             "NO speaker name prefix, NO quotes, NO *stage directions*, NO (parentheticals), NO [TAGS], "
             "and NO multi-part questions inviting a full interview."
@@ -4271,7 +4256,7 @@ def handle_ambient_bark(api_key, model_name, world_id, request_data):
                 model_name,
                 sys_prompt,
                 [{"role": "user", "text": user_prompt}],
-                max_tokens=64,
+                max_tokens=96,
                 should_stop=_bark_should_stop,
             )
         except StreamStopped:
@@ -4290,21 +4275,16 @@ def handle_ambient_bark(api_key, model_name, world_id, request_data):
         clean_text = re.sub(r'\([^)]+\)', '', clean_text)
 
         non_empty_lines = [ln.strip() for ln in clean_text.splitlines() if ln.strip()]
-        clean_text = non_empty_lines[0] if non_empty_lines else ""
+        clean_text = " ".join(non_empty_lines[:2]) if non_empty_lines else ""
         clean_text = clean_dialogue_text(clean_text, display_name, world_id)
         clean_text = strip_memory_markdown(clean_text)
         clean_text = clean_text.strip().strip('"').strip()
         if len(clean_text) >= 2 and clean_text[0] == "'" and clean_text[-1] == "'":
             clean_text = clean_text[1:-1].strip()
 
-        if clean_text:
-            for m_end in re.finditer(r'[.!?]+(?:\s+|$)', clean_text):
-                if m_end.end() >= 8:
-                    clean_text = clean_text[:m_end.end()].strip()
-                    break
-            if len(clean_text) > 160:
-                clipped = clean_text[:157].rsplit(" ", 1)[0].rstrip(" ,;:-")
-                clean_text = (clipped or clean_text[:157]).rstrip() + "..."
+        if clean_text and len(clean_text) > 240:
+            clipped = clean_text[:237].rsplit(" ", 1)[0].rstrip(" ,;:-")
+            clean_text = (clipped or clean_text[:237]).rstrip() + "..."
 
         if not clean_text:
             return json.dumps({"status": "skipped", "reason": "empty_reply"})
@@ -4729,6 +4709,11 @@ def handle_player_speak(api_key, model_name, world_id, request_data, custom_sys_
                 f"- {p_name} said this TO {a_label}. {a_label} is the one who answers; the others only listen.\n"
                 f"- {a_label} answers what {p_name} actually said: its question, its topic or its claim. "
                 f"Never just greet or welcome them.\n"
+                f"- HARD TOPIC LOCK: the quoted player turn below is the only active turn. Do not continue an older "
+                f"NPC memory line or replace the player's subject with tunnels, radiation, caps, work, danger, or "
+                f"another occupation topic unless the player actually brought it up.\n"
+                f"- If the player asks a question or makes an accusation, the first sentence MUST answer, confirm, "
+                f"deny, refuse, or plainly say you do not know about that exact question or accusation.\n"
             )
             if said_before:
                 addressed_rule += (
@@ -4795,14 +4780,16 @@ def handle_player_speak(api_key, model_name, world_id, request_data, custom_sys_
             f"{knowledge_rule}"
             f"- CRITICAL PERSPECTIVE RULE: You are generating the dialogue of the RESPONDING NPC speaking TO the player '{p_name}'. The responding character is an established local resident speaking from THEIR own persona, trade, and life. They MUST NOT speak as '{p_name}', must NOT call themselves '{p_name}', must NOT act like a visiting explorer, and must speak directly to '{p_name}'!\n"
             f"- LIVING, RELAXED & EVOLVING CHARACTERS: Characters are living, breathing beings allowed to relax, live, and respond naturally. If a character was treated kindly, given gold/gifts, bartered with, or spoken to respectfully by {p_name}, their tone MUST be warm, hospitable, friendly or welcoming rather than hostile or paranoid. Warmth is the tone of the answer, never a replacement for it.\n"
-            f"- HUMAN LIMITS & CONVERSATIONAL CURIOSITY: Characters have personal agency and realistic limits. If they've already received plenty of coin or repeated gifts, they politely acknowledge it, suggest relaxing, or steer the conversation to their craft, local gossip, or the history of their establishment.\n"
-            f"- GOALS & OCCUPATION: Incorporate their personal goals, trades, or crafts naturally into their responses (e.g. an artisan mentioning their work, a merchant offering friendly advice, a citizen enjoying a moment of rest).\n"
+            f"- PERSONA IS SECONDARY: use goals, occupation, memories, and local color only to shape an answer after it addresses the current turn. Never use them to change the subject.\n"
             f"- Only actively hostile enemies, aggressive creatures, or hardened criminals should give cold or aggressive rebukes.\n"
             f"- Tone and lore must follow the authentic Capital Wasteland of Fallout 3.\n"
-            f"- Keep the dialogue concise (1-2 spoken sentences max).\n"
+            f"- Usually answer in 2-3 natural spoken sentences, about 18-45 words. Use one sentence only for a genuinely terse reply; do not turn every answer into a one-liner.\n"
             f"- MOST IMPORTANT: the reply responds directly to what {p_name} just said, \"{speech_text}\": it answers "
             f"the question, takes up the topic or reacts to the claim. A greeting, welcome, counter-question or small "
             f"talk that ignores it is wrong.\n"
+            f"- TURN ANCHOR / FINAL SELF-CHECK: silently identify the exact question, claim, request, and subject in "
+            f"the player's quoted words. Rewrite the answer if its first sentence does not address that same subject. "
+            f"Do not import a different topic from the background memories or candidate profiles.\n"
             f"{none_rule}"
             f"- If one character replies, output strictly in this format:\n"
             f"RESPONDING_NPC: <Exact Name of the NPC>\n"
@@ -4815,7 +4802,11 @@ def handle_player_speak(api_key, model_name, world_id, request_data, custom_sys_
             # and why the model sometimes replied as an assistant ("Please provide a line of dialogue").
             reaction_turn = [{
                 "role": "user",
-                "text": f"{p_name} says: \"{speech_text}\"\nWrite the reply now, in the required format.",
+                "text": (
+                    f"CURRENT TURN — answer this exact sentence and do not change its subject:\n"
+                    f"{p_name} says: \"{speech_text}\"\n"
+                    f"Write the reply now in the required format. The first sentence must answer this turn."
+                ),
             }]
             game_ipc.emit_stream_progress("npc_answer", answerer["name"] if answerer else "")
             eval_reply = call_gemini_api(api_key, model_name, eval_prompt, reaction_turn, max_tokens=150)

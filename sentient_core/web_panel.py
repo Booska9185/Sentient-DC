@@ -56,6 +56,7 @@ DEFAULT_HOTKEYS = {
 }
 
 UNSAFE_GAMEPLAY_HOTKEYS = frozenset({"V"})
+MAX_POST_BODY_BYTES = 1_048_576
 
 
 def normalize_hotkey(raw: object, default: str) -> str:
@@ -173,6 +174,10 @@ class ControlPanelBackend:
             return {"status": lm.status()}
         pose = self._live_pose().get("pose") or {}
         return lm.local_view(pose) or {"mode": "none"}
+
+    def get_map_ground(self, world: str, gx: int, gy: int) -> Optional[bytes]:
+        pose = self._live_pose().get("pose") or {}
+        return self.live_map.ground_tile(pose, world, gx, gy)
 
     @property
     def config_dir(self) -> Path:
@@ -2148,6 +2153,31 @@ class WebControlPanelServer:
                 self.end_headers()
                 self.wfile.write(body)
 
+            def _validate_post(self) -> bool:
+                origin = self.headers.get("Origin")
+                if origin:
+                    try:
+                        parsed = urlparse(origin)
+                        same_origin = (parsed.scheme == "http" and parsed.hostname in {"127.0.0.1", "localhost"}
+                                       and parsed.netloc.casefold() == self.headers.get("Host", "").casefold())
+                    except ValueError:
+                        same_origin = False
+                    if not same_origin:
+                        self._send_json({"error": "Cross-origin POST rejected"}, status=403)
+                        return False
+                try:
+                    length = int(self.headers.get("Content-Length") or 0)
+                except ValueError:
+                    self._send_json({"error": "Invalid Content-Length"}, status=400)
+                    return False
+                if length < 0:
+                    self._send_json({"error": "Invalid Content-Length"}, status=400)
+                    return False
+                if length > MAX_POST_BODY_BYTES:
+                    self._send_json({"error": "Request body too large"}, status=413)
+                    return False
+                return True
+
             def _read_json(self) -> dict[str, Any]:
                 length = int(self.headers.get("Content-Length") or 0)
                 if length <= 0:
@@ -2171,7 +2201,11 @@ class WebControlPanelServer:
                         self._send_html(_panel_html())
                     elif path.startswith("/asset/"):
                         asset_key = unquote(path[len("/asset/"):]).strip("/")
-                        png = backend.assets.png(asset_key)
+                        key = asset_key.lower()
+                        texture = None
+                        if key.startswith("raw/textures/") and not key.startswith("raw/textures/interface/"):
+                            texture = backend.live_map._texture_colors()
+                        png = backend.assets.png(asset_key, read_texture=texture.read if texture else None)
                         if png is None:
                             self._send_json({"error": "Asset not found"}, status=404)
                         else:
@@ -2224,6 +2258,19 @@ class WebControlPanelServer:
                         ids = [int(v) for v in (qs.get("ids") or [""])[0].split(",") if v.strip().isdigit()][:2000]
                         lm = backend.live_map
                         self._send_json_gz(lm.shapes(ids) if lm.ready() else {"shapes": {}, "pending": len(ids)})
+                    elif path == "/api/map/ground":
+                        world = (qs.get("w") or [""])[0]
+                        try:
+                            gx = int((qs.get("x") or [""])[0])
+                            gy = int((qs.get("y") or [""])[0])
+                        except ValueError:
+                            blob = None
+                        else:
+                            blob = backend.get_map_ground(world, gx, gy)
+                        if blob is None:
+                            self._send_json({"error": "Ground tile unavailable"}, status=404)
+                        else:
+                            self._send_bytes(blob, "application/octet-stream")
                     elif path == "/api/map/terrain":
                         blob = backend.live_map.terrain((qs.get("w") or [""])[0]) if backend.live_map.ready() else None
                         if blob is None:
@@ -2236,6 +2283,8 @@ class WebControlPanelServer:
                     self._send_json({"error": str(exc)}, status=500)
 
             def do_POST(self) -> None:
+                if not self._validate_post():
+                    return
                 if _npc_dm_web is not None and _npc_dm_web.handle(self, "POST"):  # npc-engine: the DM page
                     return
                 parsed = urlparse(self.path)

@@ -307,7 +307,7 @@ def init_voice_config(env_dict: dict) -> None:
     )
 
 
-def _wait_for_xtts_ready(base_url: str, max_wait_seconds: float = 30.0) -> bool:
+def _wait_for_xtts_ready(base_url: str, max_wait_seconds: float = 120.0) -> bool:
     """Poll XTTS /status until it reports 'ok', or False on timeout."""
     status_url = base_url.rstrip("/") + "/status"
     deadline = time.monotonic() + max_wait_seconds
@@ -361,7 +361,7 @@ def _post_xtts(text: str, speaker_wav: str, req_id: str) -> str:
             last_exc = exc
             if exc.code == 503 and not retried_503:
                 retried_503 = True
-                if _wait_for_xtts_ready(_config.xtts.service_url, max_wait_seconds=30.0):
+                if _wait_for_xtts_ready(_config.xtts.service_url, max_wait_seconds=120.0):
                     continue
                 raise VoiceServiceUnavailableError("NPC voices are still loading") from exc
             if exc.code == 503:

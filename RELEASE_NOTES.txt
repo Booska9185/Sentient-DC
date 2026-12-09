@@ -1,3 +1,16 @@
+Sentient DC 2.1
+
+- The local map draws the real buildings, roads, fences and props with their original game textures and texture coordinates.
+- Normal maps bring out surface detail where available. Interior cutaways keep their textures.
+- Nearby terrain loads in 512 × 512 tiles baked from the game's landscape textures. The closest ground sharpens first.
+
+After updating, restart Sentient and hard-refresh the control panel with Ctrl+F5. Nearby terrain detail loads as you open the local map.
+
+Sentient DC 1.1.5
+Fallout 3 1.7.0.3 + FOSE 1.2.2 beta 2 or 1.3
+
+Ambient conversations look for candidates within 450 game units in the same area and on the same floor. When an NPC needs to walk over, they use normal game navigation and must get within 170 units before the scene starts. The conversation director picks who speaks. After the conversation, participants return to their routines and have a cooldown before they can join another scene.
+
 Sentient DC 1.1.4
 Fallout 3 1.7.0.3 + FOSE 1.2.2 beta 2 or 1.3 (no DLC required; all DLCs supported)
 
@@ -69,3 +82,10 @@ F7 opens and closes the microphone once per press. It does not open a menu. F6 t
 The first time an NPC answers, they say their own name in a natural sentence. Animals and every other creature speak real English sentences. Creature speech can be turned off in Settings.
 
 The burnt-orange desert control panel ships with Sentient Vegas. Sentient DC keeps the Vault green Pip-Boy.
+Sentient DC 1.1.5
+Fallout 3 1.7.0.3 + FOSE 1.2.2 beta 2 or 1.3 (no DLC required; all DLCs supported)
+
+Fixed
+- Forced-conversation walkers now re-evaluate a stale idle package and retry a stalled walk. A command that the engine rejects is removed from the cast instead of producing a fake conversation.
+- Ambient conversations ask for natural 2-3 sentence replies with room for substance instead of turning every exchange into a one-liner.
+

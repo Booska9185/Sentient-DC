@@ -246,10 +246,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.split("?", 1)[0].rstrip("/") != "/tts_to_audio":
             self._json(404, {"error": "not found"})
             return
-        if ENGINE is None or ENGINE.model is None:
-            MODEL_READY.wait(28.0)
-        if ENGINE is None or ENGINE.model is None:
-            self._json(503, {"error": "voice model is still loading"})
+        if not MODEL_READY.is_set() or ENGINE is None or ENGINE.model is None:
+            self._json(503, {"error": "voice model is loading or warming up"})
             return
         try:
             req = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0) or 0)) or b"{}")
@@ -290,10 +288,10 @@ def main() -> int:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
         ENGINE.load()
-        STATUS["status"] = "ok"
-        MODEL_READY.set()
         if ENGINE.speakers():
             ENGINE.synthesize("Watch yourself out in the Capital Wasteland.", ENGINE.speakers()[0], "en")
+        STATUS["status"] = "ok"
+        MODEL_READY.set()
     except Exception:
         STATUS["status"] = "error"
         log.exception("Could not load XTTS v2")
