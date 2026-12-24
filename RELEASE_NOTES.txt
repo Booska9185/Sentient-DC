@@ -1,3 +1,14 @@
+Sentient DC 2.2
+Fallout 3 1.7.0.3 + FOSE 1.2.2 beta 2 or 1.3
+
+- Dialogue uses exact actor identity, nearby observation, role and game records; scene replies are validated before playback.
+- Direct dialogue, player-led Auto dialogue, Listen and ambient barks have stronger speaker and event validation.
+- Save memory follows an exact native, persistent checkpoint token when stock FOSE lacks a save callback. Restoring an older save no longer inherits future-branch events.
+- The native save-completion hook activates only on the verified 1.7.0.3 instruction signature. Unsupported or unsettled saves fail closed rather than claiming a checkpoint. Finish active dialogue before saving to capture a stable checkpoint.
+- Existing textured local map fidelity (512 x 512 nearby terrain tiles and original texture repeats) is preserved, with clearer actor labels, floor/roof controls and snapshot timestamps.
+- Installer copies its release manifest and preserves existing user configuration and memory.
+- Stock GOG 1.7.0.3/FOSE 1.2.2 tested: real game save A, subsequent save B, process restart, load A and verified SQLite exclusion of B. Native dialogue modes were also tested. Other exact runtime variants are not newly certified by this test.
+
 Sentient DC 2.1
 
 - The local map draws the real buildings, roads, fences and props with their original game textures and texture coordinates.

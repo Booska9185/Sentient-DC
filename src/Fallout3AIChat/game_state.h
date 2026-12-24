@@ -27,6 +27,7 @@ struct ActorInfo {
     double health = 0.0;
     double disposition = -1.0;  // toward the player; -1 when the engine reported nothing
     float distance = 0.0f;
+    float x = 0.0f, y = 0.0f, z = 0.0f;
 };
 
 struct InvItem {
@@ -61,11 +62,14 @@ bool Describe(TESObjectREFR* ref, ActorInfo& out);
 bool CanActorSpeak(const ActorInfo& actor);
 bool ReadActiveDialogMenu(DialogMenuLine& out);
 std::vector<ActorInfo> NearbyActors(float radius, std::size_t limit);
+std::vector<ActorInfo> NearbyActors(float radius);  // every loaded actor in range
+std::vector<ActorInfo> LoadedActors();              // every engine high-process actor, with no player-radius filter
 std::vector<ActorInfo> NearbyCorpses(float radius, std::size_t limit);
 std::vector<InvItem> ActorItems(TESObjectREFR* ref);
 float ActorDistance(TESObjectREFR* a, TESObjectREFR* b);
 bool RefPosition(TESObjectREFR* ref, float& x, float& y, float& z);  // world position; false when unreadable
 bool RefHeadingDegrees(TESObjectREFR* ref, float& degrees);         // rotZ in degrees, as SetAngle Z takes it
+void SetHeadingDegrees(TESObjectREFR* ref, float degrees);          // write rotZ; SetAngle is ignored while restrained
 TESObjectREFR* NearestActor(float radius);
 std::string CellName();
 std::string PlayerPoseJson();  // live map: {x,y,z,heading,cell_id,cell_name,interior,world_id,world_name} or null
@@ -83,16 +87,19 @@ std::string WeatherText();
 std::string PlayerDataJson();
 std::string TargetDataJson(const ActorInfo& actor);
 std::string NearbyJson(float radius);
+std::string CellObjectsJson(float radius);
 std::string HeardNearbyJson(float range);
 
 // Engine condition evaluators (the same ones the game's scripts and dialogue conditions use).
 bool HasLineOfSight(TESObjectREFR* from, TESObjectREFR* to);
 bool Detects(TESObjectREFR* who, TESObjectREFR* target);
 bool InCombat(TESObjectREFR* ref);
+TESObjectREFR* CombatTargetOf(TESObjectREFR* ref);  // live GetCombatTarget; null when none / unreadable
 bool WeaponOut(TESObjectREFR* ref);
 bool Sneaking(TESObjectREFR* ref);
 bool Talking(TESObjectREFR* ref);
 bool Sleeping(TESObjectREFR* ref);
+double SitState(TESObjectREFR* ref);
 bool UsingFurniture(TESObjectREFR* ref);
 bool Restrained(TESObjectREFR* ref);
 bool IsPlayerTeammate(TESObjectREFR* ref);  // GetPlayerTeammate
@@ -105,7 +112,7 @@ bool SameInteriorCell(TESObjectREFR* a, TESObjectREFR* b);
 bool SamePlace(TESObjectREFR* a, TESObjectREFR* b);  // same interior cell, or outdoors in the same worldspace
 // Can the player hear someone speaking at a normal voice? Walls and floors block it (2026-12-07). Used both to pick
 // conversations the player can overhear and to decide whether each world-talk line is heard at all.
-enum class Hearing { Heard, TooFar, Blocked, OtherPlace };
+enum class Hearing { Heard, TooFar, Blocked, OtherPlace, SceneUnavailable };
 Hearing PlayerHears(TESObjectREFR* who, float range);
 const char* HearingText(Hearing h);
 double GameHour();
@@ -124,6 +131,13 @@ struct QuestStage {
 std::vector<QuestStage> RunningQuestStages();
 
 // Finds a TESGlobal by editor name (globals keep their names at runtime); returns its value slot or null.
+TESObjectREFR* ConversationTravelMarker(std::uint32_t* markerId = nullptr);
+bool PlaceConversationTravelMarker(TESObjectREFR* marker, TESObjectREFR* anchor);
+std::uint32_t ConversationTravelPackageId();
+std::uint32_t ConversationTravelPackageId(int walkerIndex);
+bool ConversationTravelActive(TESObjectREFR* actor);
+bool ConversationTravelActive(TESObjectREFR* actor, std::uint32_t packageId);
+bool ConversationSight(TESObjectREFR* a, TESObjectREFR* b);
 float* FindGlobalValue(const char* editorName, std::uint32_t* formId = nullptr);
 
 }  // namespace fo3ai

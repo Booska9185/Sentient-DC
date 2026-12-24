@@ -9,11 +9,17 @@
 
 #include "presentation.h"
 
+class TESObjectREFR;
+
 namespace fo3ai {
 
-using ConsoleRunner = void (*)(const char* line);
+// True when the line compiled. Callers can check the game state for its effect.
+using ConsoleRunner = bool (*)(const char* line, TESObjectREFR* target);
 
 void ControllerInit(ConsoleRunner runner);
+void ControllerSetSaveReceiptHook(bool active);
+bool ControllerNativeSaveReceipts();
+void ControllerOnEngineSaveReceipt(const char* name);
 void ControllerFrame();                         // game thread, every frame
 LineFate WorldLineFate(std::uint32_t refId, std::uint32_t sceneRequest = 0);  // heard, out of earshot, or dropped
 void BeginLineLook(std::uint32_t refId, bool toPlayer, std::uint32_t sceneRequest);
@@ -27,6 +33,8 @@ void ControllerOnNewGame();
 // NPCs a conversation holds in place (SetRestrained 1) are saved restrained: the co-save lists them and the load lets
 // them go again once they are near.
 std::vector<std::uint32_t> ControllerHeldActors();
+std::vector<std::uint32_t> ControllerWalkingActors();
+void ControllerReleaseTravelAfterLoad(const std::vector<std::uint32_t>& ids);
 void ControllerReleaseAfterLoad(const std::vector<std::uint32_t>& ids);
 
 }  // namespace fo3ai

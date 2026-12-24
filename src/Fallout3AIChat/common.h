@@ -71,6 +71,7 @@ constexpr std::uintptr_t kScriptCtor = 0x00517010;          // Script::Script() 
 constexpr std::uintptr_t kFormMarkTemporary = 0x004553B0;   // TESForm::MarkAsTemporary() (thiscall)
 constexpr std::uintptr_t kScriptSetText = 0x00517450;       // Script::SetText(const char*) (thiscall)
 constexpr std::uintptr_t kScriptRun = 0x00518D30;           // Script::Run(context, 1 = console, TESObjectREFR*) (thiscall)
+constexpr std::size_t kScriptRunRefOffset = 0xF0;           // Console_RunScriptLine passes *(g_interfaceManager + 0xF0)
 constexpr std::uintptr_t kScriptDtor = 0x00519960;          // Script::~Script() (thiscall)
 constexpr std::uintptr_t kFaceGenEeeSlot = 0x00F65AB4;      // FaceGen name table 0x00F65A08, entry 43 (phoneme 5)
 constexpr std::uintptr_t kFaceGenEeeName = 0x00DFBC58;      // its vanilla value: "Eee"

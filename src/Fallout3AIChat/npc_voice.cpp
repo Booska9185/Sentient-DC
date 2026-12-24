@@ -1,3 +1,4 @@
+#include <chrono>
 #include "npc_voice.h"
 
 #include <atomic>
@@ -22,6 +23,8 @@ namespace {
 
 constexpr std::uint32_t kSlotCount = 16;
 constexpr std::uint32_t kLocalInfoBase = 0x000810;  // Sentient.esp INFO records 0x..000810 - 0x..00081F
+// How long the worker waits for a stable daemon .ogg/.lip pair before failing the ticket.
+constexpr int kSourcePairWaitMs = 8000;
 
 struct Job {
     std::uint32_t ticket = 0;
@@ -59,7 +62,7 @@ constexpr std::size_t kHighProcessSpeechStartVtableSlot = 0x30C / sizeof(std::ui
 constexpr std::size_t kHighProcessSpeechFinishVtableSlot = 0x314 / sizeof(std::uintptr_t);
 constexpr std::uintptr_t kLookupFormById = 0x00455190;
 
-void (*g_run)(const char*) = nullptr;
+bool g_consoleAvailable = false;
 std::map<std::string, std::string> g_voiceTypeEdid;        // 8-hex voice type form id -> editor id
 std::map<std::string, std::string> g_voiceTypeByLocalOffset;  // 24-bit local form id -> unique editor id (DLC load-order fallback)
 float* g_slotGlobal = nullptr;
@@ -67,6 +70,7 @@ std::uint32_t g_espModIndex = 0;
 bool g_checked = false;
 std::uint32_t g_nextTicket = 1;
 std::uint32_t g_slotCursor = 0;
+long long g_slotBusyUntilTick[kSlotCount] = {};
 
 std::mutex g_lock;
 std::condition_variable g_wake;
@@ -130,11 +134,15 @@ void Work(const Job& job) {
     std::uint64_t lastOggBytes = 0;
     std::uint64_t lastLipBytes = 0;
     int stablePolls = 0;
-    for (int waited = 0; waited < 2000; waited += 50) {
+    bool sawOgg = false;
+    bool sawLip = false;
+    for (int waited = 0; waited < kSourcePairWaitMs; waited += 50) {
         WIN32_FILE_ATTRIBUTE_DATA ogg{}, lip{};
-        bool present = GetFileAttributesExA((job.srcBase + ".ogg").c_str(), GetFileExInfoStandard, &ogg) != 0 &&
-                       GetFileAttributesExA((job.srcBase + ".lip").c_str(), GetFileExInfoStandard, &lip) != 0;
-        if (present) {
+        const bool hasOgg = GetFileAttributesExA((job.srcBase + ".ogg").c_str(), GetFileExInfoStandard, &ogg) != 0;
+        const bool hasLip = GetFileAttributesExA((job.srcBase + ".lip").c_str(), GetFileExInfoStandard, &lip) != 0;
+        sawOgg = sawOgg || hasOgg;
+        sawLip = sawLip || hasLip;
+        if (hasOgg && hasLip) {
             ULARGE_INTEGER oggSize{};
             oggSize.LowPart = ogg.nFileSizeLow;
             oggSize.HighPart = ogg.nFileSizeHigh;
@@ -149,10 +157,12 @@ void Work(const Job& job) {
                 lastOggBytes = oggBytes;
                 lastLipBytes = lipBytes;
                 if (stablePolls >= 3) {
-                    Log("NPC voice: source pair ready ticket=%u ogg=%llu lip=%llu", job.ticket,
-                        static_cast<unsigned long long>(oggBytes), static_cast<unsigned long long>(lipBytes));
+                    Log("NPC voice: source pair ready ticket=%u ogg=%llu lip=%llu waited=%dms", job.ticket,
+                        static_cast<unsigned long long>(oggBytes), static_cast<unsigned long long>(lipBytes), waited);
                     break;
                 }
+            } else {
+                stablePolls = 0;
             }
         } else {
             stablePolls = 0;
@@ -162,13 +172,15 @@ void Work(const Job& job) {
         Sleep(50);
     }
     if (stablePolls < 3) {
-        Log("NPC voice: source pair was not stable before timeout ticket=%u; not copying", job.ticket);
+        Log("NPC voice ERROR: source pair not ready ticket=%u waited=%dms ogg=%s lip=%s; failing without Speakers-first race",
+            job.ticket, kSourcePairWaitMs, sawOgg ? "seen" : "missing", sawLip ? "seen" : "missing");
         std::lock_guard<std::mutex> lk(g_lock);
         g_states[job.ticket] = SlotState::Failed;
         return;
     }
     bool ok = true;
-    Log("NPC voice: copying ticket=%u dir=%s id=%s", job.ticket, job.destDir.c_str(), local);
+    bool runtimeOk = true;
+    Log("NPC voice: copying ticket=%u dir=%s", job.ticket, job.destDir.c_str());
     for (const char* ext : {".ogg", ".lip"}) {
         std::string src = job.srcBase + ext;
         if (GetFileAttributesA(src.c_str()) == INVALID_FILE_ATTRIBUTES) {
@@ -186,20 +198,24 @@ void Work(const Job& job) {
         // quest-prefixed response name. Refresh both so an old generated line
         // cannot win while the new subtitle is already visible.
         for (const char* prefix : {"SentTopic_", "SentQ_SentTopic_"}) {
-            for (const char* id : {local, runtime}) {
-                if (id != runtime && std::strcmp(id, runtime) == 0) continue;
-                const std::string destination = job.destDir + prefix + id + "_1" + ext;
-                const bool copied = CopyOne(src, destination);
-                const bool verified = copied && FileMatches(destination, sourceBytes);
-                ok = verified && ok;
-                if (!verified)
-                    Log("NPC voice ERROR: runtime file verification failed ticket=%u path=%s", job.ticket, destination.c_str());
+            const std::string localPath = job.destDir + prefix + local + "_1" + ext;
+            const bool localCopied = CopyOne(src, localPath);
+            ok = localCopied && FileMatches(localPath, sourceBytes) && ok;
+            if (!localCopied || !FileMatches(localPath, sourceBytes))
+                Log("NPC voice ERROR: local runtime file verification failed path=%s", localPath.c_str());
+            if (job.modIndex) {
+                const std::string runtimePath = job.destDir + prefix + runtime + "_1" + ext;
+                const bool runtimeCopied = CopyOne(src, runtimePath);
+                runtimeOk = runtimeCopied && FileMatches(runtimePath, sourceBytes) && runtimeOk;
+                if (!runtimeCopied || !FileMatches(runtimePath, sourceBytes))
+                    Log("NPC voice ERROR: loaded-form runtime file verification failed path=%s", runtimePath.c_str());
             }
         }
     }
-    Log("NPC voice: copy result ticket=%u ok=%d", job.ticket, ok ? 1 : 0);
+    const bool ready = ok && (!job.modIndex || runtimeOk);
+    Log("NPC voice: copy result ticket=%u local=%d runtime=%d ready=%d", job.ticket, ok ? 1 : 0, runtimeOk ? 1 : 0, ready ? 1 : 0);
     std::lock_guard<std::mutex> lk(g_lock);
-    g_states[job.ticket] = ok ? SlotState::Ready : SlotState::Failed;
+    g_states[job.ticket] = ready ? SlotState::Ready : SlotState::Failed;
 }
 
 void WorkerMain() {
@@ -272,9 +288,21 @@ bool NativeSpeechLoad(const Job& job, std::uint32_t speakerRefId) {
 
     std::string nativePath = job.destDir + "SentQ_SentTopic_" + runtime + "_1.ogg";
     if (!FileBytes(nativePath)) nativePath = job.destDir + "SentQ_SentTopic_" + local + "_1.ogg";
+    if (!FileBytes(nativePath)) nativePath = job.destDir + "SentTopic_" + runtime + "_1.ogg";
+    if (!FileBytes(nativePath)) nativePath = job.destDir + "SentTopic_" + local + "_1.ogg";
     if (!FileBytes(nativePath)) {
         Log("NPC voice ERROR: native speech OGG is absent ref=%08X", speakerRefId);
         return false;
+    }
+    {
+        std::string lipPath = nativePath;
+        const std::size_t dot = lipPath.find_last_of('.');
+        if (dot != std::string::npos) lipPath.replace(dot, std::string::npos, ".lip");
+        else lipPath += ".lip";
+        if (!FileBytes(lipPath)) {
+            Log("NPC voice ERROR: native speech LIP is absent ref=%08X path=%s", speakerRefId, lipPath.c_str());
+            return false;
+        }
     }
 
     const std::string root = GameRoot();
@@ -337,12 +365,13 @@ bool NativeSpeechLoad(const Job& job, std::uint32_t speakerRefId) {
 
 }  // namespace
 
-void NpcVoiceInit(void (*runLine)(const char*)) {
-    g_run = runLine;
+void NpcVoiceInit(bool consoleAvailable) {
+    g_consoleAvailable = consoleAvailable;
     LoadVoiceTypes();
     // Detached, like the IPC workers: a running thread left in a global std::thread aborts the game when it quits.
     if (!g_running.exchange(true)) std::thread(WorkerMain).detach();
-    Log("NPC voice: %u voice types known, console %s", static_cast<unsigned>(g_voiceTypeEdid.size()), g_run ? "ok" : "missing");
+    Log("NPC voice: %u voice types known, console %s", static_cast<unsigned>(g_voiceTypeEdid.size()),
+        g_consoleAvailable ? "ok" : "missing");
 }
 
 void NpcVoiceStop() {
@@ -351,7 +380,7 @@ void NpcVoiceStop() {
 }
 
 bool NpcVoiceAvailable() {
-    if (!g_run) return false;
+    if (!g_consoleAvailable) return false;
     if (!g_slotGlobal) {
         std::uint32_t fid = 0;
         g_slotGlobal = FindGlobalValue("SentSlot", &fid);
@@ -383,7 +412,18 @@ std::uint32_t NpcVoicePrepare(const std::string& audioFileRel, std::uint32_t voi
     if (dot != std::string::npos) rel = rel.substr(0, dot);
     Job job;
     job.ticket = g_nextTicket++;
-    job.slot = g_slotCursor++ % kSlotCount;
+    {
+        std::lock_guard<std::mutex> lk(g_lock);
+        const long long nowTick = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+        std::uint32_t chosen = g_slotCursor % kSlotCount;
+        for (std::uint32_t probe = 0; probe < kSlotCount; ++probe) {
+            const std::uint32_t cand = (g_slotCursor + probe) % kSlotCount;
+            if (nowTick >= g_slotBusyUntilTick[cand]) { chosen = cand; break; }
+        }
+        g_slotCursor = (chosen + 1) % kSlotCount;
+        g_slotBusyUntilTick[chosen] = nowTick + 25000LL;
+        job.slot = chosen;
+    }
     job.srcBase = GameRoot() + "Data\\" + rel;
     job.destDir = GameRoot() + "Data\\Sound\\Voice\\Sentient.esp\\" + edid + "\\";
     job.modIndex = g_espModIndex;
@@ -406,6 +446,15 @@ SlotState NpcVoiceState(std::uint32_t ticket) {
     std::lock_guard<std::mutex> lk(g_lock);
     auto it = g_states.find(ticket);
     return it == g_states.end() ? SlotState::Failed : it->second;
+}
+
+void NpcVoiceFail(std::uint32_t ticket, const char* reason) {
+    if (!ticket) return;
+    std::lock_guard<std::mutex> lk(g_lock);
+    auto it = g_states.find(ticket);
+    if (it == g_states.end() || it->second != SlotState::Pending) return;
+    it->second = SlotState::Failed;
+    Log("NPC voice: ticket=%u marked Failed (%s)", ticket, reason ? reason : "unspecified");
 }
 
 void NpcVoiceCutDialogue(std::uint32_t speakerRefId) {
@@ -435,7 +484,7 @@ void NpcVoiceCutDialogue(std::uint32_t speakerRefId) {
 }
 
 bool NpcVoiceSpeak(std::uint32_t ticket, std::uint32_t speakerRefId, bool toPlayer) {
-    if (!g_slotGlobal || !g_run || !speakerRefId) return false;
+    if (!g_slotGlobal || !g_consoleAvailable || !speakerRefId) return false;
     std::uint32_t slot = 0;
     Job job;
     {
@@ -453,15 +502,28 @@ bool NpcVoiceSpeak(std::uint32_t ticket, std::uint32_t speakerRefId, bool toPlay
     char local[16], runtime[16];
     std::snprintf(local, sizeof(local), "%08X", kLocalInfoBase + job.slot);
     std::snprintf(runtime, sizeof(runtime), "%08X", (job.modIndex << 24) | (kLocalInfoBase + job.slot));
-    for (const char* prefix : {"SentTopic_", "SentQ_SentTopic_"}) {
-        for (const char* id : {local, runtime}) {
-            if (id != runtime && std::strcmp(id, runtime) == 0) continue;
-            const std::string path = job.destDir + prefix + id + "_1.ogg";
-            if (!FileBytes(path)) {
-                Log("NPC voice ERROR: verified voice file is absent before SayTo ticket=%u path=%s", ticket, path.c_str());
-                return false;
+    // NativeSpeechLoad only needs one complete pair. Requiring every name form used to fail
+    // Ready tickets into Speakers-instead-of-mouth even when a valid OGG/LIP existed.
+    bool havePair = false;
+    for (const char* prefix : {"SentQ_SentTopic_", "SentTopic_"}) {
+        const std::string oggLocal = job.destDir + prefix + local + "_1.ogg";
+        const std::string lipLocal = job.destDir + prefix + local + "_1.lip";
+        if (FileBytes(oggLocal) && FileBytes(lipLocal)) {
+            havePair = true;
+            break;
+        }
+        if (job.modIndex) {
+            const std::string oggRuntime = job.destDir + prefix + runtime + "_1.ogg";
+            const std::string lipRuntime = job.destDir + prefix + runtime + "_1.lip";
+            if (FileBytes(oggRuntime) && FileBytes(lipRuntime)) {
+                havePair = true;
+                break;
             }
         }
+    }
+    if (!havePair) {
+        Log("NPC voice ERROR: no verified OGG/LIP pair before native load ticket=%u dir=%s", ticket, job.destDir.c_str());
+        return false;
     }
     try {
         *g_slotGlobal = static_cast<float>(slot);

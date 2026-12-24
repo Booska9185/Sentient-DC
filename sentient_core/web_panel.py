@@ -151,11 +151,23 @@ class ControlPanelBackend:
                 data = {"pose": dict(pose), "actors": [], "at": 0}
         return data
 
+    def _named_map_actors(self, actors: Any) -> list[Any]:
+        names = self._assigned_actor_names()
+        named: list[Any] = []
+        for raw in actors or []:
+            if not isinstance(raw, Mapping):
+                named.append(raw)
+                continue
+            actor = dict(raw)
+            actor["name"] = self._display_actor_name(actor, names)
+            named.append(actor)
+        return named
+
     def get_map(self) -> dict[str, Any]:
         lm = self.live_map
         feed = self._live_pose()
         pose = feed.get("pose") or {}
-        out: dict[str, Any] = {"status": lm.status(), "pose": pose or None, "actors": feed.get("actors") or [],
+        out: dict[str, Any] = {"status": lm.status(), "pose": pose or None, "actors": self._named_map_actors(feed.get("actors") or []),
                                "age": round(time.time() - float(feed.get("at") or 0), 1) if feed.get("at") else None}
         if lm.ready():
             from . import live_map
@@ -196,10 +208,19 @@ class ControlPanelBackend:
 
     def _display_actor_name(self, ent: Mapping[str, Any], names: dict[str, str]) -> str:
         vanilla = str(ent.get("name") or "Unknown")
-        ref = str(ent.get("refId") or ent.get("instance_id") or "").lower()
-        base = str(ent.get("id") or "").lower().removeprefix("0x")
-        for key in (f"{base}#{ref}" if base and ref else "", ref):
-            shown = names.get(key) if key else ""
+        ref = str(ent.get("refId") or ent.get("instance_id") or "").lower().removeprefix("0x")
+        base = str(ent.get("base") or ent.get("id") or "").lower().removeprefix("0x")
+        # The live map puts the reference form in id and has no refId. character_names is also keyed by that ref alone.
+        pose_id = str(ent.get("id") or "").lower().removeprefix("0x")
+        keys = []
+        if base and ref:
+            keys.append(f"{base}#{ref}")
+        if ref:
+            keys.append(ref)
+        elif pose_id:
+            keys.append(pose_id)
+        for key in keys:
+            shown = names.get(key) or ""
             if shown:
                 return shown
         return vanilla
@@ -276,15 +297,18 @@ class ControlPanelBackend:
         env_file = self.env_path if self.env_path.exists() else (self.root / "env_template.txt")
         values: dict[str, str] = {}
         for key in EDITABLE_SETTING_KEYS:
+            if key in DEFAULT_HOTKEYS: continue
             val = read_setting(key, environ={}, env_path=env_file)
             if val is not None:
                 values[key] = val
+        disk = self._read_json_file(self.config_dir / "hotkeys.json")
+        disk = disk if isinstance(disk, dict) else {}
         for hk, default_val in DEFAULT_HOTKEYS.items():
-            values[hk] = normalize_hotkey(values.get(hk, default_val), default_val)
+            values[hk] = normalize_hotkey(disk.get(hk, default_val), default_val)
         values.setdefault("API_PROVIDER", "local")
         values.setdefault("LOCAL_LLM_URL", "http://127.0.0.1:1234/v1")
-        values.setdefault("LOCAL_LLM_MODEL", "google/gemma-4-12b-qat")
-        values.setdefault("OPENROUTER_MODEL", "anthropic/claude-3.5-sonnet")
+        values.setdefault("LOCAL_LLM_MODEL", "google/gemma-4-e2b")
+        values.setdefault("OPENROUTER_MODEL", "")
         values.setdefault("MIC_ENABLED", "true")
         values.setdefault("VOICE_OUTPUT_ENABLED", "false")
         values.setdefault("AMBIENT_BARKS_ENABLED", "true")
@@ -341,9 +365,11 @@ class ControlPanelBackend:
             self.env_path.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
 
             # Also persist hotkeys JSON for engine adapters
+            disk = self._read_json_file(self.config_dir / "hotkeys.json")
             hotkeys_payload = {
-                hk: clean_updates.get(hk) or self.get_settings()["settings"].get(hk, default_val)
-                for hk, default_val in DEFAULT_HOTKEYS.items()
+                **(disk if isinstance(disk, dict) else {}),
+                **{hk: clean_updates.get(hk) or self.get_settings()["settings"].get(hk, default_val)
+                   for hk, default_val in DEFAULT_HOTKEYS.items()}
             }
             self.config_dir.mkdir(parents=True, exist_ok=True)
             (self.config_dir / "hotkeys.json").write_text(
@@ -449,9 +475,9 @@ class ControlPanelBackend:
         )
         provider = settings.get("API_PROVIDER", "local")
         if provider == "local":
-            active_model = settings.get("LOCAL_LLM_MODEL", "google/gemma-4-12b-qat")
+            active_model = settings.get("LOCAL_LLM_MODEL", "google/gemma-4-e2b")
         elif provider == "openrouter":
-            active_model = settings.get("OPENROUTER_MODEL", "anthropic/claude-3.5-sonnet")
+            active_model = settings.get("OPENROUTER_MODEL", "")
         else:
             active_model = settings.get("PRIMARY_MODEL", "gemini-2.5-flash")
 
@@ -469,6 +495,7 @@ class ControlPanelBackend:
             "voice_enabled": settings.get("VOICE_OUTPUT_ENABLED", "false").lower() == "true",
             "voice_ready": voice_ready,
             "active_world_id": active_world,
+            "snapshot_at": self._snapshot_at(env_json) if player_summary else None,
             "active_timeline_id": self.selected_timeline_id(active_world),
             "active_cell": active_cell,
             "weather": weather,
@@ -1015,6 +1042,13 @@ class ControlPanelBackend:
         except Exception:
             return None
 
+    @staticmethod
+    def _snapshot_at(path: Path) -> str | None:
+        try:
+            return datetime.fromtimestamp(path.stat().st_mtime, tz=timezone.utc).isoformat()
+        except OSError:
+            return None
+
     def get_character(self, world_id: str = "") -> dict[str, Any]:
         """The player's character sheet, from the live environment snapshot (Morrowind parity)."""
         wid = _safe_id(world_id or self.active_world_id())
@@ -1028,7 +1062,7 @@ class ControlPanelBackend:
             if player.get(key) not in (None, ""):
                 sheet[key] = player[key]
         for key in ("name", "race", "level", "bounty", "reputation", "karma", "gender", "gold", "caps"):
-            if sheet.get(key) in (None, "") and player.get(key) not in (None, ""):
+            if player.get(key) not in (None, ""):
                 sheet[key] = player[key]
         if not sheet.get("class") and player.get("class"):
             sheet["class"] = {"name": player.get("class"), "major": [], "minor": []}
@@ -1050,12 +1084,15 @@ class ControlPanelBackend:
                     stats_out[cond_key] = limbs[limb_key]
         if stats_out:
             sheet["stats"] = stats_out
-        if not sheet.get("factions") and isinstance(player.get("factions"), list):
+        if isinstance(player.get("factions"), list):
             sheet["factions"] = player["factions"]
         sheet["perks"] = list(player.get("perks") or sheet.get("perks") or [])
         sheet["companions"] = list(player.get("companions") or sheet.get("companions") or [])
-        sheet["active_quests"] = player.get("active_quests") or player.get("quests") or []
-        sheet["inventory"] = player.get("inventory") or []
+        sheet["snapshot_at"] = self._snapshot_at(wdir / "environment.json") if player else None
+        sheet["active_quests"] = player.get("active_quests", player.get("quests")) or []
+        inventory = player.get("inventory")
+        sheet["inventory"] = [dict(i) for i in inventory if isinstance(i, Mapping)] if isinstance(inventory, list) else []
+        sheet["inventory_reported"] = isinstance(inventory, list)
         sheet["equipment"] = player.get("equipped_gear") or player.get("equipment") or []
         sheet["cell"] = (env or {}).get("active_cell") if isinstance(env, Mapping) else None
         sheet["world_id"] = wid
@@ -1072,7 +1109,7 @@ class ControlPanelBackend:
         return {
             "world_id": wid,
             "timeline_id": self.selected_timeline_id(wid),
-            "journal": journal,
+            "journal": journal, "snapshot_at": character.get("snapshot_at"),
             "vanilla_quests": journal,
             "organic": organic,
             "organic_quests": organic,
@@ -1085,11 +1122,14 @@ class ControlPanelBackend:
         inventory = list(character.get("inventory") or [])
         caps = character.get("caps")
         if caps in (None, ""):
-            caps = prompt_generator._fo3_caps_count(inventory)
+            caps = next((item.get("count", item.get("quantity")) for item in inventory
+                         if str(item.get("id", "")).lower() == "caps001" or
+                         str(item.get("formId", "")).lower() in ("0x0000000f", "0000000f")), None)
         return {
             "world_id": wid,
             "timeline_id": self.selected_timeline_id(wid),
-            "caps": int(caps or 0),
+            "caps": int(caps) if caps not in (None, "") else None,
+            "snapshot_at": character.get("snapshot_at"),
             "equipment": list(character.get("equipment") or []),
             "inventory": inventory,
         }

@@ -33,6 +33,46 @@ _MAX_CANONICAL_CONTEXT = 1024
 
 processed_req_ids: set[str] = set()
 processed_req_lock = threading.Lock()
+
+# Stock FOSE 1.2/1.3 do not call save serialization. This private native
+# SaveComplete receipt is accepted only for an exact persisted token/active branch.
+_native_save_lock = threading.RLock()
+_NATIVE_TOKEN = re.compile(r"world_FO3Token_[0-9A-F]{18}\Z")
+_WORLD_ID = re.compile(r"world_[A-Za-z0-9_]{1,90}\Z")
+
+def native_save_request(raw):
+    return isinstance(raw, dict) and raw.get("command") in {"save_game","save_checkpoint","quicksave"} and (
+        "native_save_completion" in raw or str(raw.get("world_id","")).startswith("world_FO3Token_"))
+
+def native_save_receipt_error(raw, root=None, *, allow_canonical=False):
+    if not native_save_request(raw):
+        return None
+    token=raw.get("world_id")
+    parent=raw.get("parent_world_id")
+    new=raw.get("new_session_id")
+    name=raw.get("native_save_name")
+    if (raw.get("command")!="save_game" or raw.get("native_save_completion")!="fo3_1_7_0_3"
+        or not isinstance(token,str) or not _NATIVE_TOKEN.fullmatch(token)
+        or any(token[-18+i:-18+i+6 if i<12 else None]=="000000" for i in (0,6,12))
+        or raw.get("save_id")!=token or not isinstance(parent,str) or not _WORLD_ID.fullmatch(parent)
+        or parent==token or not isinstance(new,str) or not _WORLD_ID.fullmatch(new)
+        or not new.startswith(token+"_session_") or new==parent
+        or not isinstance(name,str) or len(name)>255 or len(name)<5 or not name.lower().endswith(".fos")
+        or any(ord(ch)<32 or ch in '<>:"/\\|?*' for ch in name)):
+        return "invalid_native_save_receipt"
+    root=os.path.abspath(root or os.path.join("Data","FOSE","Plugins","Sentient","worlds"))
+    target=os.path.join(root,token)
+    if os.path.exists(os.path.join(target,".frozen")) or (not allow_canonical and os.path.exists(target)):
+        return "duplicate_native_save_receipt"
+    try:
+        with open(os.path.join(root,".active_world.json"),encoding="utf-8") as f:
+            active=json.load(f)
+        if active.get("world_id")!=parent or not os.path.isdir(os.path.join(root,parent)):
+            return "unverified_native_save_parent"
+    except (OSError,ValueError,AttributeError):
+        return "unverified_native_save_parent"
+    return None
+
 _stream_tls = threading.local()
 
 
@@ -200,11 +240,23 @@ def _ensure_request_id(payload: str) -> tuple[str, str]:
 
 
 def handle_socket_connection(conn: socket.socket, addr: tuple, api_key: str, model_name: str) -> None:
+    native_lock_held=False
     try:
         conn.settimeout(5.0)
         payload = read_payload_from_socket(conn)
         if payload and _request_handler:
             payload, _ = _ensure_request_id(payload)
+            try:
+                native_raw=json.loads(payload)
+            except ValueError:
+                native_raw={}
+            if native_save_request(native_raw) or (isinstance(native_raw,dict) and native_raw.get("command") in {"load_game","quickload"} and str(native_raw.get("parent_world_id","")).startswith("world_FO3Token_")):
+                _native_save_lock.acquire()
+                native_lock_held=True
+                why=native_save_receipt_error(native_raw)
+                if why:
+                    print(f"[FO3 IPC] Rejected native save receipt: {why}")
+                    return
             _record_canonical(payload, "fose")
             is_fire_and_forget = False
             try:
@@ -264,6 +316,8 @@ def handle_socket_connection(conn: socket.socket, addr: tuple, api_key: str, mod
     except Exception as exc:
         print(f"[MW IPC ERROR] socket connection from {addr}: {exc}")
     finally:
+        if native_lock_held:
+            _native_save_lock.release()
         try:
             conn.close()
         except Exception:

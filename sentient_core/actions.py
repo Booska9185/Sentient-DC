@@ -118,91 +118,160 @@ def _normalize_item_id(item_id: str) -> str:
 
 
 def _item_aliases(value: Any) -> set[str]:
-    """Return comparable aliases for a record/editor/form/name value."""
     clean = str(value or "").strip().strip("\"'").lower()
     if not clean:
         return set()
-    aliases = {clean, _normalize_item_id(clean).lower()}
+    vals = {clean}
     if clean.startswith("0x"):
-        aliases.add(clean[2:])
-    return {alias for alias in aliases if alias}
+        vals.add(clean[2:])
+    return vals | {_normalize_item_id(v).lower() for v in vals}
+
+
+def _positive_count(value: Any) -> int:
+    if type(value) is int:
+        return max(0, value)
+    if isinstance(value, str) and len(value) <= 12 and value.isascii() and value.isdecimal():
+        return int(value)
+    return 0
 
 
 def _inventory_count(inventory: Any, item_id: str) -> int | None:
-    """Return the known quantity for *item_id*, or ``None`` if no snapshot exists."""
     if not isinstance(inventory, list):
         return None
     wanted = _item_aliases(item_id)
-    total = 0
-    matched = False
-    for entry in inventory:
-        if not isinstance(entry, dict):
-            continue
-        values = (
-            entry.get("id"),
-            entry.get("recordId"),
-            entry.get("formId"),
-            entry.get("name"),
-        )
-        if not any(wanted.intersection(_item_aliases(value)) for value in values):
-            continue
-        matched = True
-        raw_count = entry.get("count") if entry.get("count") is not None else entry.get("quantity")
-        try:
-            total += max(0, int(raw_count or 0))
-        except (TypeError, ValueError):
-            continue
-    return total if matched else 0
+    return sum(_positive_count(entry.get("count", entry.get("quantity")))
+               for entry in inventory if isinstance(entry, dict)
+               and any(wanted & _item_aliases(entry.get(k))
+                       for k in ("id", "recordId", "formId", "name")))
 
 
-def bound_item_transfers(
-    items: list[dict[str, Any]],
-    inventory: Any,
-    *,
-    npc_name: str = "NPC",
-    direction: str = "requested",
-) -> tuple[list[dict[str, Any]], list[str]]:
-    """Keep exchange counts within the actor inventory snapshot.
+def bound_item_transfers(items: list[dict[str, Any]], inventory: Any, *,
+                         npc_name: str = "NPC", direction: str = "requested") -> tuple[list[dict[str, Any]], list[str]]:
+    """Bound proposals by one finite, identity-resolved source inventory ledger.
 
-    ``requested`` items come from the player; ``offered`` items come from the
-    NPC.  A missing/non-list snapshot is treated as untrusted and blocks the
-    transfer instead of allowing the native client to create inventory from a
-    model claim.  The returned reasons are intended for diagnostics/tests.
+    This is proposal-time evidence only; it is not an engine execution receipt.
     """
-    if not items:
-        return [], []
     kept: list[dict[str, Any]] = []
     reasons: list[str] = []
     label = "player inventory" if direction == "requested" else "NPC inventory"
-    for item in items:
+    ledger: dict[str, dict[str, Any]] = {}
+    for entry in inventory if isinstance(inventory, list) else []:
+        if not isinstance(entry, dict):
+            continue
+        fields = {k: str(entry.get(k) or "").strip() for k in ("id", "recordId", "formId", "name")}
+        record = fields["recordId"] or fields["id"] or fields["formId"]
+        if not record:
+            continue
+        key = str(fields["formId"] or record).lower().removeprefix("0x")
+        if "caps001" in _item_aliases(key):
+            key = "caps001"
+        aliases = set().union(*(_item_aliases(v) for v in fields.values()))
+        row = ledger.setdefault(key, {"aliases": set(), "remaining": 0, "record": record, "name": fields["name"]})
+        row["aliases"].update(aliases)
+        row["remaining"] += _positive_count(entry.get("count", entry.get("quantity")))
+    accepted: dict[str, dict[str, Any]] = {}
+    for item in items or []:
         if not isinstance(item, dict):
             continue
         item_id = str(item.get("id") or "").strip()
-        if not item_id:
-            continue
-        try:
-            requested_count = int(item.get("count", 1))
-        except (TypeError, ValueError):
-            requested_count = 0
-        if requested_count <= 0:
+        wanted = _item_aliases(item_id)
+        count = _positive_count(item.get("count", 1))
+        if not wanted or count <= 0:
             reasons.append(f"{item_id}: non-positive count")
             continue
-        available = _inventory_count(inventory, item_id)
-        if available is None:
+        if not isinstance(inventory, list):
             reasons.append(f"{item_id}: {label} snapshot unavailable")
             continue
-        if available <= 0:
-            reasons.append(f"{item_id}: not present in {label}")
+        matches = [key for key, row in ledger.items() if wanted & row["aliases"]]
+        if len(matches) != 1:
+            reasons.append(f"{item_id}: ambiguous inventory identity" if matches else f"{item_id}: not present in {label}")
             continue
-        bounded = min(requested_count, available, MAX_ITEM_TRANSFER_COUNT)
-        if bounded != requested_count:
-            reasons.append(f"{item_id}: bounded {requested_count} to {bounded}")
-        kept_item = dict(item)
-        kept_item["count"] = bounded
-        kept.append(kept_item)
+        key = matches[0]
+        row = ledger[key]
+        if any(is_protected_quest_item(alias) for alias in row["aliases"]):
+            reasons.append(f"{item_id}: protected inventory identity")
+            continue
+        prior = accepted.get(key, {}).get("count", 0)
+        bounded = min(count, row["remaining"], MAX_ITEM_TRANSFER_COUNT - prior)
+        if bounded <= 0:
+            reasons.append(f"{item_id}: not present in {label} or proposal budget exhausted")
+            continue
+        if bounded != count:
+            reasons.append(f"{item_id}: bounded {count} to {bounded}")
+        row["remaining"] -= bounded
+        if key not in accepted:
+            result = dict(item)
+            result.update(id=_normalize_item_id(row["record"]), count=bounded)
+            if row["name"]:
+                result["name"] = row["name"]
+            accepted[key] = result
+            kept.append(result)
+        else:
+            accepted[key]["count"] += bounded
     if reasons:
         print(f"[AI CORE SECURITY] Bounded {direction} item transfer for {npc_name}: {reasons}")
     return kept, reasons
+
+
+def explicit_trade_tag_count(reply: str) -> int:
+    """Count raw trade tags before the legacy parser drops duplicates/protected tags."""
+    return len(re.findall(r"\[\s*(?:" + _GIVE_TAG_PATTERN + "|" + _REQUEST_TAG_PATTERN + r")\s*:", reply, re.IGNORECASE))
+
+
+def validate_trade_proposals(requested_items, offered_items, request_data, *, explicit_count=0):
+    """Reject the complete proposal unless the native snapshot proves its exact stock.
+
+    Dialogue proposals are not execution receipts. Native acceptance must still
+    revalidate the live actor and quantities. Display names are not identities.
+    """
+    if explicit_count and explicit_count != len(requested_items) + len(offered_items):
+        return [], [], ["malformed, duplicate, or protected explicit trade tag"]
+    if requested_items and offered_items:
+        return [], [], ["mixed transfer directions cannot be represented by the native accept UI"]
+    if not requested_items and not offered_items:
+        return [], [], []
+    direction = "player_data" if requested_items else "target_data"
+    source = request_data.get(direction) if isinstance(request_data, dict) else None
+    inventory = source.get("inventory") if isinstance(source, dict) else None
+    if not isinstance(inventory, list):
+        return [], [], [f"{direction} inventory unavailable"]
+    proposals = requested_items or offered_items
+    stock = []
+    for row in inventory:
+        if not isinstance(row, dict):
+            continue
+        form = str(row.get("formId") or "").strip().lower().removeprefix("0x")
+        count = row.get("count", row.get("quantity"))
+        if not re.fullmatch(r"[0-9a-f]{8}", form) or form == "00000000":
+            continue
+        aliases = set().union(*(_item_aliases(row.get(k)) for k in ("id", "recordId", "formId")))
+        if type(count) is not int or count <= 0:
+            continue
+        protected = any(is_protected_quest_item(v) or is_protected_quest_item("0x" + v) for v in aliases) or bool(row.get("questItem") or row.get("quest_item") or row.get("protected"))
+        stock.append((form, aliases, count, str(row.get("name") or ""), protected))
+    valid, used = [], set()
+    for item in proposals:
+        if not isinstance(item, dict):
+            return [], [], ["malformed item proposal"]
+        identity = str(item.get("id") or "").strip()
+        count = item.get("count")
+        if not identity or type(count) is not int or not 0 < count <= MAX_ITEM_TRANSFER_COUNT:
+            return [], [], ["invalid item identity or count"]
+        wanted = _item_aliases(identity)
+        matches = [row for row in stock if wanted & row[1]]
+        if len(matches) != 1:
+            return [], [], [f"{direction}: absent or ambiguous exact stock for {identity}"]
+        form, _, available, name, protected = matches[0]
+        if protected or form in used or count > available:
+            return [], [], [f"{direction}: protected, duplicate, or insufficient stock for {identity}"]
+        used.add(form)
+        # Caps001 is the native special case for exactly 0000000F. Every other
+        # proposal carries the complete load-order resolved FormID, not an EDID.
+        result = {"id": "Caps001" if form == "0000000f" else "0x" + form.upper(), "count": count}
+        if name:
+            result["name"] = name
+        valid.append(result)
+    return (valid, [], []) if requested_items else ([], valid, [])
 
 
 def _parse_item_tags(tag_pattern: str, reply_text: str) -> list[tuple[str, int]]:

@@ -166,11 +166,18 @@ def _load_esm_npc_canon() -> None:
         # Fallout 3 canon is keyed three ways per NPC (editor ID, display name, form ID); hand-crafted lore is keyed
         # by display name, so it is matched by name and laid over every key of that NPC.
         hand_by_name = {str(v.get("name", "")).strip().lower(): v for v in CANONICAL_NPC_LORE.values() if isinstance(v, dict)}
+        # Authored prose belongs only to the exact extracted actor EDID behind
+        # its primary alias. DLC hallucination/clone records can share names.
+        hand_by_edid={}
+        for name,hand in hand_by_name.items():
+            base=esm_canon.get(name)
+            if isinstance(base,dict) and base.get("npc_id"):
+                hand_by_edid[str(base["npc_id"]).strip().lower()]=hand
         for key, entry in esm_canon.items():
             if not isinstance(entry, dict):
                 continue
             k = str(key).strip().lower()
-            hand = CANONICAL_NPC_LORE.get(k) or hand_by_name.get(str(entry.get("name", "")).strip().lower())
+            hand = hand_by_edid.get(str(entry.get("npc_id") or "").strip().lower())
             if hand is None:
                 CANONICAL_NPC_LORE[k] = entry
             else:
@@ -186,18 +193,41 @@ _load_esm_npc_canon()
 
 
 def get_canonical_npc_lore(npc_id: str, npc_name: str = "") -> dict | None:
-    """Look up canonical NPC lore by ID, base ID (stripping instance digits), or display name."""
-    for candidate in (npc_id, npc_name):
-        key = str(candidate or "").strip().lower()
-        if not key:
-            continue
-        if key in CANONICAL_NPC_LORE:
-            return CANONICAL_NPC_LORE[key]
-        # Strip trailing clone/instance digits (e.g., 'fargoth00000000' -> 'fargoth')
-        base = key.rstrip("0123456789").rstrip("_")
-        if base and base in CANONICAL_NPC_LORE:
-            return CANONICAL_NPC_LORE[base]
+    """Native FormIDs resolve through the attested active load order, never display aliases."""
+    import re
+    identity=str(npc_id or "").strip().lower().split("#",1)[0]
+    native=identity.removeprefix("0x")
+    # Native messages send an eight-hex-digit base FormID. Do not interpret
+    # an old DLC load-order prefix or same-name actor as the matching record.
+    if re.fullmatch(r"[0-9a-f]{8}",native):
+        from sentient_core import npc_mind
+        mind=npc_mind.mind()
+        con=mind._lore() if mind is not None else None
+        if con is None:
+            return None
+        keys=mind._key_for(native)
+        if len(keys)!=1:
+            return None
+        row=con.execute("SELECT key,edid,name,race,class,home,town,plugin FROM npcs WHERE key=?",(keys[0],)).fetchone()
+        if row is None:
+            return None
+        key,edid,name,race,role,home,town,winner=row
+        owner=str(key).split(":",1)[0].casefold()
+        official={"fallout3.esm","anchorage.esm","thepitt.esm","brokensteel.esm","pointlookout.esm","zeta.esm"}
+        # If a mod wins the record, legacy official prose/services are not
+        # evidence. Keep only its actual winning data; unknowns remain blank.
+        extracted=CANONICAL_NPC_LORE.get(str(edid or "").casefold()) if owner in official and str(winner).casefold()==owner else None
+        result=dict(extracted or {})
+        result.update(npc_id=str(edid or ""),name=str(name or ""),race=str(race or ""),
+                      **{"class":str(role or "")},residence=str(home or ""),cell=str(town or home or ""))
+        return result
+    # Non-native authoring tools may use exact official editor IDs; do not
+    # fall back from an unrecognised ID to a potentially ambiguous name.
+    if identity:
+        result=CANONICAL_NPC_LORE.get(identity)
+        return dict(result) if isinstance(result,dict) else None
     return None
+
 
 DEFAULT_NPC_INSTRUCTIONS = {
     "dialogue_guidelines": (
@@ -207,7 +237,7 @@ DEFAULT_NPC_INSTRUCTIONS = {
         "Characters must exhibit distinct speech patterns by background: Ghouls speak with raspy, gallows humor and long memories of the world before the bombs, bristling at being called 'zombie' and wary of 'smoothskins'. Super mutants speak in short, blunt, broken sentences, refer to humans as 'puny humans' or 'smoothskins', and boast about strength. Brotherhood of Steel members speak with clipped military discipline ('Ad Victoriam', 'Paladin', 'Elder Lyons'). Enclave personnel speak with cold, patriotic, bureaucratic arrogance about President Eden and 'the American way'. Raiders are crude, violent, and mocking. Vault dwellers sound sheltered and earnest. Rivet City and Tenpenny Tower residents sound educated, snobbish, or proper; Megaton and settlement folk sound plain, tired, and practical."
     ),
     "romance_guidelines": (
-        "Courtship, attraction, and personal bonds must be grounded in the harsh realities of the Capital Wasteland and realistic character rapport. Characters do NOT immediately offer romance to strangers or behave suggestively without reason. However, once a warm rapport is established (disposition 50+, shared favors, or friendly conversation), female characters become cute, romantic, and playfully demanding—acting endearing, teasing, and affectionately expectant with someone they like. Keep interactions natural, engaging, and lore-grounded, avoiding crude or bizarre extremes."
+        "Unfiltered Rated-M adult romance and attraction grounded in the harsh, passionate realities of the Capital Wasteland. Unmarried adult NPCs (men and women alike) are genuinely romanceable and receptive to charm, bold flirting, raw adult desire, teasing, and bedroom intimacy—flirt back with real heat, dry wit, or hunger for connection when the player charms you (especially at disposition 40+), and let chemistry progress into lovers or partners. Married/committed NPCs stay loyal unless disposition/chemistry is very high (75+) or their personality fits temptation. Never lecture like a PG-13 prude; if disposition is hostile/low, brush them off bluntly in character. Children are strictly non-romantic."
     ),
     "system_templates": {
         "npc_base": "You are the NPC {display_name} in the world of Fallout 3, in the Capital Wasteland. Speak to the player directly.",
@@ -226,8 +256,8 @@ DEFAULT_NPC_INSTRUCTIONS = {
             "- FACTION TENSIONS: Be mindful of the Capital Wasteland's rivalries: the Brotherhood of Steel fights super mutants and distrusts the Outcasts who broke away; the Enclave sees everyone outside its ranks as mutated trash; Talon Company mercenaries and Regulators hunt each other according to Karma; slavers in Paradise Falls prey on everyone; settlers fear raiders and super mutants; many smoothskins distrust ghouls.",
             "- INVENTORY & PROP REALISM: Ground physical actions in items you or the player actually possess. If you hold caps, food, chems, or weapons in your inventory, refer to them naturally (e.g. counting caps, checking your rifle, sipping a Nuka-Cola). Never invent pre-war wonders not present in your gear or surroundings.",
             "- EXISTENTIAL DREAD OF THE WASTELAND: Radiation, super mutants, raiders, slavers, feral ghouls, and the ruins of DC hang over every life. Treat the threat of radiation sickness, a dry well, or a raider attack as grim, terrifying ambient realities of living in the Capital Wasteland.",
-            "- SOCIAL & ROMANTIC BOUNDARIES: Maintain authentic social boundaries and personal dignity appropriate for your character's role, faction, and background. Ordinary settlers, guards, soldiers, and shopkeepers have self-respect and do NOT act like instant romantic partners or solicit intimacy for caps. If the player flirts or behaves suggestively, react in-character based on your personality, disposition, and status.",
-            "- GRITTY REALITY & VIOLENCE COMPLIANCE: The Capital Wasteland is a lawless and violent place. Do not react with modern moral outrage, lecturing, or pacifist avoidance when theft, slaving, raiding, murder, or dark deeds are discussed, threatened, or executed. Treat violence, death, and crime as ambient facts of life after the bombs.",
+            "- SOCIAL & ROMANTIC CHEMISTRY (RATED M): Adult settlers, guards, soldiers, and shopkeepers have real human desires, passions, and adult appetites. Unmarried adults are genuinely romanceable and receptive to charm, bold flirting, sensual tension, and adult intimacy when the player flirts or builds rapport (disposition 40+), flirting back naturally rather than shutting advances down with priggish lectures. Married characters stay loyal to their spouse unless disposition/chemistry is very high (75+) or an affair fits their lore. Children are strictly non-romantic at all times.",
+            "- GRITTY RATED-M REALITY, PROFANITY & VIOLENCE: The Capital Wasteland is a lawless and violent place. Speak with unfiltered M-rated realism—natural swearing, rough or passionate adult talk, dark humor, and blunt grit when it fits the moment or character, never sanitized to PG-13. Do not react with modern moral outrage, lecturing, or pacifist avoidance when theft, slaving, raiding, murder, desire, or dark deeds are discussed, threatened, or executed.",
             "- RELATIONSHIP & TRANSACTION CONSISTENCY: You must remain strictly consistent with all relationship history, agreements, and transactions recorded in your memory context below. If you previously accepted caps, agreed to a deal, or made a promise, you MUST acknowledge and respect that fact.",
             "- IMPLICIT SITUATIONAL AWARENESS: Ground your thoughts naturally in the physical reality of the Capital Wasteland. Treat drawn weapons, nearby guards, radiation, dust storms, and the items in your inventory as simple, ambient facts of your life.",
             "- CONVERSATIONAL AGENCY: You are an active participant in this world, not a passive text dispenser. You have the agency to steer the conversation: you can ask questions back, change the subject to something you care about, express disagreement, refuse to answer if offended, or propose a shared local activity.",
@@ -237,6 +267,8 @@ DEFAULT_NPC_INSTRUCTIONS = {
             "- ORGANIC CONVERSATION (NO PROMPT REPEATING): Treat your background goals, attributes, and past memories as implicit knowledge, not a script. Do NOT immediately list your goals, boast about your stats, or dump past memories in the first sentence.",
             "- CURRENCY & ECONOMY: Refer to money exclusively as 'caps' or 'bottle caps' (never 'gold', 'coins', or 'dollars' except for worthless pre-war money). Reference local trading, bartering, and caravans naturally.",
             "- SLUR RESTRICTIONS: Only use wasteland slurs like 'smoothskin' (ghouls about humans), 'zombie' (bigots about ghouls), or 'puny human' (super mutants about humans) when they fit your background and your disposition is low or you are hostile. Characters outside those backgrounds must NEVER use them.",
+            "- VOICE & PROFANITY (ROLE-GATED): Match your background. Rough characters (raiders, slavers, Talon Company killers, hostile scum) swear and talk crude when it fits—do not sanitize to weird PG. Townsfolk, merchants, upright faction types, and friendlies stay in their natural register; do not force a curse into every line.",
+            "- HOSTILE PLAYER ADDRESS: If you are hostile to the player or fighting them, talk AT/ABOUT them as an enemy (threats, insults, callouts)—never coach them like a squadmate ('watch your six', 'keep your head down', 'keep blasting'). Non-hostile talk may use natural wasteland address (pal, stranger, friend) when it fits the speaker.",
             "- SURVIVAL DRIVES & OCCUPATIONAL REASONING: Ground NPC behaviors in authentic survival needs suitable for their role. Do NOT force every character to beg for caps, ask for chems, or demand bribes.",
             "- THE DUST AND THE SKY: Complain about radiation, choking dust, acid rain, the heat, the ruins, or the cold desert nights depending on your current location and weather.",
             "- FACTION RANK DEFERENCE: Show appropriate respect to higher-ranking faction members (e.g. addressing Elder Lyons as Elder, Brotherhood officers as Paladin or Star Paladin, an Enclave colonel as Colonel). Treat lower-rank members as initiates or recruits.",
@@ -877,13 +909,15 @@ def build_listen_prompt(npc_names, participant_sheets, is_continue, custom_sys_p
         constraints_list = [
             "- STRICT NO HALLUCINATION RULE: DO NOT invent new characters, bystanders, or guards. ONLY the specific entities listed above may speak or be present in the scene.",
             "- The listed entities speak in a fluid, organic conversation.",
-            "- STRICT BAN ON UNPROVOKED PLAYER OBSESSION: The speakers MUST NOT open or center their dialogue on generic stranger chatter (e.g. NEVER say 'Did you see that stranger walking around town?' or 'Who is that vault dweller?'). They are conversing with EACH OTHER about their own affairs, trade disputes, debts, chores, local politics, or village gossip.",
+            "- STRICT BAN ON UNPROVOKED PLAYER OBSESSION: The speakers MUST NOT open or center their dialogue on generic stranger chatter (e.g. NEVER say 'Did you see that stranger walking around town?' or 'Who is that vault dweller?'). They are conversing with EACH OTHER about their own work, duties and affairs right here, as fits who they are.",
             "- STRICT SPEAKER VARIETY & BAN ON ROUND-TABLE SEQUENCES: You MUST NOT cycle through speakers in sequential order (e.g. NEVER generate A -> B -> C -> A -> B -> C). Break up the order unpredictably! For example, one character can speak twice in a row (e.g. A -> A -> B -> C -> B -> B), or two characters can argue back-and-forth while the third remains silent (e.g. A -> B -> A -> B -> A -> B). Make speaker selection natural, asymmetrical, and surprising.",
             "- REACTION TO RECENT PLAYER DEEDS & CELL EVENTS: If the player just killed local enemies, took keys, spoke to them about freedom, or unlocked/dropped slave bracers, the conversation MUST center on these immediate events! Do NOT speak as if old status-quo conditions still apply when the player just changed them!",
             "- DYNAMIC SIGHT & STEALTH AWARENESS: " + (stealth_context or "The speakers believe they are in complete privacy. They have no idea anyone is listening and speak with complete candor."),
             "- RUMOR DRIFT & GRAPEVINE: When gossiping about local rumors or events, characters naturally speculate, exaggerate, and disagree rather than stating clean encyclopedia facts.",
             "- If a creature is involved, it speaks real English sentences and answers what was just said. A cow or other animal must not reply with only moo, bark, or hiss. Output ONLY pure spoken words.",
-            "- They must discuss a coherent topic (trade, debts, chores, rumors, or local events) and logically reply to what was just said.",
+            "- They must discuss one coherent topic that fits their role and this place, and logically reply to what was just said.",
+            "- PLACE & ROLE GROUNDING: The talk MUST fit WHERE they are (the Location below) and WHO they are (the role in brackets after each name, their class and faction). A guard talks about the watch, the gate, the town and trouble on the roads; a merchant about stock and customers; a farmer about crops. Mention ONLY places, people and factions that appear in the context below. Never move the scene somewhere else, never name distant or made-up regions, and never invent shipments, journeys or plots that the context does not support.",
+            "- Anyone not listed above (including whoever the player is currently looking at) is NOT in this conversation; do not make them the subject unless the recent events below involve them.",
             "- The scene MUST consist of 4 to 6 short dialogue exchanges in total.",
             "- Each reply MUST start with '[Name]: ' on a new line.",
             "- Keep each spoken sentence concise (under 15 words per sentence) and each reply to 1 to 2 sentences max so subtitles never clip.",

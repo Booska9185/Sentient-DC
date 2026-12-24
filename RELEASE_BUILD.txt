@@ -1,0 +1,7 @@
+Sentient DC 2.2 source/build attestation
+
+The shipped Fallout3AIChat.dll SHA-256 is 83dc8f183996aed7e4de9065bbb29acb6b79e691bd17c0bac815d1b85b923d10.
+The src/Fallout3AIChat sources correspond to the qualified x86 MSVC C++17 /MT native plugin; the resource-file version is retained from that exact verified build (1.1.5.0), not the bundle version (2.2).
+The game plugin Data/Sentient.esp SHA-256 is 02bac45e5bea0a9bea81eff26d5f1d7111bb5e592193ec1d1bcc67c4736ba616. tools/sentient_port/build_sentient_esp.py reproduces it byte-for-byte.
+The supported runtime signature guard checks Fallout 3 1.7.0.3 and the native save-completion instruction bytes before activation; stock FOSE and the game on disk are untouched.
+No private test driver, game executable, extender binary, renderer wrapper, user data or credentials are shipped.

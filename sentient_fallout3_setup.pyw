@@ -54,6 +54,10 @@ def release_files() -> list[Path]:
                 continue
             result.append(relative)
         if result:
+            # The generator excludes the manifest itself from its files array.
+            # A clean destination still needs the manifest for subsequent setup/updates.
+            if not any(path.as_posix().casefold() == "release_manifest.json" for path in result):
+                result.append(Path("release_manifest.json"))
             return result
     except (OSError, ValueError, AttributeError):
         pass

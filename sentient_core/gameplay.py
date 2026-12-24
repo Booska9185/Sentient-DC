@@ -173,7 +173,7 @@ def write_engine_config(config_dir: Union[str, Path], *, env_path: Union[str, Pa
 # ── Fallout 3 Creature Speech Tiers ──────────────────────────────────────────
 # Sentient Wasteland non-humanoids: Super Mutants, intelligent Ghouls, Harold, and talking Robots.
 _SPEAKING_ROBOT_HINTS = (
-    "mr handy", "mister handy", "mister gutsy", "mr gutsy", "protectron", "robobrain",
+    "eyebot", "ed-e", "ede", "mr handy", "mister handy", "mister gutsy", "mr gutsy", "protectron", "robobrain",
     "sentry bot", "sentrybot", "liberty prime", "president", "eden", "zax",
     "wadsworth", "godfrey", "andy", "cerberus", "sergeant rl-3", "rl-3", "deputy weld",
     "button gwinnett", "gwinnett", "bannon", "butler",
@@ -182,7 +182,7 @@ _SPEAKING_MUTANT_HINTS = ("super mutant", "supermutant", "fawkes", "uncle leo", 
 _NON_SPEAKING_HINTS = (
     "feral", "glowing one", "reaver", "roamer", "centaur", "giant ant", "fire ant", "soldier ant",
     "worker ant", "radroach", "mole rat", "molerat", "bloatfly", "radscorpion", "yao guai",
-    "deathclaw", "mirelurk", "swamplurk", "brahmin", "dog", "dogmeat", "mongrel", "eyebot",
+    "deathclaw", "mirelurk", "swamplurk", "brahmin", "dog", "dogmeat", "mongrel",
     "turret", "trog",
 )
 _TALKING_CREATURE_IDS = {"fawkes", "uncleleo", "harold", "libertyprime", "wadsworth", "sergeantrl3", "presidenteden"}
@@ -232,7 +232,7 @@ def creature_can_talk(
 
     category = name_generator.classify_creature_category(probe, creature_type)
     if category == "robot":
-        return "eyebot" not in probe and "turret" not in probe
+        return "turret" not in probe
     if category == "mutant":
         return "centaur" not in probe
     if category == "feral":
@@ -313,3 +313,35 @@ def language_instruction(*, env_path: Union[str, Path, None] = None) -> str:
         f"place names, and any required tags, labels or format keywords (such as [GIVE_ITEM: ...], "
         f"[KARMA: ...], RESPONDING_NPC:, NONE, or JSON keys) exactly as instructed, untranslated."
     )
+
+
+# ── Empty / sparse prop anti-hallucination (used by dialogue_context) ───────────
+PROP_SPARSE_MAX = 2  # at or below this count, force the sparse lock
+
+
+def prop_grounding_lines(allowed: list[str] | tuple[str, ...] | None = None) -> list[str]:
+    """Structured allowed-props lock for prompts. Never invents telemetry entries.
+
+    Empty or sparse nearby/cell object lists must refuse invented named props/furniture
+    and push the model toward actors, combat, weather, work, and feeling instead.
+    """
+    props = [str(p).strip() for p in (allowed or ()) if str(p).strip()]
+    if not props:
+        return [
+            "- Allowed props: (none)",
+            "- EMPTY PROP LOCK: Do not invent named props, furniture, notes, holotapes, bottles, food, "
+            "weapons, keys, scrap, containers, counters, or anything 'on the table/floor'. "
+            "Prefer people present, combat, weather, work, and feelings only. Do not invent telemetry.",
+        ]
+    listed = "; ".join(props)
+    lines = [
+        f"- Allowed props: {listed}",
+        "- PROP LOCK: Name a physical prop only if it appears in Allowed props above. "
+        "Do not invent extra furniture, notes, holotapes, bottles, or clutter. Do not invent telemetry.",
+    ]
+    if len(props) <= PROP_SPARSE_MAX:
+        lines.append(
+            "- SPARSE PROP LOCK: Prop telemetry is thin. Prefer actors, combat, weather, and work over "
+            "object talk; refuse any named prop or furniture not listed in Allowed props."
+        )
+    return lines

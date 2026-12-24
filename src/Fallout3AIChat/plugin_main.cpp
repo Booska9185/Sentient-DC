@@ -4,7 +4,10 @@
 #include <cstdio>
 #include <mutex>
 #include <string>
+#include <cstring>
 
+#include "GameForms.h"
+#include "GameObjects.h"
 #include "PluginAPI.h"
 
 #include "common.h"
@@ -23,12 +26,13 @@ bool g_scriptRunner = false;
 std::uintptr_t g_mainLoopTarget = addr::kMainLoopTarget;
 constexpr UInt32 kRecordWorld = 'WRLD';
 constexpr UInt32 kOpcodeBase = 0x2E00;  // co-save id only (see FOSEPlugin_Load)
+constexpr UInt32 kRecordWalk = 'WALK';
 constexpr UInt32 kRecordHeld = 'HELD';  // NPCs a conversation held when the game was saved
 
 // thiscall engine functions, called through __fastcall with an unused EDX (same registers and stack cleanup).
 using ThisCall0 = void(__fastcall*)(void* self, void* edx);
 using ThisCallText = void(__fastcall*)(void* self, void* edx, const char* text);
-using ThisCallRun = void(__fastcall*)(void* self, void* edx, void* context, UInt32 type, void* ref);
+using ThisCallRun = void(__fastcall*)(void* self, void* edx, void* context, UInt32 type, TESObjectREFR* ref);
 using GetSingletonFn = void* (*)();
 
 // First bytes of every engine function RunLine calls, read from Fallout3.exe 1.7.0.3. Checked on the first
@@ -61,20 +65,62 @@ bool ScriptRunnerMatches() {
 
 // Runs one script line the way the in-game console does: a temporary Script on the stack, its text set,
 // compiled and run in the console's script context, then destroyed. Main thread only.
-void RunLine(const char* line) {
-    if (!g_scriptRunner || !line || !*line) return;
+bool RunLine(const char* line, TESObjectREFR* target) {
+    if (!g_scriptRunner || !line || !*line) return false;
     void* console = reinterpret_cast<GetSingletonFn>(addr::kConsoleSingleton)();
-    if (!console) return;
+    if (!console) return false;
     void* context = *static_cast<void**>(console);
-    alignas(8) unsigned char storage[0x80] = {};
-    void* script = storage;
+    if (!context) return false;
+    alignas(8) unsigned char storage[sizeof(Script)] = {};
+    auto* script = reinterpret_cast<Script*>(storage);
     reinterpret_cast<ThisCall0>(addr::kScriptCtor)(script, nullptr);
     reinterpret_cast<ThisCall0>(addr::kFormMarkTemporary)(script, nullptr);
     reinterpret_cast<ThisCallText>(addr::kScriptSetText)(script, nullptr, line);
-    reinterpret_cast<ThisCallRun>(addr::kScriptRun)(script, nullptr, context, 1, nullptr);
+    auto* interfaceManager = *reinterpret_cast<unsigned char**>(addr::kInterfaceManagerPtr);
+    TESObjectREFR* ref = target;
+    if (!ref && interfaceManager)
+        ref = *reinterpret_cast<TESObjectREFR**>(interfaceManager + addr::kScriptRunRefOffset);
+    reinterpret_cast<ThisCallRun>(addr::kScriptRun)(script, nullptr, context, 1, ref);
+    // FO3's Script::Run returns void. It executes console bytecode only when compilation produced it.
+    const bool compiled = script->info.dataLength != 0;
     reinterpret_cast<ThisCall0>(addr::kScriptDtor)(script, nullptr);
+    return compiled;
 }
 
+
+constexpr std::uintptr_t kSaveSite=0x006CEB73;
+std::uintptr_t g_saveReturn=0x006CEB78;
+void __stdcall EngineSaveReceipt(const char* name) {
+    try { ControllerOnEngineSaveReceipt(name); } catch (...) {}
+}
+__declspec(naked) void SaveReceiptHook() {
+    __asm {
+        pushad
+        pushfd
+        push ecx
+        call EngineSaveReceipt
+        popfd
+        popad
+        push 00E0E5E8h
+        jmp g_saveReturn
+    }
+}
+bool InstallSaveReceiptHook() {
+    static const unsigned char original[]={0x8D,0x8C,0x24,0xBC,0,0,0,0x51,0x68,0xE8,0xE5,0xE0,0,0x52,0x89,0x44,0x24,0x5C,0xE8};
+    auto* site=reinterpret_cast<unsigned char*>(kSaveSite);
+    if (memcmp(site-8,original,sizeof(original))!=0 ||
+        strcmp(reinterpret_cast<const char*>(0x00E0E5E8),"---Finished saving game: %s")!=0) return false;
+    DWORD old=0;
+    if (!VirtualProtect(site,5,PAGE_EXECUTE_READWRITE,&old)) return false;
+    unsigned char bytes[5]={0xE9};
+    std::int32_t rel=static_cast<std::int32_t>(reinterpret_cast<std::uintptr_t>(&SaveReceiptHook)-(kSaveSite+5));
+    memcpy(bytes+1,&rel,4);
+    memcpy(site,bytes,5);
+    DWORD unused=0;
+    VirtualProtect(site,5,old,&unused);
+    FlushInstructionCache(GetCurrentProcess(),site,5);
+    return true;
+}
 void OnFrame() {
     static bool initialized = false;
     if (!initialized) {
@@ -84,6 +130,9 @@ void OnFrame() {
                            : "Script runner disabled: actions and NPC voice off");
         IpcStart();
         ControllerInit(g_scriptRunner ? RunLine : nullptr);
+        bool tokenHook=g_scriptRunner && InstallSaveReceiptHook();
+        ControllerSetSaveReceiptHook(tokenHook);
+        Log("Native save-completion token hook: %s",tokenHook?"exact original bytes verified":"disabled; unsupported or already hooked");
         Log("First frame: IPC worker started");
     }
     try {
@@ -138,33 +187,38 @@ bool FixFaceGenEeeName() {
 }
 
 void SaveCallback(void*) {
+    if (ControllerNativeSaveReceipts()) return; // exact engine completion owns this checkpoint
     std::string checkpoint = ControllerOnSave();
     if (g_serial) g_serial->WriteRecord(kRecordWorld, 1, checkpoint.data(), static_cast<UInt32>(checkpoint.size()));
     const std::vector<std::uint32_t> held = ControllerHeldActors();
     if (g_serial && !held.empty())
         g_serial->WriteRecord(kRecordHeld, 1, held.data(), static_cast<UInt32>(held.size() * sizeof(std::uint32_t)));
+    const auto walking = ControllerWalkingActors();
+    if (g_serial && !walking.empty())
+        g_serial->WriteRecord(kRecordWalk, 1, walking.data(), static_cast<UInt32>(walking.size() * sizeof(std::uint32_t)));
 }
 
 void LoadCallback(void*) {
     std::string checkpoint;
-    std::vector<std::uint32_t> held;
+    std::vector<std::uint32_t> held, walking;
     UInt32 type = 0, version = 0, length = 0;
     while (g_serial && g_serial->GetNextRecordInfo(&type, &version, &length)) {
         if (type == kRecordWorld && length > 0 && length < 512) {
             std::string buf(length, '\0');
             g_serial->ReadRecordData(&buf[0], length);
             checkpoint = buf;
-        } else if (type == kRecordHeld && length > 0 && length <= 1024 && length % sizeof(std::uint32_t) == 0) {
+        } else if ((type == kRecordHeld || type == kRecordWalk) && length > 0 && length <= 1024 && length % sizeof(std::uint32_t) == 0) {
             std::vector<std::uint32_t> saved(length / sizeof(std::uint32_t));
             g_serial->ReadRecordData(saved.data(), length);
             for (std::uint32_t id : saved) {
                 UInt32 now = 0;
-                if (g_serial->ResolveRefID(id, &now) && now) held.push_back(now);
+                if (g_serial->ResolveRefID(id, &now) && now) (type == kRecordHeld ? held : walking).push_back(now);
             }
         }
     }
     ControllerOnLoad(checkpoint);
     ControllerReleaseAfterLoad(held);
+    ControllerReleaseTravelAfterLoad(walking);
 }
 
 void NewGameCallback(void*) { ControllerOnNewGame(); }
@@ -266,3 +320,5 @@ __declspec(dllexport) bool FOSEPlugin_Load(const FOSEInterface* fose) {
 }
 
 }  // extern "C"
+
+

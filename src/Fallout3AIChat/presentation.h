@@ -24,8 +24,11 @@ struct LineSpec {
     std::uint32_t speakerRefId = 0;
     std::uint32_t voiceTypeId = 0;
     bool toPlayer = true;          // direct conversation targets may look toward the player
+    bool playerTurn = false;       // player lines and replies stay ahead of ambient group dialogue
     bool worldTalk = false;
     std::uint32_t sceneRequest = 0;
+    // For a six-turn Auto Talk batch, both exact actors must remain addressable.
+    std::uint32_t autoCastA = 0, autoBaseA = 0, autoCastB = 0, autoBaseB = 0;
     std::string lineKey;           // the AI's key for a scene line; reported back when it plays or is dropped
 };
 
@@ -35,6 +38,8 @@ void SetLineReporter(void (*report)(const std::string& lineKey, LineFate fate));
 void QueueLine(const LineSpec& line);
 void QueueLine(const std::string& speaker, const std::string& text, const std::string& audioFile, double seconds);
 void StopAllLines(bool touchWorld = true);
+void StopPlayerLines();
+void SetLinesPaused(bool paused);  // pause queued lines while a player request is active
 void DropSceneLines(std::uint32_t sceneRequest);  // a scene ended: its waiting lines are not played
 bool LinesPlaying();               // a line is showing/playing or waiting in the queue
 double CurrentLineSecondsLeft();   // seconds until the current line ends (0 when idle)

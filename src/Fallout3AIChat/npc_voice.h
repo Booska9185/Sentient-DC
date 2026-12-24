@@ -12,7 +12,7 @@
 
 namespace fo3ai {
 
-void NpcVoiceInit(void (*runLine)(const char*));
+void NpcVoiceInit(bool consoleAvailable);
 void NpcVoiceStop();
 // True once Sentient.esp is loaded and the console runner exists (checked lazily after the game has loaded forms).
 bool NpcVoiceAvailable();
@@ -20,6 +20,8 @@ bool NpcVoiceAvailable();
 std::uint32_t NpcVoicePrepare(const std::string& audioFileRel, std::uint32_t voiceTypeId);
 enum class SlotState { Pending, Ready, Failed };
 SlotState NpcVoiceState(std::uint32_t ticket);
+// Marks a still-Pending ticket Failed so presentation can stop waiting and avoid Speakers-before-lip.
+void NpcVoiceFail(std::uint32_t ticket, const char* reason);
 // Plays a prepared slot from the speaker. toPlayer: SayTo the player (conversation) instead of Say (scenes).
 bool NpcVoiceSpeak(std::uint32_t ticket, std::uint32_t speakerRefId, bool toPlayer);
 // Fallout3.exe 1.7.0.3 Actor::StopDialogue, vtable slot 0x288. Cuts a sermon or

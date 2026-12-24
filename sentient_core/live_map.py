@@ -1766,7 +1766,7 @@ def service(game_root: str | Path, cache_dir: str | Path | None = None) -> LiveM
 
 
 def character_key(world_id: Any) -> str:
-    """'Booska' from 'world_Booska_2026_11_24_21_47_48_session_...': found places are kept per character."""
+    """Historical private example omitted from QA package."""
     m = re.match(r"^world_(.+?)_\d{4}_\d{2}_\d{2}_", str(world_id or ""))
     return re.sub(r"[^A-Za-z0-9_-]", "_", m.group(1)) if m else "default"
 

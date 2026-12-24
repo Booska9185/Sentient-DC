@@ -23,7 +23,11 @@ from voice_core import (
 )
 from sentient_core.http_local import urlopen_local
 
-_ROOT = Path(__file__).resolve().parent
+_ROOT = Path(os.environ.get("SENTIENT_GAME_ROOT") or Path(__file__).resolve().parent)
+_vad_lib = _ROOT / "voice_core" / "_webrtc"
+if _vad_lib.is_dir() and str(_vad_lib) not in sys.path:
+    sys.path.append(str(_vad_lib))
+_capture_context = threading.local()
 _STARTED_AT = time.time()
 # The game writes the plugin log under Data\; through MO2 (with python blacklisted, as for Sentient Morrowind)
 # that write lands in the MO2 instance's overwrite folder instead.
@@ -465,6 +469,38 @@ def _encode_fo3_voice_files(wav_path: Path, text: str) -> None:
         print(f"[FO3 VOICE ERROR] .lip generation failed for {wav_path.name}: {exc}")
 
 
+def _speakers_dir() -> Optional[Path]:
+    """The voice-clone speakers folder (env override, the game's tools folder, or the dev workspace)."""
+    env = os.environ.get("XTTS_SPEAKERS_DIR") or ""
+    clone = os.environ.get("VOICE_CLONE_DIR") or ""
+    cands = [Path(env) if env else None, Path(clone) / "speakers" if clone else None,
+             _ROOT / "tools" / "voice-clone" / "speakers", _ROOT.parent / "tools" / "voice-clone" / "speakers"]
+    here = Path(__file__).resolve()
+    cands += [parent / "tools" / "voice-clone" / "speakers" for parent in here.parents[:6]]
+    for cand in cands:
+        if cand is not None and cand.is_dir():
+            return cand
+    return None
+
+
+def _existing_clip(voice_name: str) -> Optional[str]:
+    """The clone-server clip name that really exists for a fo3_* voice.
+
+    The shared speakers folder holds Fallout 3's voices under Tale of Two Wastelands names, which add a
+    "DC" suffix (MaleAdult01Default -> maleadult01defaultdc). Without this the server found no clip and
+    quietly voiced the line with Morrowind's Dunmer clip. A missing clip is an error, never a substitute."""
+    folder = _speakers_dir()
+    if folder is None:
+        print("[FO3 VOICE ERROR] voice-clone speakers folder not found; the line is not voiced")
+        return None
+    name = str(voice_name or "").strip().lower()
+    for stem in (name, name + "dc"):
+        if (folder / f"{stem}.wav").is_file():
+            return stem
+    print(f"[FO3 VOICE ERROR] no clip '{name}.wav' or '{name}dc.wav' in {folder}; the line is not voiced")
+    return None
+
+
 def generate_npc_speech(
     text: str,
     race_code: str = "Caucasian",
@@ -490,6 +526,9 @@ def generate_npc_speech(
         voice_type=voice_type,
         npc_id=npc_id,
     )
+    speaker_wav = _existing_clip(speaker_wav)
+    if not speaker_wav:
+        return None
     tts_text = _prepare_tts_prosody_text(text)
     if not tts_text:
         return None
@@ -567,11 +606,14 @@ def transcribe_audio(audio_path: str) -> str:
     if not source.is_file():
         raise VoiceServiceUnavailableError(f"toggle-to-talk recording is unavailable: {source}")
 
-    body, content_type = _encode_multipart(
-        source.name,
-        source.read_bytes(),
-        {"language": _config.whisper.language, "response_format": "json"},
-    )
+    fields = {"language": _config.whisper.language, "response_format": "json"}
+    classified = getattr(_capture_context, "classified", None) == source
+    _capture_context.classified = None
+    if classified:
+        # Whisper's second VAD can discard the entire WebRTC-approved utterance.
+        # Leave server defaults intact for push-to-talk and RMS-only capture.
+        fields["vad"] = "false"
+    body, content_type = _encode_multipart(source.name, source.read_bytes(), fields)
     url = _config.whisper.service_url.rstrip("/") + "/inference"
     raw = ""
     for attempt in range(2):
@@ -600,13 +642,16 @@ def transcribe_audio(audio_path: str) -> str:
     try:
         parsed = json.loads(raw)
         if isinstance(parsed, dict):
+            if "text" not in parsed:
+                raise VoiceServiceUnavailableError("Whisper response lacks the text field")
             text_raw = str(parsed.get("text") or "")
     except ValueError:
         pass
 
     transcript = normalize_transcript(text_raw)
     if not transcript:
-        raise VoiceServiceUnavailableError("whisper-server returned an empty transcript")
+        gate = "local WebRTC" if classified else "server default"
+        raise VoiceServiceUnavailableError(f"whisper-server returned an empty transcript (VAD={gate}, file={source.name})")
     return transcript
 
 
@@ -763,6 +808,14 @@ def listen_for_speech_auto_vad(
         ]
 
     sample_rate = 16000
+    # RMS measures loudness alone. Classify the PCM before reporting an interruption.
+    _capture_context.classified = None
+    try:
+        import webrtcvad
+        detector = webrtcvad.Vad(2)
+    except (ImportError, OSError):
+        detector = None
+    frame_bytes = sample_rate // 50 * 2  # 20 ms, signed mono PCM16
     chunk_ms = 100  # 0.10s per buffer
     chunk_samples = (sample_rate * chunk_ms) // 1000
     chunk_bytes = chunk_samples * 2
@@ -832,6 +885,12 @@ def listen_for_speech_auto_vad(
                 samples = struct.unpack(f"<{n_short}h", raw_pcm[: n_short * 2])
                 rms = (sum(s * s for s in samples) / max(1, n_short)) ** 0.5
                 total_chunks += 1
+                voiced = True
+                if detector is not None:
+                    votes = sum(detector.is_speech(raw_pcm[j:j + frame_bytes], sample_rate)
+                                for j in range(0, len(raw_pcm) - frame_bytes + 1, frame_bytes))
+                    voiced = votes >= 3
+
                 if rms > loudest_rms:
                     loudest_rms = rms
 
@@ -841,7 +900,7 @@ def listen_for_speech_auto_vad(
                         noise_samples.append(int(rms))
                         noise_floor = max(25.0, sum(noise_samples) / len(noise_samples))
                     threshold = max(90.0, min(700.0, noise_floor * 2.0 + 30.0))
-                    if rms >= threshold:
+                    if voiced and rms >= threshold:
                         speech_trigger_count += 1
                         if speech_trigger_count >= 2:  # 0.20s of voice above threshold
                             speech_started = True
@@ -857,13 +916,13 @@ def listen_for_speech_auto_vad(
                         speech_trigger_count = 0
                         if rms < noise_floor * 1.3:
                             noise_floor = 0.90 * noise_floor + 0.10 * max(20.0, rms)
-                    if total_chunks >= max_wait_chunks:
+                    if not speech_started and total_chunks >= max_wait_chunks:
                         break
                 else:
                     recorded_chunks.append(raw_pcm)
                     speech_chunks += 1
                     end_threshold = max(60.0, min(450.0, noise_floor * 1.4 + 20.0))
-                    if rms < end_threshold:
+                    if not voiced or rms < end_threshold:
                         silence_chunks += 1
                         if silence_chunks >= silence_chunks_needed:
                             break
@@ -880,6 +939,8 @@ def listen_for_speech_auto_vad(
             except Exception:
                 pass
 
+        if _cancel_listen_event.is_set():
+            return None
         if not speech_started or len(recorded_chunks) < 4:
             print(f"[AI VOICE] Mic heard nothing (loudest rms {loudest_rms:.0f}).")
             return None
@@ -906,6 +967,8 @@ def listen_for_speech_auto_vad(
             wf.setsampwidth(2)
             wf.setframerate(sample_rate)
             wf.writeframes(pcm)
+        if detector is not None:
+            _capture_context.classified = target.resolve()
         return str(target)
 
 
